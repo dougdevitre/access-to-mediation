@@ -109,6 +109,7 @@ export default function CaseAnalytics() {
   return (
     <div style={{ fontFamily: "system-ui, sans-serif", maxWidth: 700, margin: "0 auto", padding: 16 }}>
       <h2 style={{ margin: "0 0 4px", fontSize: 20, color: "#1e293b" }}>Practice Analytics</h2>
+      <EducationalNotice />
       <p style={{ margin: "0 0 16px", fontSize: 13, color: "#64748b" }}>Track case outcomes, workload, and practice metrics over time.</p>
 
       {/* Filter & Actions */}
@@ -277,6 +278,31 @@ export default function CaseAnalytics() {
       {cases.length > 0 && (
         <button onClick={clearAll} style={{ marginTop: 12, padding: "5px 12px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 12, color: "#64748b" }}>Clear All Cases</button>
       )}
+    </div>
+  );
+}
+
+// --- Standard educational notice. Keep identical in every tool in app/;
+// scripts/check-notice.mjs fails CI if it is missing. ---
+const NOTICE_STORAGE_PREFIX = "mediation-";
+function EducationalNotice() {
+  const clearSavedData = () => {
+    if (!window.confirm("Delete everything these mediation tools have saved in this browser on this device? This cannot be undone.")) return;
+    try {
+      Object.keys(window.localStorage)
+        .filter((k) => k.startsWith(NOTICE_STORAGE_PREFIX))
+        .forEach((k) => window.localStorage.removeItem(k));
+    } catch {
+      // storage unavailable
+    }
+    window.location.reload();
+  };
+  return (
+    <div role="note" data-educational-notice style={{ margin: "0 0 14px", padding: "8px 12px", background: "#f1f5f9", borderLeft: "4px solid #475569", borderRadius: 6, fontSize: 12, color: "#334155", lineHeight: 1.5 }}>
+      <strong>Educational information only.</strong> Not legal advice; using this tool creates no attorney-client or other professional relationship. What you enter is saved only in this browser on this device. In danger now? Call 911. Crisis support: call or text 988. National Domestic Violence Hotline: 1-800-799-7233.{" "}
+      <button type="button" onClick={clearSavedData} style={{ marginLeft: 4, padding: "1px 8px", fontSize: 12, border: "1px solid #94a3b8", borderRadius: 4, background: "#fff", color: "#334155", cursor: "pointer" }}>
+        Clear saved data
+      </button>
     </div>
   );
 }

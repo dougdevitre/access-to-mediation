@@ -84,6 +84,7 @@ export default function ComplianceTracker() {
   return (
     <div style={{ fontFamily: "system-ui, sans-serif", maxWidth: 700, margin: "0 auto", padding: 16 }}>
       <h2 style={{ margin: "0 0 4px", fontSize: 20, color: "#1e293b" }}>Agreement Compliance Tracker</h2>
+      <EducationalNotice />
       <p style={{ margin: "0 0 16px", fontSize: 13, color: "#64748b" }}>Track whether mediation agreement terms are being followed by both parties.</p>
 
       {items.length > 0 && (
@@ -188,6 +189,31 @@ export default function ComplianceTracker() {
       <div style={{ marginTop: 16, padding: 10, background: "#fef3c7", borderRadius: 8, fontSize: 12, color: "#92400e" }}>
         This tool helps you track agreement compliance for your own awareness. It is not a legal enforcement mechanism. If agreement terms are not being followed, consult your attorney or return to mediation.
       </div>
+    </div>
+  );
+}
+
+// --- Standard educational notice. Keep identical in every tool in app/;
+// scripts/check-notice.mjs fails CI if it is missing. ---
+const NOTICE_STORAGE_PREFIX = "mediation-";
+function EducationalNotice() {
+  const clearSavedData = () => {
+    if (!window.confirm("Delete everything these mediation tools have saved in this browser on this device? This cannot be undone.")) return;
+    try {
+      Object.keys(window.localStorage)
+        .filter((k) => k.startsWith(NOTICE_STORAGE_PREFIX))
+        .forEach((k) => window.localStorage.removeItem(k));
+    } catch {
+      // storage unavailable
+    }
+    window.location.reload();
+  };
+  return (
+    <div role="note" data-educational-notice style={{ margin: "0 0 14px", padding: "8px 12px", background: "#f1f5f9", borderLeft: "4px solid #475569", borderRadius: 6, fontSize: 12, color: "#334155", lineHeight: 1.5 }}>
+      <strong>Educational information only.</strong> Not legal advice; using this tool creates no attorney-client or other professional relationship. What you enter is saved only in this browser on this device. In danger now? Call 911. Crisis support: call or text 988. National Domestic Violence Hotline: 1-800-799-7233.{" "}
+      <button type="button" onClick={clearSavedData} style={{ marginLeft: 4, padding: "1px 8px", fontSize: 12, border: "1px solid #94a3b8", borderRadius: 4, background: "#fff", color: "#334155", cursor: "pointer" }}>
+        Clear saved data
+      </button>
     </div>
   );
 }

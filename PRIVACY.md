@@ -1,0 +1,27 @@
+# Privacy — Access to Mediation interactive tools
+
+This page describes what the tools in `app/` do with what you type. It is educational information, not legal advice.
+
+## Where your entries go
+
+- **Only to your own browser.** Each tool saves its form state in the browser's `localStorage` on the device you are using, under a key that starts with `mediation-` (for example `mediation-risk-assessment`).
+- **Nothing is sent to a server.** The tools make no network requests, use no analytics and set no cookies.
+- **Nothing you type goes into the page address.** The tool gallery puts only the tool's name in the URL (for example `#child-support-calc`).
+- **Downloads are files you save yourself.** "Download" buttons create a text file on your device. Where it goes after that is up to you.
+
+## Removing your data
+
+- Every tool has a **Clear saved data** button in its notice. It deletes every `mediation-` entry in this browser on this device after you confirm.
+- Some tools also have their own **Clear All** button, which clears only that tool.
+- Clearing your browser's site data for the page removes everything as well.
+
+## Things to keep in mind
+
+- **Shared or public computers:** anyone who uses the same browser profile later can see saved entries. Clear saved data when you finish.
+- **Sensitive screening:** the Domestic Abuse Risk Assessment is meant for a mediator's confidential, individual screening. Do not complete it on a device the other party can access.
+- **Use initials or roles** ("Parent A") rather than full names, case numbers or addresses when you can.
+- **Hosted copies** (for example a Claude artifact or a website someone else runs) may follow different rules. Check the host's privacy terms.
+
+## Reporting a privacy problem
+
+See [SECURITY.md](SECURITY.md).
