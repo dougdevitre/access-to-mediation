@@ -1,5 +1,8 @@
 # Access to Mediation
 
+> [!IMPORTANT]
+> **Educational information only.** Access to Mediation is not legal, medical, mental health, financial or safety advice, and using it creates no professional relationship. **In danger now? Call 911. For crisis support, call or text 988.** Confirm anything important with the official source or a licensed professional. Read the full [disclaimer](DISCLAIMER.md).
+
 **Free, open-source practice tools for family mediators and the parties they serve — grounded in published model standards, built for real-world use.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -238,6 +241,20 @@ State-specific guides mapping model standards to local law:
 **Want to add your state?** Use the [contributor template](jurisdictions/TEMPLATE.md) and submit a pull request.
 
 ---
+
+## Development
+
+```bash
+npm ci
+npm run dev      # gallery of all tools at http://localhost:5173
+npm test         # unit tests (risk scoring, child support estimator)
+npm run build    # compiles every tool in app/ into dist/
+npm run ci       # notice check + tests + build (what CI runs)
+```
+
+Each tool in `app/` stays a single self-contained file (React only, no local imports) so it can still be pasted into a Claude artifact or any React sandbox. Pure logic that needs tests is exported from the tool file itself.
+
+Every tool must show the standard educational notice; `npm run check:notice` fails otherwise. See [PRIVACY.md](PRIVACY.md) for what the tools store.
 
 ## Repository Structure
 

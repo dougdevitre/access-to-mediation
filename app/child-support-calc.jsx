@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from "react";
 
 const STORAGE_KEY = "mediation-cs-calc";
 
-const STATES = [
+export const STATES = [
   { id: "general", name: "General (Income Shares Model)", model: "income_shares", desc: "Used by ~40 states. Support based on both parents' combined income and parenting time split." },
   { id: "ca", name: "California", model: "income_shares", desc: "Based on CA Family Code 4055. Uses both incomes, tax filing status, and timeshare." },
   { id: "ny", name: "New York", model: "income_shares", desc: "Based on DRL 240(1-b). Combined parental income with statutory percentages." },
@@ -11,7 +11,7 @@ const STATES = [
   { id: "mo", name: "Missouri", model: "income_shares", desc: "Based on Form 14. Combined adjusted gross income with presumed support amount." },
 ];
 
-const TX_PERCENTAGES = { 1: 0.20, 2: 0.25, 3: 0.30, 4: 0.35, 5: 0.40 };
+export const TX_PERCENTAGES = { 1: 0.20, 2: 0.25, 3: 0.30, 4: 0.35, 5: 0.40 };
 
 function loadFromStorage() {
   try { const d = localStorage.getItem(STORAGE_KEY); return d ? JSON.parse(d) : null; } catch { return null; }
@@ -27,6 +27,75 @@ function downloadFile(content, filename) {
 }
 
 function fmt(n) { return "$" + Math.round(n).toLocaleString(); }
+
+// Non-negative number from a form value; blank or invalid -> 0.
+const toAmount = (v) => { const n = parseFloat(v); return Number.isFinite(n) && n > 0 ? n : 0; };
+// Overnights clamped to 0..365. Blank -> 182 (about half); an entered 0 stays 0.
+const toOvernights = (v) => {
+  if (v === "" || v === null || v === undefined) return 182;
+  const n = parseInt(v, 10);
+  return Number.isFinite(n) ? Math.min(365, Math.max(0, n)) : 182;
+};
+
+/**
+ * Pure estimate (exported for tests). Inputs are raw form values.
+ * Simplified for discussion only: income-shares states all use the same
+ * generic percentage table below, not each state's official schedule.
+ */
+export function computeChildSupport({ state = "general", incomeA, incomeB, children = 1, overnightsA, healthcare, childcare, parentAName = "Parent A", parentBName = "Parent B" }) {
+  const iA = toAmount(incomeA);
+  const iB = toAmount(incomeB);
+  const nChildren = Math.min(5, Math.max(1, parseInt(children, 10) || 1));
+  const oA = toOvernights(overnightsA);
+  const oB = 365 - oA;
+  const hc = toAmount(healthcare);
+  const cc = toAmount(childcare);
+
+  const combined = iA + iB;
+  const shareA = combined > 0 ? iA / combined : 0.5;
+  const shareB = combined > 0 ? iB / combined : 0.5;
+  const timeshareA = oA / 365;
+  const timeshareB = oB / 365;
+
+  const basePctMap = { 1: 0.17, 2: 0.25, 3: 0.29, 4: 0.31, 5: 0.34 };
+  const basicObligation = combined * basePctMap[nChildren];
+  const adjustedObligation = basicObligation + hc + cc;
+
+  let obligorName, obligeeName, monthlySupport;
+
+  if (state === "tx") {
+    // Texas percentage model: obligor is the parent with fewer overnights.
+    const pct = TX_PERCENTAGES[nChildren];
+    if (oA < oB) { obligorName = parentAName; obligeeName = parentBName; monthlySupport = iA * pct; }
+    else { obligorName = parentBName; obligeeName = parentAName; monthlySupport = iB * pct; }
+  } else {
+    const obligationA = adjustedObligation * shareA;
+    const obligationB = adjustedObligation * shareB;
+    const adjustmentFactor = Math.abs(timeshareA - 0.5) * 2;
+    if (shareA > shareB && timeshareA < 0.5) {
+      obligorName = parentAName; obligeeName = parentBName;
+      monthlySupport = (obligationA - basicObligation * timeshareA) * (1 + adjustmentFactor * 0.2);
+    } else if (shareB > shareA && timeshareB < 0.5) {
+      obligorName = parentBName; obligeeName = parentAName;
+      monthlySupport = (obligationB - basicObligation * timeshareB) * (1 + adjustmentFactor * 0.2);
+    } else if (oA < oB) {
+      obligorName = parentAName; obligeeName = parentBName;
+      monthlySupport = Math.abs(obligationA - basicObligation * timeshareA);
+    } else {
+      obligorName = parentBName; obligeeName = parentAName;
+      monthlySupport = Math.abs(obligationB - basicObligation * timeshareB);
+    }
+  }
+  monthlySupport = Math.max(0, monthlySupport);
+
+  return {
+    iA, iB, nChildren, oA, oB, hc, cc, combined, shareA, shareB, timeshareA, timeshareB,
+    basicObligation, adjustedObligation, obligorName, obligeeName, monthlySupport, annualSupport: monthlySupport * 12,
+  };
+}
+
+export const SIMPLIFIED_NOTE = "Simplified estimate. California, New York, Florida, Missouri and General all use one generic income-shares table here, not that state's official schedule or worksheet.";
+export const TX_NET_NOTE = "Texas guidelines apply to net resources, not gross income. Entering gross income will overstate this estimate.";
 
 export default function ChildSupportCalc() {
   const stored = loadFromStorage();
@@ -44,74 +113,12 @@ export default function ChildSupportCalc() {
     saveToStorage({ state, incomeA, incomeB, children, overnightsA, healthcare, childcare, parentAName, parentBName });
   }, [state, incomeA, incomeB, children, overnightsA, healthcare, childcare, parentAName, parentBName]);
 
-  const iA = parseFloat(incomeA) || 0;
-  const iB = parseFloat(incomeB) || 0;
-  const nChildren = parseInt(children) || 1;
-  const oA = parseInt(overnightsA) || 182;
-  const oB = 365 - oA;
-  const hc = parseFloat(healthcare) || 0;
-  const cc = parseFloat(childcare) || 0;
-
   const stateInfo = STATES.find((s) => s.id === state);
 
-  const { combined, shareA, shareB, timeshareA, timeshareB, basicObligation, adjustedObligation, obligorName, obligeeName, monthlySupport, annualSupport } = useMemo(() => {
-    const combined = iA + iB;
-    const shareA = combined > 0 ? iA / combined : 0.5;
-    const shareB = combined > 0 ? iB / combined : 0.5;
-    const timeshareA = oA / 365;
-    const timeshareB = oB / 365;
-
-    // Basic income shares calculation
-    const basePctMap = { 1: 0.17, 2: 0.25, 3: 0.29, 4: 0.31, 5: 0.34 };
-    const basePct = basePctMap[Math.min(nChildren, 5)] || 0.17;
-    const basicObligation = combined * basePct;
-    const adjustedObligation = basicObligation + hc + cc;
-
-    let obligorName, obligeeName, monthlySupport, annualSupport;
-
-    if (state === "tx") {
-      // Texas percentage model
-      const pct = TX_PERCENTAGES[Math.min(nChildren, 5)] || 0.20;
-      // Obligor is the parent with fewer overnights
-      if (oA < oB) {
-        obligorName = parentAName;
-        obligeeName = parentBName;
-        monthlySupport = (iA * pct);
-      } else {
-        obligorName = parentBName;
-        obligeeName = parentAName;
-        monthlySupport = (iB * pct);
-      }
-      annualSupport = monthlySupport * 12;
-    } else {
-      // Income shares model
-      const obligationA = adjustedObligation * shareA;
-      const obligationB = adjustedObligation * shareB;
-      // Adjust for parenting time
-      const adjustmentFactor = Math.abs(timeshareA - 0.5) * 2;
-      if (shareA > shareB && timeshareA < 0.5) {
-        obligorName = parentAName;
-        obligeeName = parentBName;
-        monthlySupport = (obligationA - (basicObligation * timeshareA)) * (1 + adjustmentFactor * 0.2);
-      } else if (shareB > shareA && timeshareB < 0.5) {
-        obligorName = parentBName;
-        obligeeName = parentAName;
-        monthlySupport = (obligationB - (basicObligation * timeshareB)) * (1 + adjustmentFactor * 0.2);
-      } else if (oA < oB) {
-        obligorName = parentAName;
-        obligeeName = parentBName;
-        monthlySupport = Math.abs(obligationA - (basicObligation * timeshareA));
-      } else {
-        obligorName = parentBName;
-        obligeeName = parentAName;
-        monthlySupport = Math.abs(obligationB - (basicObligation * timeshareB));
-      }
-      monthlySupport = Math.max(0, monthlySupport);
-      annualSupport = monthlySupport * 12;
-    }
-
-    return { combined, shareA, shareB, timeshareA, timeshareB, basicObligation, adjustedObligation, obligorName, obligeeName, monthlySupport, annualSupport };
-  }, [state, iA, iB, nChildren, oA, oB, hc, cc, parentAName, parentBName]);
+  const { iA, iB, nChildren, oA, oB, hc, cc, combined, shareA, shareB, timeshareA, timeshareB, obligorName, obligeeName, monthlySupport, annualSupport } = useMemo(
+    () => computeChildSupport({ state, incomeA, incomeB, children, overnightsA, healthcare, childcare, parentAName, parentBName }),
+    [state, incomeA, incomeB, children, overnightsA, healthcare, childcare, parentAName, parentBName],
+  );
 
   const exportCalc = () => {
     const lines = [
@@ -131,6 +138,7 @@ export default function ChildSupportCalc() {
       `  Obligee: ${obligeeName}`,
       `  Estimated monthly support: ${fmt(monthlySupport)}`,
       `  Estimated annual support: ${fmt(annualSupport)}`, "",
+      `  ${state === "tx" ? TX_NET_NOTE : SIMPLIFIED_NOTE}`, "",
       "IMPORTANT DISCLAIMERS:",
       "  This is a ROUGH ESTIMATE for discussion purposes only.",
       "  Actual child support is calculated using your state's official",
@@ -148,6 +156,7 @@ export default function ChildSupportCalc() {
   return (
     <div style={{ fontFamily: "system-ui, sans-serif", maxWidth: 700, margin: "0 auto", padding: 16 }}>
       <h2 style={{ margin: "0 0 4px", fontSize: 20, color: "#1e293b" }}>Child Support Estimator</h2>
+      <EducationalNotice />
       <p style={{ margin: "0 0 16px", fontSize: 13, color: "#64748b" }}>Rough estimate based on state guidelines. For discussion purposes — not a legal calculation.</p>
 
       <div style={cardStyle}>
@@ -227,6 +236,9 @@ export default function ChildSupportCalc() {
           <div style={{ fontSize: 14, color: "#334155", textAlign: "center" }}>
             <strong>{obligorName}</strong> pays <strong>{obligeeName}</strong>
           </div>
+          <div style={{ marginTop: 8, fontSize: 12, color: "#92400e", textAlign: "center" }}>
+            {state === "tx" ? TX_NET_NOTE : SIMPLIFIED_NOTE}
+          </div>
           <div style={{ marginTop: 8, fontSize: 12, color: "#64748b", textAlign: "center" }}>
             Income share: {parentAName} {Math.round(shareA * 100)}% · {parentBName} {Math.round(shareB * 100)}%
           </div>
@@ -239,6 +251,31 @@ export default function ChildSupportCalc() {
       <div style={{ padding: 10, background: "#eff6ff", borderRadius: 8, fontSize: 12, color: "#1e40af" }}>
         Courts make the final determination. Deviations from guidelines require court approval and a finding that the deviation serves the children's best interests.
       </div>
+    </div>
+  );
+}
+
+// --- Standard educational notice. Keep identical in every tool in app/;
+// scripts/check-notice.mjs fails CI if it is missing. ---
+const NOTICE_STORAGE_PREFIX = "mediation-";
+function EducationalNotice() {
+  const clearSavedData = () => {
+    if (!window.confirm("Delete everything these mediation tools have saved in this browser on this device? This cannot be undone.")) return;
+    try {
+      Object.keys(window.localStorage)
+        .filter((k) => k.startsWith(NOTICE_STORAGE_PREFIX))
+        .forEach((k) => window.localStorage.removeItem(k));
+    } catch {
+      // storage unavailable
+    }
+    window.location.reload();
+  };
+  return (
+    <div role="note" data-educational-notice style={{ margin: "0 0 14px", padding: "8px 12px", background: "#f1f5f9", borderLeft: "4px solid #475569", borderRadius: 6, fontSize: 12, color: "#334155", lineHeight: 1.5 }}>
+      <strong>Educational information only.</strong> Not legal advice; using this tool creates no attorney-client or other professional relationship. What you enter is saved only in this browser on this device. In danger now? Call 911. Crisis support: call or text 988. National Domestic Violence Hotline: 1-800-799-7233.{" "}
+      <button type="button" onClick={clearSavedData} style={{ marginLeft: 4, padding: "1px 8px", fontSize: 12, border: "1px solid #94a3b8", borderRadius: 4, background: "#fff", color: "#334155", cursor: "pointer" }}>
+        Clear saved data
+      </button>
     </div>
   );
 }

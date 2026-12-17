@@ -224,6 +224,7 @@ export default function ParentingPlanBuilder() {
             </button>
           </div>
         </div>
+        <EducationalNotice />
         {summary.length === 0 && <p style={{ color: "#64748b" }}>No provisions selected yet. Go back and select provisions to include in the plan.</p>}
         {summary.map((s) => (
           <div key={s.category} style={{ marginBottom: 20, background: "#f8fafc", borderRadius: 8, padding: 16, border: "1px solid #e2e8f0" }}>
@@ -256,6 +257,7 @@ export default function ParentingPlanBuilder() {
     <div style={{ fontFamily: "system-ui, sans-serif", maxWidth: 700, margin: "0 auto", padding: 16 }}>
       <div style={{ marginBottom: 16 }}>
         <h2 style={{ margin: "0 0 4px", fontSize: 20, color: "#1e293b" }}>Parenting Plan Builder</h2>
+        <EducationalNotice />
         <p style={{ margin: 0, fontSize: 13, color: "#64748b" }}>Select provisions to include. Add notes for each. Based on 2025 AFCC/ABA Model Standards.</p>
       </div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12, padding: "8px 12px", background: "#eff6ff", borderRadius: 8 }}>
@@ -318,6 +320,31 @@ export default function ParentingPlanBuilder() {
       <div style={{ marginTop: 16, padding: 12, background: "#fef3c7", borderRadius: 8, fontSize: 12, color: "#92400e" }}>
         This is a mediation working tool, not a legal document. Any final parenting plan should be reviewed by each party's independent attorney.
       </div>
+    </div>
+  );
+}
+
+// --- Standard educational notice. Keep identical in every tool in app/;
+// scripts/check-notice.mjs fails CI if it is missing. ---
+const NOTICE_STORAGE_PREFIX = "mediation-";
+function EducationalNotice() {
+  const clearSavedData = () => {
+    if (!window.confirm("Delete everything these mediation tools have saved in this browser on this device? This cannot be undone.")) return;
+    try {
+      Object.keys(window.localStorage)
+        .filter((k) => k.startsWith(NOTICE_STORAGE_PREFIX))
+        .forEach((k) => window.localStorage.removeItem(k));
+    } catch {
+      // storage unavailable
+    }
+    window.location.reload();
+  };
+  return (
+    <div role="note" data-educational-notice style={{ margin: "0 0 14px", padding: "8px 12px", background: "#f1f5f9", borderLeft: "4px solid #475569", borderRadius: 6, fontSize: 12, color: "#334155", lineHeight: 1.5 }}>
+      <strong>Educational information only.</strong> Not legal advice; using this tool creates no attorney-client or other professional relationship. What you enter is saved only in this browser on this device. In danger now? Call 911. Crisis support: call or text 988. National Domestic Violence Hotline: 1-800-799-7233.{" "}
+      <button type="button" onClick={clearSavedData} style={{ marginLeft: 4, padding: "1px 8px", fontSize: 12, border: "1px solid #94a3b8", borderRadius: 4, background: "#fff", color: "#334155", cursor: "pointer" }}>
+        Clear saved data
+      </button>
     </div>
   );
 }

@@ -1,0 +1,54 @@
+import { StrictMode, Suspense, lazy, useMemo, useState } from "react";
+import { createRoot } from "react-dom/client";
+import "../app/print-styles.css";
+
+// Every app/*.jsx default export is a standalone tool.
+const modules = import.meta.glob("../app/*.jsx");
+
+const TOOLS = Object.keys(modules)
+  .map((path) => {
+    const id = path.split("/").pop().replace(/\.jsx$/, "");
+    const name = id.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+    return { id, name, path };
+  })
+  .sort((a, b) => a.name.localeCompare(b.name));
+
+function initialToolId() {
+  const fromHash = window.location.hash.slice(1);
+  return TOOLS.some((t) => t.id === fromHash) ? fromHash : "mediator-dashboard";
+}
+
+function Gallery() {
+  const [toolId, setToolId] = useState(initialToolId);
+  const tool = TOOLS.find((t) => t.id === toolId) ?? TOOLS[0];
+  const Tool = useMemo(() => lazy(modules[tool.path]), [tool.path]);
+
+  const choose = (id) => {
+    setToolId(id);
+    // Only the tool's name goes in the URL; never anything a user types.
+    window.history.replaceState(null, "", `#${id}`);
+  };
+
+  return (
+    <div style={{ fontFamily: "system-ui, sans-serif" }}>
+      <header style={{ padding: "10px 16px", borderBottom: "1px solid #e2e8f0", display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
+        <strong style={{ color: "#1e3a5f" }}>Access to Mediation</strong>
+        <label htmlFor="tool-picker" style={{ fontSize: 13, color: "#475569" }}>Tool</label>
+        <select id="tool-picker" value={tool.id} onChange={(e) => choose(e.target.value)} style={{ padding: 6, borderRadius: 6 }}>
+          {TOOLS.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+        </select>
+      </header>
+      <main>
+        <Suspense fallback={<p style={{ padding: 16 }}>Loading…</p>}>
+          <Tool />
+        </Suspense>
+      </main>
+    </div>
+  );
+}
+
+createRoot(document.getElementById("root")).render(
+  <StrictMode>
+    <Gallery />
+  </StrictMode>,
+);
