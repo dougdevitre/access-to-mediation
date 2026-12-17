@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from "react";
 
 const STORAGE_KEY = "mediation-risk-assessment";
 
-const DOMAINS = [
+export const DOMAINS = [
   {
     id: "physical",
     label: "Physical Violence",
@@ -77,10 +77,10 @@ const DOMAINS = [
   },
 ];
 
-const PROCESS_MODS = {
+export const PROCESS_MODS = {
   low: [
-    "Standard joint mediation is likely appropriate",
-    "Monitor for indicators throughout the process",
+    "Joint mediation may be appropriate; keep screening throughout the process",
+    "No indicators reported does not mean no risk; re-screen if anything changes",
     "Ensure both parties understand voluntary participation",
   ],
   moderate: [
@@ -97,12 +97,12 @@ const PROCESS_MODS = {
     "Coordinate with affected party's DV advocate",
     "Consider whether mediation is appropriate at all",
     "If proceeding: short sessions, frequent breaks, code word for exit",
-    "Provide DV hotline and local resources",
+    "Provide DV hotline (1-800-799-7233) and local resources; 911 for immediate danger",
     "Consult with supervisor or peer before proceeding",
   ],
   critical: [
     "Mediation is likely NOT appropriate — safety cannot be ensured",
-    "Provide immediate safety resources and referrals",
+    "Provide immediate safety resources and referrals; 911 for immediate danger",
     "Contact local DV services: National Hotline 1-800-799-7233",
     "Assess mandatory reporting obligations",
     "Document screening results (confidential mediator notes)",
@@ -110,6 +110,72 @@ const PROCESS_MODS = {
     "Do not share screening results with the other party",
   ],
 };
+
+// Widely recognized lethality / severe-harm indicators. Any one of these
+// reported ("yes" or "sometimes") sets a minimum level regardless of the
+// overall percentage, so a few severe answers can never read as "low".
+export const RED_FLAGS = [
+  "phys_strangulation",
+  "phys_weapon",
+  "phys_escalating",
+  "cc_fear",
+  "child_direct",
+  "child_threats",
+  "risk_access_weapons",
+  "risk_stalk",
+];
+
+const PHYSICAL_OR_CHILD_DOMAINS = ["physical", "child_safety"];
+const LEVELS = ["low", "moderate", "high", "critical"];
+const atLeast = (level, floor) => (LEVELS.indexOf(level) >= LEVELS.indexOf(floor) ? level : floor);
+const isReported = (v) => v === "yes" || v === "sometimes";
+
+/**
+ * Pure scoring function (exported for tests).
+ * Level = max(percentage band, safety floor):
+ *   - 2+ red flags reported  -> at least "critical"
+ *   - 1 red flag reported    -> at least "high"
+ *   - any physical-violence or child-safety indicator reported -> at least "moderate"
+ */
+export function scoreRisk(responses) {
+  const domainScores = DOMAINS.map((domain) => {
+    let score = 0, maxScore = 0;
+    domain.indicators.forEach((ind) => {
+      maxScore += ind.severity * domain.weight;
+      if (responses[ind.id] === "yes") score += ind.severity * domain.weight;
+      else if (responses[ind.id] === "sometimes") score += ind.severity * domain.weight * 0.5;
+    });
+    return { ...domain, score, maxScore, pct: maxScore > 0 ? Math.round((score / maxScore) * 100) : 0 };
+  });
+  const totalScore = domainScores.reduce((s, d) => s + d.score, 0);
+  const totalMaxScore = domainScores.reduce((s, d) => s + d.maxScore, 0);
+  const overallPct = totalMaxScore > 0 ? Math.round((totalScore / totalMaxScore) * 100) : 0;
+  let riskLevel = overallPct >= 60 ? "critical" : overallPct >= 35 ? "high" : overallPct >= 15 ? "moderate" : "low";
+
+  const redFlagsPresent = RED_FLAGS.filter((id) => isReported(responses[id]));
+  const physicalOrChild = DOMAINS.filter((d) => PHYSICAL_OR_CHILD_DOMAINS.includes(d.id))
+    .some((d) => d.indicators.some((i) => isReported(responses[i.id])));
+
+  let floorReason = null;
+  const bandLevel = riskLevel;
+  if (redFlagsPresent.length >= 2) riskLevel = atLeast(riskLevel, "critical");
+  else if (redFlagsPresent.length === 1) riskLevel = atLeast(riskLevel, "high");
+  else if (physicalOrChild) riskLevel = atLeast(riskLevel, "moderate");
+  if (riskLevel !== bandLevel) {
+    floorReason = redFlagsPresent.length > 0
+      ? `Raised from the score band because ${redFlagsPresent.length} severe-harm indicator${redFlagsPresent.length > 1 ? "s were" : " was"} reported.`
+      : "Raised from the score band because physical violence or a child-safety concern was reported.";
+  }
+
+  const vals = Object.values(responses);
+  return {
+    domainScores, totalScore, totalMaxScore, overallPct, riskLevel, redFlagsPresent, floorReason,
+    riskColor: { low: "#16a34a", moderate: "#ca8a04", high: "#dc2626", critical: "#7f1d1d" }[riskLevel],
+    riskLabel: { low: "Low Risk", moderate: "Moderate Risk", high: "High Risk", critical: "Critical Risk" }[riskLevel],
+    yesCount: vals.filter((v) => v === "yes").length,
+    sometimesCount: vals.filter((v) => v === "sometimes").length,
+  };
+}
 
 function loadFromStorage() {
   try { const d = localStorage.getItem(STORAGE_KEY); return d ? JSON.parse(d) : null; } catch { return null; }
@@ -139,35 +205,13 @@ export default function RiskAssessment() {
   const totalIndicators = DOMAINS.reduce((s, d) => s + d.indicators.length, 0);
 
   // Calculate risk score
-  const { domainScores, totalScore, totalMaxScore, overallPct, riskLevel, riskColor, riskLabel, yesCount, sometimesCount } = useMemo(() => {
-    const ds = DOMAINS.map((domain) => {
-      let score = 0, maxScore = 0;
-      domain.indicators.forEach((ind) => {
-        maxScore += ind.severity * domain.weight;
-        if (responses[ind.id] === "yes") score += ind.severity * domain.weight;
-        else if (responses[ind.id] === "sometimes") score += (ind.severity * domain.weight) * 0.5;
-      });
-      return { ...domain, score, maxScore, pct: maxScore > 0 ? Math.round((score / maxScore) * 100) : 0 };
-    });
-    const ts = ds.reduce((s, d) => s + d.score, 0);
-    const tms = ds.reduce((s, d) => s + d.maxScore, 0);
-    const op = tms > 0 ? Math.round((ts / tms) * 100) : 0;
-    const rl = op >= 60 ? "critical" : op >= 35 ? "high" : op >= 15 ? "moderate" : "low";
-    const vals = Object.values(responses);
-    return {
-      domainScores: ds, totalScore: ts, totalMaxScore: tms, overallPct: op, riskLevel: rl,
-      riskColor: { low: "#16a34a", moderate: "#ca8a04", high: "#dc2626", critical: "#7f1d1d" }[rl],
-      riskLabel: { low: "Low Risk", moderate: "Moderate Risk", high: "High Risk", critical: "Critical Risk" }[rl],
-      yesCount: vals.filter((v) => v === "yes").length,
-      sometimesCount: vals.filter((v) => v === "sometimes").length,
-    };
-  }, [responses]);
+  const { domainScores, overallPct, riskLevel, riskColor, riskLabel, yesCount, sometimesCount, redFlagsPresent, floorReason } = useMemo(() => scoreRisk(responses), [responses]);
 
 
   const exportAssessment = () => {
     const lines = [
       "CONFIDENTIAL — DOMESTIC ABUSE RISK ASSESSMENT", "=".repeat(50),
-      `Date: ${new Date().toLocaleDateString()}`, `Risk Level: ${riskLabel} (${overallPct}%)`,
+      `Date: ${new Date().toLocaleDateString()}`, `Risk Level: ${riskLabel} (${overallPct}%)`, ...(floorReason ? [floorReason] : []),
       `Indicators present: ${yesCount} yes, ${sometimesCount} sometimes, out of ${totalIndicators}`, "",
       "DOMAIN SCORES:", "-".repeat(30),
     ];
@@ -199,11 +243,13 @@ export default function RiskAssessment() {
             <button onClick={exportAssessment} style={{ padding: "6px 14px", borderRadius: 6, border: "none", background: "#16a34a", color: "#fff", cursor: "pointer", fontSize: 13 }}>Download</button>
           </div>
         </div>
+        <EducationalNotice />
 
         <div style={{ textAlign: "center", padding: 24, background: riskLevel === "low" ? "#f0fdf4" : riskLevel === "moderate" ? "#fefce8" : "#fef2f2", borderRadius: 12, border: `2px solid ${riskColor}`, marginBottom: 16 }}>
           <div style={{ fontSize: 36, fontWeight: 700, color: riskColor }}>{riskLabel}</div>
           <div style={{ fontSize: 16, color: riskColor, marginTop: 4 }}>Score: {overallPct}%</div>
           <div style={{ fontSize: 13, color: "#64748b", marginTop: 4 }}>{yesCount} indicators present, {sometimesCount} sometimes</div>
+          {floorReason && <div style={{ fontSize: 13, color: riskColor, marginTop: 8, fontWeight: 600 }}>{floorReason}</div>}
         </div>
 
         <h3 style={{ fontSize: 15, color: "#0f172a", marginBottom: 8 }}>Domain Breakdown</h3>
@@ -238,6 +284,7 @@ export default function RiskAssessment() {
   return (
     <div style={{ fontFamily: "system-ui, sans-serif", maxWidth: 700, margin: "0 auto", padding: 16 }}>
       <h2 style={{ margin: "0 0 4px", fontSize: 20, color: "#1e293b" }}>Domestic Abuse Risk Assessment</h2>
+      <EducationalNotice />
       <p style={{ margin: "0 0 4px", fontSize: 13, color: "#64748b" }}>Confidential screening tool per 2025 Standard V. Complete during individual pre-mediation sessions.</p>
       <p style={{ margin: "0 0 16px", fontSize: 12, color: "#dc2626", fontWeight: 600 }}>CONFIDENTIAL — Do not share with the other party.</p>
 
@@ -276,6 +323,31 @@ export default function RiskAssessment() {
           </div>
         </div>
       ))}
+    </div>
+  );
+}
+
+// --- Standard educational notice. Keep identical in every tool in app/;
+// scripts/check-notice.mjs fails CI if it is missing. ---
+const NOTICE_STORAGE_PREFIX = "mediation-";
+function EducationalNotice() {
+  const clearSavedData = () => {
+    if (!window.confirm("Delete everything these mediation tools have saved in this browser on this device? This cannot be undone.")) return;
+    try {
+      Object.keys(window.localStorage)
+        .filter((k) => k.startsWith(NOTICE_STORAGE_PREFIX))
+        .forEach((k) => window.localStorage.removeItem(k));
+    } catch {
+      // storage unavailable
+    }
+    window.location.reload();
+  };
+  return (
+    <div role="note" data-educational-notice style={{ margin: "0 0 14px", padding: "8px 12px", background: "#f1f5f9", borderLeft: "4px solid #475569", borderRadius: 6, fontSize: 12, color: "#334155", lineHeight: 1.5 }}>
+      <strong>Educational information only.</strong> Not legal advice; using this tool creates no attorney-client or other professional relationship. What you enter is saved only in this browser on this device. In danger now? Call 911. Crisis support: call or text 988. National Domestic Violence Hotline: 1-800-799-7233.{" "}
+      <button type="button" onClick={clearSavedData} style={{ marginLeft: 4, padding: "1px 8px", fontSize: 12, border: "1px solid #94a3b8", borderRadius: 4, background: "#fff", color: "#334155", cursor: "pointer" }}>
+        Clear saved data
+      </button>
     </div>
   );
 }
