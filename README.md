@@ -33,9 +33,14 @@ Every resource in this repository is grounded in these standards, with the appli
 
 ## Live Demo
 
-**Try the interactive tools now** — no installation required:
+The 20 interactive tools are moving to **mediation.dougdevitre.org**. Until that address is live, run them on your own computer:
 
-**[Launch Access to Mediation](https://dougdevitre.github.io/mediation/)** — 20 interactive tools for mediators and parties, 25 practice scenarios, and 20 reference guides — all working directly in your browser.
+```bash
+npm ci
+npm run dev   # the tool gallery opens at http://localhost:5173
+```
+
+Everything runs in your browser, and nothing you type is sent anywhere. See [PRIVACY.md](PRIVACY.md) for what the tools save on your device.
 
 ---
 
@@ -150,7 +155,7 @@ Word format versions: `docs/intake-questionnaire.docx`, `docs/agreement-to-media
 ## Quick Start
 
 ### For Mediators
-1. **Try the live tools** at [dougdevitre.github.io/mediation](https://dougdevitre.github.io/mediation/)
+1. **Try the tools**: see [Live Demo](#live-demo) above
 2. **Run the Intake Workflow** to ensure every new case follows the complete screening process
 3. **Draft agreements faster** using the Agreement Clause Library's 40+ pre-written templates
 4. **Track your time** with the Session Timer for accurate billing
@@ -255,6 +260,8 @@ npm run ci       # notice check + tests + build (what CI runs)
 Each tool in `app/` stays a single self-contained file (React only, no local imports) so it can still be pasted into a Claude artifact or any React sandbox. Pure logic that needs tests is exported from the tool file itself.
 
 Every tool must show the standard educational notice; `npm run check:notice` fails otherwise. See [PRIVACY.md](PRIVACY.md) for what the tools store.
+
+`vercel.json` holds the hosting settings for the tool gallery: build with Vite, serve `dist/`, and send security headers that keep the tools from loading or sending anything to another site.
 
 ## Repository Structure
 
