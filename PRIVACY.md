@@ -4,7 +4,8 @@ This page describes what the tools in `app/` do with what you type. It is educat
 
 ## Where your entries go
 
-- **Only to your own browser.** Each tool saves its form state in the browser's `localStorage` on the device you are using, under a key that starts with `mediation-` (for example `mediation-risk-assessment`).
+- **Only to your own browser.** Each tool except the Domestic Abuse Risk Assessment saves its form state in the browser's `localStorage` on the device you are using, under a key that starts with `mediation-` (for example `mediation-parenting-plan`).
+- **The Domestic Abuse Risk Assessment saves nothing.** Its answers and notes stay in the open page only. Closing or reloading the page clears them. If an earlier version of the tool saved answers in this browser, they are deleted, without being shown, the next time the tool opens. Use its export button when you need a record.
 - **Nothing is sent to a server.** The tools make no network requests, use no analytics and set no cookies.
 - **Nothing you type goes into the page address.** The tool gallery puts only the tool's name in the URL (for example `#child-support-calc`).
 - **Downloads are files you save yourself.** "Download" buttons create a text file on your device. Where it goes after that is up to you.
@@ -18,7 +19,7 @@ This page describes what the tools in `app/` do with what you type. It is educat
 ## Things to keep in mind
 
 - **Shared or public computers:** anyone who uses the same browser profile later can see saved entries. Clear saved data when you finish.
-- **Sensitive screening:** the Domestic Abuse Risk Assessment is meant for a mediator's confidential, individual screening. Do not complete it on a device the other party can access.
+- **Sensitive screening:** the Domestic Abuse Risk Assessment is meant for a mediator's confidential, individual screening. It does not save answers, but an exported file and the browser's history can still be seen later. Do not complete it on a device the other party can access.
 - **Use initials or roles** ("Parent A") rather than full names, case numbers or addresses when you can.
 - **Hosted copies** (for example a Claude artifact or a website someone else runs) may follow different rules. Check the host's privacy terms.
 

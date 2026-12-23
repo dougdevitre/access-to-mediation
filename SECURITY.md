@@ -32,6 +32,7 @@ The interactive tools (Parenting Plan Builder, Compliance Dashboard, CE Tracker)
 - Data is **not** transmitted to any server
 - Clearing browser data will remove saved progress
 - Users should not enter personally identifiable client information into the tools
+- The Domestic Abuse Risk Assessment is the exception: it does not store answers in the browser at all. See [PRIVACY.md](PRIVACY.md)
 - The tools are designed for mediator practice management, not for storing client case data
 
 ### Content Integrity
