@@ -25,3 +25,12 @@ jobs:
         run: npm test
       - name: Build all tools
         run: npm run build
+
+      # The install file people upload to claude.ai. The Skill package workflow
+      # publishes it; this step proves on every pull request that it still builds.
+      - name: Make sure PyYAML is available
+        run: python3 -c 'import yaml' 2>/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q python3-yaml; }
+      - name: SKILL.md meets the claude.ai upload rules
+        run: python3 .github/scripts/check-skill-frontmatter.py SKILL.md access-to-mediation
+      - name: Build the install file
+        run: scripts/build-skill-zip.sh
