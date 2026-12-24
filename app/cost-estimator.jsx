@@ -105,10 +105,10 @@ export default function CostEstimator() {
     <div style={{ fontFamily: "system-ui, sans-serif", maxWidth: 700, margin: "0 auto", padding: 16 }}>
       <h2 style={{ margin: "0 0 4px", fontSize: 20, color: "#1e293b" }}>Mediation Cost Estimator</h2>
       <EducationalNotice />
-      <p style={{ margin: "0 0 16px", fontSize: 13, color: "#64748b" }}>Get a rough estimate of what mediation might cost based on your issues and circumstances.</p>
+      <p style={{ margin: "0 0 16px", fontSize: 13, color: "#475569" }}>Get a rough estimate of what mediation might cost based on your issues and circumstances.</p>
 
       <div style={cardStyle}>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8, marginBottom: 12 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(max(130px, 30%), 1fr))", gap: 8, marginBottom: 12 }}>
           <div>
             <label htmlFor="rate" style={{ display: "block", fontSize: 12, fontWeight: 600, color: "#475569", marginBottom: 2 }}>Hourly Rate ($)</label>
             <input id="rate" type="number" value={hourlyRate} onChange={(e) => setHourlyRate(e.target.value)} style={{ width: "100%", padding: 6, border: "1px solid #cbd5e1", borderRadius: 6, fontSize: 13, boxSizing: "border-box" }} />
@@ -131,7 +131,7 @@ export default function CostEstimator() {
         <h3 style={{ margin: "0 0 8px", fontSize: 15, color: "#0f172a" }}>What issues do you need to resolve?</h3>
         {["Children", "Financial", "Other"].map((cat) => (
           <div key={cat} style={{ marginBottom: 8 }}>
-            <div style={{ fontSize: 12, fontWeight: 600, color: "#64748b", marginBottom: 4 }}>{cat}</div>
+            <div style={{ fontSize: 12, fontWeight: 600, color: "#475569", marginBottom: 4 }}>{cat}</div>
             {ISSUE_COMPLEXITY.filter((i) => i.category === cat).map((issue) => (
               <label key={issue.id} htmlFor={`issue-${issue.id}`} style={{ display: "flex", alignItems: "center", gap: 8, padding: "3px 0", cursor: "pointer" }}>
                 <input id={`issue-${issue.id}`} type="checkbox" checked={issues.has(issue.id)} onChange={() => toggleIssue(issue.id)} style={{ accentColor: "#2563eb" }} />
@@ -144,7 +144,7 @@ export default function CostEstimator() {
 
       <div style={cardStyle}>
         <h3 style={{ margin: "0 0 8px", fontSize: 15, color: "#0f172a" }}>Any complexity factors?</h3>
-        <p style={{ margin: "0 0 8px", fontSize: 12, color: "#64748b" }}>These may increase the number of sessions needed.</p>
+        <p style={{ margin: "0 0 8px", fontSize: 12, color: "#475569" }}>These may increase the number of sessions needed.</p>
         {COMPLEXITY_FACTORS.map((f) => (
           <label key={f.id} htmlFor={`factor-${f.id}`} style={{ display: "flex", alignItems: "center", gap: 8, padding: "3px 0", cursor: "pointer" }}>
             <input id={`factor-${f.id}`} type="checkbox" checked={factors.has(f.id)} onChange={() => toggleFactor(f.id)} style={{ accentColor: "#f59e0b" }} />
@@ -155,27 +155,27 @@ export default function CostEstimator() {
 
       {issues.size > 0 && (
         <div style={{ padding: 20, background: "#f0fdf4", borderRadius: 8, border: "1px solid #bbf7d0", marginBottom: 16 }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
             <h3 style={{ margin: 0, fontSize: 16, color: "#0f172a" }}>Estimated Cost</h3>
-            <button onClick={exportEstimate} style={{ padding: "4px 12px", borderRadius: 6, border: "none", background: "#16a34a", color: "#fff", cursor: "pointer", fontSize: 12 }}>Download</button>
+            <button onClick={exportEstimate} style={{ minHeight: 24, padding: "4px 12px", borderRadius: 6, border: "none", background: "#15803d", color: "#fff", cursor: "pointer", fontSize: 12 }}>Download</button>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 12, marginBottom: 12 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(max(130px, 30%), 1fr))", gap: 12, marginBottom: 12 }}>
             <div style={{ textAlign: "center" }}>
-              <div style={{ fontSize: 13, color: "#64748b" }}>Sessions</div>
+              <div style={{ fontSize: 13, color: "#475569" }}>Sessions</div>
               <div style={{ fontSize: 20, fontWeight: 700, color: "#0f172a" }}>{adjustedSessions}</div>
             </div>
             <div style={{ textAlign: "center" }}>
-              <div style={{ fontSize: 13, color: "#64748b" }}>Total Hours</div>
+              <div style={{ fontSize: 13, color: "#475569" }}>Total Hours</div>
               <div style={{ fontSize: 20, fontWeight: 700, color: "#0f172a" }}>{totalHours}</div>
             </div>
             <div style={{ textAlign: "center" }}>
-              <div style={{ fontSize: 13, color: "#64748b" }}>Total Cost</div>
-              <div style={{ fontSize: 20, fontWeight: 700, color: "#16a34a" }}>{fmt(lowEst)} - {fmt(highEst)}</div>
+              <div style={{ fontSize: 13, color: "#475569" }}>Total Cost</div>
+              <div style={{ fontSize: 20, fontWeight: 700, color: "#166534", overflowWrap: "break-word" }}>{fmt(lowEst)} - {fmt(highEst)}</div>
             </div>
           </div>
           <div style={{ textAlign: "center", padding: 12, background: "#fff", borderRadius: 8, border: "1px solid #e2e8f0" }}>
-            <div style={{ fontSize: 13, color: "#64748b" }}>Your estimated cost {splitMethod === "equal" ? "(per party)" : ""}</div>
-            <div style={{ fontSize: 28, fontWeight: 700, color: "#1e40af" }}>{fmt(lowPerParty)} - {fmt(highPerParty)}</div>
+            <div style={{ fontSize: 13, color: "#475569" }}>Your estimated cost {splitMethod === "equal" ? "(per party)" : ""}</div>
+            <div style={{ fontSize: 28, fontWeight: 700, color: "#1e40af", overflowWrap: "break-word" }}>{fmt(lowPerParty)} - {fmt(highPerParty)}</div>
           </div>
           <div style={{ marginTop: 12, fontSize: 12, color: "#166534" }}>
             Tip: Parties who arrive prepared with financial documents and clear priorities typically need fewer sessions. Use the Mediation Readiness and Financial Disclosure tools to prepare.
@@ -183,7 +183,7 @@ export default function CostEstimator() {
         </div>
       )}
       {issues.size === 0 && (
-        <div style={{ padding: 20, textAlign: "center", color: "#94a3b8", fontSize: 14 }}>Select your issues above to see a cost estimate.</div>
+        <div style={{ padding: 20, textAlign: "center", color: "#475569", fontSize: 14 }}>Select your issues above to see a cost estimate.</div>
       )}
       <div style={{ padding: 10, background: "#fef3c7", borderRadius: 8, fontSize: 12, color: "#92400e" }}>
         This is a rough estimate for planning purposes. Actual costs depend on mediator rates in your area, party cooperation, case complexity, and preparation level. Many mediators offer free consultations to discuss fees.

@@ -25,10 +25,10 @@ export default function ComplianceTracker() {
 
   const CATEGORIES = [
     { id: "schedule", label: "Parenting Schedule", color: "#2563eb" },
-    { id: "financial", label: "Financial / Support", color: "#16a34a" },
+    { id: "financial", label: "Financial / Support", color: "#166534" },
     { id: "communication", label: "Communication", color: "#7c3aed" },
-    { id: "documents", label: "Documents / Records", color: "#ca8a04" },
-    { id: "other", label: "Other", color: "#64748b" },
+    { id: "documents", label: "Documents / Records", color: "#854d0e" },
+    { id: "other", label: "Other", color: "#475569" },
   ];
 
   const addItem = () => {
@@ -85,16 +85,16 @@ export default function ComplianceTracker() {
     <div style={{ fontFamily: "system-ui, sans-serif", maxWidth: 700, margin: "0 auto", padding: 16 }}>
       <h2 style={{ margin: "0 0 4px", fontSize: 20, color: "#1e293b" }}>Agreement Compliance Tracker</h2>
       <EducationalNotice />
-      <p style={{ margin: "0 0 16px", fontSize: 13, color: "#64748b" }}>Track whether mediation agreement terms are being followed by both parties.</p>
+      <p style={{ margin: "0 0 16px", fontSize: 13, color: "#475569" }}>Track whether mediation agreement terms are being followed by both parties.</p>
 
       {items.length > 0 && (
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 8, marginBottom: 16 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(max(110px, 22%), 1fr))", gap: 8, marginBottom: 16 }}>
           <div style={{ textAlign: "center", padding: 10, background: compliance >= 80 ? "#f0fdf4" : compliance >= 50 ? "#fefce8" : "#fef2f2", borderRadius: 8, border: "1px solid " + (compliance >= 80 ? "#bbf7d0" : compliance >= 50 ? "#fde68a" : "#fecaca") }}>
-            <div style={{ fontSize: 22, fontWeight: 700, color: compliance >= 80 ? "#16a34a" : compliance >= 50 ? "#ca8a04" : "#dc2626" }}>{compliance}%</div>
+            <div style={{ fontSize: 22, fontWeight: 700, color: compliance >= 80 ? "#166534" : compliance >= 50 ? "#854d0e" : "#b91c1c" }}>{compliance}%</div>
             <div style={{ fontSize: 11, color: "#475569" }}>Compliance</div>
           </div>
           <div style={{ textAlign: "center", padding: 10, background: "#f0fdf4", borderRadius: 8, border: "1px solid #bbf7d0" }}>
-            <div style={{ fontSize: 22, fontWeight: 700, color: "#16a34a" }}>{done.length}</div>
+            <div style={{ fontSize: 22, fontWeight: 700, color: "#166534" }}>{done.length}</div>
             <div style={{ fontSize: 11, color: "#166534" }}>Done</div>
           </div>
           <div style={{ textAlign: "center", padding: 10, background: "#eff6ff", borderRadius: 8, border: "1px solid #bfdbfe" }}>
@@ -102,20 +102,20 @@ export default function ComplianceTracker() {
             <div style={{ fontSize: 11, color: "#1e40af" }}>Pending</div>
           </div>
           <div style={{ textAlign: "center", padding: 10, background: overdue.length > 0 ? "#fef2f2" : "#f8fafc", borderRadius: 8, border: "1px solid " + (overdue.length > 0 ? "#fecaca" : "#e2e8f0") }}>
-            <div style={{ fontSize: 22, fontWeight: 700, color: overdue.length > 0 ? "#dc2626" : "#94a3b8" }}>{overdue.length}</div>
-            <div style={{ fontSize: 11, color: overdue.length > 0 ? "#991b1b" : "#64748b" }}>Overdue</div>
+            <div style={{ fontSize: 22, fontWeight: 700, color: overdue.length > 0 ? "#b91c1c" : "#475569" }}>{overdue.length}</div>
+            <div style={{ fontSize: 11, color: overdue.length > 0 ? "#991b1b" : "#475569" }}>Overdue</div>
           </div>
         </div>
       )}
 
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
         <h3 style={{ margin: 0, fontSize: 16, color: "#0f172a" }}>Agreement Items ({items.length})</h3>
-        <div style={{ display: "flex", gap: 6 }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
           {items.length > 0 && (
             <>
               <button onClick={exportReport} style={{ padding: "5px 12px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 12, color: "#475569" }}>Download</button>
               <button onClick={resetAll} style={{ padding: "5px 12px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 12, color: "#475569" }}>Reset Period</button>
-              <button onClick={clearAll} style={{ padding: "5px 12px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 12, color: "#64748b" }}>Clear All</button>
+              <button onClick={clearAll} style={{ padding: "5px 12px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 12, color: "#475569" }}>Clear All</button>
             </>
           )}
           <button onClick={() => setShowForm(!showForm)} style={{ padding: "5px 12px", borderRadius: 6, border: "none", background: "#2563eb", color: "#fff", cursor: "pointer", fontSize: 12 }}>
@@ -130,7 +130,7 @@ export default function ComplianceTracker() {
             <label htmlFor="item-title" style={{ display: "block", fontSize: 12, fontWeight: 600, color: "#475569", marginBottom: 2 }}>Agreement Term *</label>
             <input id="item-title" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder='e.g., "Pay child support by the 1st"' style={{ width: "100%", padding: 8, border: "1px solid #cbd5e1", borderRadius: 6, fontSize: 13, boxSizing: "border-box" }} />
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8, marginBottom: 8 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(max(130px, 30%), 1fr))", gap: 8, marginBottom: 8 }}>
             <div>
               <label htmlFor="item-cat" style={{ display: "block", fontSize: 12, fontWeight: 600, color: "#475569", marginBottom: 2 }}>Category</label>
               <select id="item-cat" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} style={{ width: "100%", padding: 6, border: "1px solid #cbd5e1", borderRadius: 6, fontSize: 13, boxSizing: "border-box" }}>
@@ -153,7 +153,7 @@ export default function ComplianceTracker() {
               </select>
             </div>
           </div>
-          <button onClick={addItem} disabled={!form.title.trim()} style={{ padding: "8px 20px", borderRadius: 6, border: "none", background: form.title.trim() ? "#16a34a" : "#94a3b8", color: "#fff", cursor: form.title.trim() ? "pointer" : "default", fontSize: 13 }}>Add Item</button>
+          <button onClick={addItem} disabled={!form.title.trim()} style={{ padding: "8px 20px", borderRadius: 6, border: "none", background: form.title.trim() ? "#15803d" : "#94a3b8", color: "#fff", cursor: form.title.trim() ? "pointer" : "default", fontSize: 13 }}>Add Item</button>
         </div>
       )}
 
@@ -164,7 +164,7 @@ export default function ComplianceTracker() {
       )}
 
       {items.length === 0 && !showForm && (
-        <div style={{ padding: 24, textAlign: "center", color: "#94a3b8", fontSize: 14 }}>No agreement items yet. Click "+ Add Item" to start tracking compliance.</div>
+        <div style={{ padding: 24, textAlign: "center", color: "#475569", fontSize: 14 }}>No agreement items yet. Click "+ Add Item" to start tracking compliance.</div>
       )}
 
       {items.map((item) => {
@@ -172,16 +172,16 @@ export default function ComplianceTracker() {
         const isOverdue = item.status === "pending" && item.dueDate && new Date(item.dueDate) < new Date();
         return (
           <div key={item.id} style={{ padding: 10, marginBottom: 6, background: item.status === "done" ? "#f0fdf4" : isOverdue ? "#fef2f2" : "#fff", borderRadius: 8, border: "1px solid " + (item.status === "done" ? "#bbf7d0" : isOverdue ? "#fecaca" : "#e2e8f0"), display: "flex", alignItems: "center", gap: 10 }}>
-            <input type="checkbox" checked={item.status === "done"} onChange={() => toggleStatus(item.id)} style={{ accentColor: "#16a34a", width: 18, height: 18, cursor: "pointer", flexShrink: 0 }} aria-label={`Mark "${item.title}" as ${item.status === "done" ? "pending" : "done"}`} />
+            <input type="checkbox" checked={item.status === "done"} onChange={() => toggleStatus(item.id)} style={{ accentColor: "#16a34a", width: 24, height: 24, cursor: "pointer", flexShrink: 0 }} aria-label={`Mark "${item.title}" as ${item.status === "done" ? "pending" : "done"}`} />
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontSize: 14, fontWeight: 500, color: item.status === "done" ? "#166534" : "#1e293b", textDecoration: item.status === "done" ? "line-through" : "none" }}>{item.title}</div>
-              <div style={{ fontSize: 11, color: "#64748b", display: "flex", gap: 8, flexWrap: "wrap" }}>
+              <div style={{ fontSize: 11, color: "#475569", display: "flex", gap: 8, flexWrap: "wrap" }}>
                 <span style={{ color: cat.color }}>{cat.label}</span>
                 {item.dueDate && <span>{isOverdue ? "Overdue: " : "Due: "}{item.dueDate}</span>}
                 {item.recurring !== "none" && <span>Recurring: {item.recurring}</span>}
               </div>
             </div>
-            <button onClick={() => removeItem(item.id)} style={{ background: "none", border: "none", color: "#94a3b8", cursor: "pointer", fontSize: 16, padding: "2px 6px", flexShrink: 0 }} aria-label={`Remove ${item.title}`}>x</button>
+            <button onClick={() => removeItem(item.id)} style={{ background: "none", border: "none", color: "#475569", cursor: "pointer", fontSize: 16, minHeight: 24, minWidth: 24, padding: "2px 6px", flexShrink: 0 }} aria-label={`Remove ${item.title}`}>x</button>
           </div>
         );
       })}

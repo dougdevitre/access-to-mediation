@@ -36,6 +36,22 @@ All contributions must:
 
 ---
 
+## Accessibility Rules for the Tools
+
+`tests/accessibility.test.js` checks these on every pull request:
+
+- **Text is at least 4.5:1 against its background.** For grey text use `#475569` or darker. Use `#166534` for green, `#854d0e` for amber and `#b91c1c` for red. White text goes on `#15803d`, `#2563eb` or a darker fill.
+- **Do not fade text with `opacity`.** The one exception is a control that has the `disabled` attribute.
+- **Anything a person can click is a `<button>`, a link or a form field.** No `onClick` on a `<div>`, and no pointer cursor on something that does nothing.
+- **Every field has a label.** Tie the `<label>` to its field with `htmlFor` and `id`, or give the field an `aria-label`.
+- **A button's `aria-label` contains the words shown on the button.**
+- **A button that shows a choice says so.** A tab, a filter or an answer that changes color when chosen also needs `aria-pressed`, so a screen reader can tell which one is chosen.
+- **Grids of three or more columns fold on a phone.** Use `repeat(auto-fit, minmax(...))`.
+- **Small buttons keep a 24px tap target.** A button with 4px of padding or less above and below its words needs `minHeight: 24`. A checkbox that is not inside a `<label>` needs `width: 24, height: 24`.
+- **Amounts of money fold on a phone.** Do not put them in a `"1fr 1fr"` grid. Put the tiles in a wrapping flex row, and give an amount in large type `overflowWrap: "break-word"`. See `amountTile` in `app/child-support-calc.jsx`.
+
+These tests read the source. They do not replace a check in a browser with a keyboard and a screen reader.
+
 ## Priority Contribution Areas
 
 1. **State-specific jurisdiction guides** — how model standards interact with state mediation statutes (use `jurisdictions/TEMPLATE.md`)

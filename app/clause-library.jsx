@@ -120,44 +120,44 @@ export default function ClauseLibrary() {
     <div style={{ fontFamily: "system-ui, sans-serif", maxWidth: 700, margin: "0 auto", padding: 16 }}>
       <h2 style={{ margin: "0 0 4px", fontSize: 20, color: "#1e293b" }}>Agreement Clause Library</h2>
       <EducationalNotice />
-      <p style={{ margin: "0 0 16px", fontSize: 13, color: "#64748b" }}>Pre-written clause templates for agreement drafting. Copy, customize, and build your agreement.</p>
+      <p style={{ margin: "0 0 16px", fontSize: 13, color: "#475569" }}>Pre-written clause templates for agreement drafting. Copy, customize, and build your agreement.</p>
 
       <div style={{ display: "flex", gap: 8, marginBottom: 12 }}>
         <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search clauses..." aria-label="Search clauses" style={{ flex: 1, padding: 8, border: "1px solid #cbd5e1", borderRadius: 6, fontSize: 13 }} />
-        <button onClick={() => setShowSaved(!showSaved)} style={{
+        <button onClick={() => setShowSaved(!showSaved)} aria-pressed={showSaved} style={{
           padding: "6px 14px", borderRadius: 6, fontSize: 12, cursor: "pointer",
           border: showSaved ? "2px solid #f59e0b" : "1px solid #cbd5e1",
           background: showSaved ? "#fef3c7" : "#fff",
-          color: showSaved ? "#92400e" : "#64748b", fontWeight: showSaved ? 600 : 400,
+          color: showSaved ? "#92400e" : "#475569", fontWeight: showSaved ? 600 : 400,
         }}>My Clauses ({saved.size})</button>
         {saved.size > 0 && (
-          <button onClick={exportSaved} style={{ padding: "6px 14px", borderRadius: 6, border: "none", background: "#16a34a", color: "#fff", cursor: "pointer", fontSize: 12 }} aria-label="Download saved clauses">Download</button>
+          <button onClick={exportSaved} style={{ padding: "6px 14px", borderRadius: 6, border: "none", background: "#15803d", color: "#fff", cursor: "pointer", fontSize: 12 }} aria-label="Download saved clauses">Download</button>
         )}
       </div>
 
       <div style={{ display: "flex", gap: 4, marginBottom: 16, flexWrap: "wrap" }}>
-        <button onClick={() => setFilterCat("all")} style={{
-          padding: "3px 10px", borderRadius: 12, fontSize: 11, cursor: "pointer",
+        <button onClick={() => setFilterCat("all")} aria-pressed={filterCat === "all"} style={{
+          minHeight: 24, padding: "3px 10px", borderRadius: 12, fontSize: 11, cursor: "pointer",
           border: filterCat === "all" ? "2px solid #2563eb" : "1px solid #e2e8f0",
           background: filterCat === "all" ? "#dbeafe" : "#fff",
-          color: filterCat === "all" ? "#1e40af" : "#64748b",
+          color: filterCat === "all" ? "#1e40af" : "#475569",
           fontWeight: filterCat === "all" ? 600 : 400,
         }}>All ({CLAUSES.length})</button>
         {CATEGORIES.map((cat) => {
           const count = CLAUSES.filter((c) => c.cat === cat).length;
           return (
-            <button key={cat} onClick={() => setFilterCat(cat)} style={{
-              padding: "3px 10px", borderRadius: 12, fontSize: 11, cursor: "pointer",
+            <button key={cat} onClick={() => setFilterCat(cat)} aria-pressed={filterCat === cat} style={{
+              minHeight: 24, padding: "3px 10px", borderRadius: 12, fontSize: 11, cursor: "pointer",
               border: filterCat === cat ? "2px solid #2563eb" : "1px solid #e2e8f0",
               background: filterCat === cat ? "#dbeafe" : "#fff",
-              color: filterCat === cat ? "#1e40af" : "#64748b",
+              color: filterCat === cat ? "#1e40af" : "#475569",
               fontWeight: filterCat === cat ? 600 : 400,
             }}>{cat} ({count})</button>
           );
         })}
       </div>
 
-      {filtered.length === 0 && <div style={{ padding: 20, textAlign: "center", color: "#94a3b8", fontSize: 14 }}>No clauses match your search.</div>}
+      {filtered.length === 0 && <div style={{ padding: 20, textAlign: "center", color: "#475569", fontSize: 14 }}>No clauses match your search.</div>}
 
       {filtered.map((c) => (
         <div key={c.id} style={{ marginBottom: 8, border: "1px solid #e2e8f0", borderRadius: 8, overflow: "hidden", background: saved.has(c.id) ? "#fffbeb" : "#fff" }}>
@@ -167,22 +167,22 @@ export default function ClauseLibrary() {
           }} aria-expanded={expanded === c.id}>
             <div>
               <div style={{ fontSize: 14, fontWeight: 600, color: "#1e293b" }}>{c.title}</div>
-              <div style={{ fontSize: 12, color: "#64748b" }}>{c.cat} — {c.desc}</div>
+              <div style={{ fontSize: 12, color: "#475569" }}>{c.cat} — {c.desc}</div>
             </div>
-            <span style={{ fontSize: 12, color: "#94a3b8", flexShrink: 0 }}>{expanded === c.id ? "[-]" : "[+]"}</span>
+            <span style={{ fontSize: 12, color: "#475569", flexShrink: 0 }}>{expanded === c.id ? "[-]" : "[+]"}</span>
           </button>
           {expanded === c.id && (
             <div style={{ padding: "0 14px 12px" }}>
               <div style={{ padding: 12, background: "#f8fafc", borderRadius: 6, fontSize: 13, color: "#334155", lineHeight: 1.6, marginBottom: 8, border: "1px solid #e2e8f0", whiteSpace: "pre-wrap" }}>{c.text}</div>
               <div style={{ display: "flex", gap: 6 }}>
-                <button onClick={() => copyClause(c.id, c.text)} style={{ padding: "4px 12px", borderRadius: 4, border: "none", background: "#2563eb", color: "#fff", cursor: "pointer", fontSize: 12 }}>
+                <button onClick={() => copyClause(c.id, c.text)} style={{ minHeight: 24, padding: "4px 12px", borderRadius: 4, border: "none", background: "#2563eb", color: "#fff", cursor: "pointer", fontSize: 12 }}>
                   {copied === c.id ? "Copied" : "Copy"}
                 </button>
                 <button onClick={() => toggleSaved(c.id)} style={{
-                  padding: "4px 12px", borderRadius: 4, fontSize: 12, cursor: "pointer",
+                  minHeight: 24, padding: "4px 12px", borderRadius: 4, fontSize: 12, cursor: "pointer",
                   border: saved.has(c.id) ? "1px solid #f59e0b" : "1px solid #cbd5e1",
                   background: saved.has(c.id) ? "#fef3c7" : "#fff",
-                  color: saved.has(c.id) ? "#92400e" : "#64748b",
+                  color: saved.has(c.id) ? "#92400e" : "#475569",
                 }}>{saved.has(c.id) ? "Remove from My Clauses" : "Save to My Clauses"}</button>
               </div>
             </div>

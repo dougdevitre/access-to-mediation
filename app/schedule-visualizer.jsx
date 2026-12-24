@@ -113,7 +113,7 @@ export default function ScheduleVisualizer() {
     <div style={{ fontFamily: "system-ui, sans-serif", maxWidth: 700, margin: "0 auto", padding: 16 }}>
       <h2 style={{ margin: "0 0 4px", fontSize: 20, color: "#1e293b" }}>Custody Schedule Visualizer</h2>
       <EducationalNotice />
-      <p style={{ margin: "0 0 16px", fontSize: 13, color: "#64748b" }}>See what different parenting schedules actually look like on a calendar.</p>
+      <p style={{ margin: "0 0 16px", fontSize: 13, color: "#475569" }}>See what different parenting schedules actually look like on a calendar.</p>
 
       <div style={cardStyle}>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 12 }}>
@@ -133,15 +133,15 @@ export default function ScheduleVisualizer() {
         <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
           {PRESETS.map((p) => (
             <button key={p.id} onClick={() => setPreset(p.id)} aria-pressed={preset === p.id} style={{
-              padding: "4px 12px", borderRadius: 6, fontSize: 12, cursor: "pointer",
+              minHeight: 24, padding: "4px 12px", borderRadius: 6, fontSize: 12, cursor: "pointer",
               border: preset === p.id ? "2px solid #2563eb" : "1px solid #cbd5e1",
               background: preset === p.id ? "#dbeafe" : "#fff",
-              color: preset === p.id ? "#1e40af" : "#64748b",
+              color: preset === p.id ? "#1e40af" : "#475569",
               fontWeight: preset === p.id ? 600 : 400,
             }}>{p.name}</button>
           ))}
         </div>
-        {activePreset && preset !== "custom" && <div style={{ fontSize: 12, color: "#64748b", marginTop: 4 }}>{activePreset.desc}</div>}
+        {activePreset && preset !== "custom" && <div style={{ fontSize: 12, color: "#475569", marginTop: 4 }}>{activePreset.desc}</div>}
       </div>
 
       {preset === "custom" && (
@@ -158,8 +158,8 @@ export default function ScheduleVisualizer() {
             ))}
           </div>
           <div style={{ display: "flex", gap: 6 }}>
-            <button onClick={addCustomDay} style={{ padding: "4px 10px", borderRadius: 4, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 12 }}>+ Day</button>
-            <button onClick={removeCustomDay} disabled={customPattern.length <= 2} style={{ padding: "4px 10px", borderRadius: 4, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 12, opacity: customPattern.length <= 2 ? 0.4 : 1 }}>- Day</button>
+            <button onClick={addCustomDay} style={{ minHeight: 24, padding: "4px 10px", borderRadius: 4, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 12 }}>+ Day</button>
+            <button onClick={removeCustomDay} disabled={customPattern.length <= 2} style={{ minHeight: 24, padding: "4px 10px", borderRadius: 4, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 12, opacity: customPattern.length <= 2 ? 0.4 : 1 }}>- Day</button>
           </div>
         </div>
       )}
@@ -178,16 +178,16 @@ export default function ScheduleVisualizer() {
 
       {/* Calendar */}
       <div style={cardStyle}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
-          <button onClick={prevMonth} style={{ padding: "4px 12px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 13 }} aria-label="Previous month">Prev</button>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
+          <button onClick={prevMonth} style={{ minHeight: 24, padding: "4px 12px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 13 }} aria-label="Previous month">Previous</button>
           <h3 style={{ margin: 0, fontSize: 16, color: "#0f172a" }}>{MONTHS[month]} {year}</h3>
           <div style={{ display: "flex", gap: 6 }}>
-            <button onClick={exportSchedule} style={{ padding: "4px 12px", borderRadius: 6, border: "none", background: "#16a34a", color: "#fff", cursor: "pointer", fontSize: 12 }} aria-label="Download schedule">Download</button>
-            <button onClick={nextMonth} style={{ padding: "4px 12px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 13 }} aria-label="Next month">Next</button>
+            <button onClick={exportSchedule} style={{ minHeight: 24, padding: "4px 12px", borderRadius: 6, border: "none", background: "#15803d", color: "#fff", cursor: "pointer", fontSize: 12 }} aria-label="Download schedule">Download</button>
+            <button onClick={nextMonth} style={{ minHeight: 24, padding: "4px 12px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 13 }} aria-label="Next month">Next</button>
           </div>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: 2 }}>
-          {DAYS.map((d) => <div key={d} style={{ textAlign: "center", fontSize: 11, fontWeight: 600, color: "#64748b", padding: 4 }}>{d}</div>)}
+          {DAYS.map((d) => <div key={d} style={{ textAlign: "center", fontSize: 11, fontWeight: 600, color: "#475569", padding: 4 }}>{d}</div>)}
           {calendarDays.map((day, i) => {
             if (!day) return <div key={`empty-${i}`} style={{ padding: 8 }} />;
             const dateStr = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
@@ -197,7 +197,7 @@ export default function ScheduleVisualizer() {
               <div key={dateStr} style={{
                 textAlign: "center", padding: "6px 2px", borderRadius: 6, fontSize: 13, fontWeight: isToday ? 700 : 400,
                 background: p === 0 ? "#dbeafe" : p === 1 ? "#ffedd5" : "#f8fafc",
-                color: p === 0 ? "#1e40af" : p === 1 ? "#c2410c" : "#94a3b8",
+                color: p === 0 ? "#1e40af" : p === 1 ? "#c2410c" : "#475569",
                 border: isToday ? "2px solid #0f172a" : "1px solid transparent",
               }}>
                 <div>{day}</div>

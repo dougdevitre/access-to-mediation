@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useId } from "react";
 
 const STORAGE_KEY = "mediation-session-timer";
 
@@ -68,6 +68,8 @@ function getFormatLabel(id) {
 }
 
 export default function SessionTimer() {
+  // Ties each label to its field, so the field has a name for screen readers.
+  const fieldId = useId();
   const stored = loadFromStorage();
   const [sessions, setSessions] = useState(stored.sessions || []);
   const [settings, setSettings] = useState(stored.settings || { hourlyRate: "250", defaultType: "joint", defaultFormat: "in-person", caseLabel: "" });
@@ -273,13 +275,13 @@ export default function SessionTimer() {
 
   const tabStyle = (tab) => ({
     padding: "8px 16px", borderRadius: "6px 6px 0 0", border: "1px solid #e2e8f0", borderBottom: activeTab === tab ? "1px solid #fff" : "1px solid #e2e8f0",
-    background: activeTab === tab ? "#fff" : "#f1f5f9", color: activeTab === tab ? "#1e293b" : "#64748b",
+    background: activeTab === tab ? "#fff" : "#f1f5f9", color: activeTab === tab ? "#1e293b" : "#475569",
     cursor: "pointer", fontSize: 13, fontWeight: activeTab === tab ? 600 : 400, marginBottom: -1,
   });
 
   const btnPrimary = { padding: "6px 14px", borderRadius: 6, border: "none", background: "#2563eb", color: "#fff", cursor: "pointer", fontSize: 13 };
   const btnSecondary = { padding: "6px 14px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 13, color: "#475569" };
-  const btnDanger = { padding: "6px 14px", borderRadius: 6, border: "1px solid #fecaca", background: "#fff", cursor: "pointer", fontSize: 13, color: "#dc2626" };
+  const btnDanger = { padding: "6px 14px", borderRadius: 6, border: "1px solid #fecaca", background: "#fff", cursor: "pointer", fontSize: 13, color: "#b91c1c" };
   const inputStyle = { width: "100%", padding: 8, border: "1px solid #cbd5e1", borderRadius: 6, fontSize: 13, boxSizing: "border-box" };
   const labelStyle = { display: "block", fontSize: 12, fontWeight: 600, color: "#475569", marginBottom: 2 };
 
@@ -287,14 +289,14 @@ export default function SessionTimer() {
     <div style={{ fontFamily: "system-ui, sans-serif", maxWidth: 700, margin: "0 auto", padding: 16 }}>
       <h2 style={{ margin: "0 0 4px", fontSize: 20, color: "#1e293b" }}>Session Timer</h2>
       <EducationalNotice />
-      <p style={{ margin: "0 0 16px", fontSize: 13, color: "#64748b" }}>Track session time, log history, and generate billing summaries</p>
+      <p style={{ margin: "0 0 16px", fontSize: 13, color: "#475569" }}>Track session time, log history, and generate billing summaries</p>
 
       {/* Tabs */}
-      <div style={{ display: "flex", gap: 4, marginBottom: 0 }}>
-        <button onClick={() => setActiveTab("timer")} style={tabStyle("timer")}>Timer</button>
-        <button onClick={() => setActiveTab("log")} style={tabStyle("log")}>Session Log</button>
-        <button onClick={() => setActiveTab("billing")} style={tabStyle("billing")}>Billing</button>
-        <button onClick={() => setActiveTab("settings")} style={tabStyle("settings")}>Settings</button>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 4, marginBottom: 0 }}>
+        <button onClick={() => setActiveTab("timer")} aria-pressed={activeTab === "timer"} style={tabStyle("timer")}>Timer</button>
+        <button onClick={() => setActiveTab("log")} aria-pressed={activeTab === "log"} style={tabStyle("log")}>Session Log</button>
+        <button onClick={() => setActiveTab("billing")} aria-pressed={activeTab === "billing"} style={tabStyle("billing")}>Billing</button>
+        <button onClick={() => setActiveTab("settings")} aria-pressed={activeTab === "settings"} style={tabStyle("settings")}>Settings</button>
       </div>
 
       <div style={{ border: "1px solid #e2e8f0", borderRadius: "0 8px 8px 8px", padding: 16, background: "#fff", minHeight: 200 }}>
@@ -303,37 +305,37 @@ export default function SessionTimer() {
         {activeTab === "timer" && (
           <div>
             {settings.caseLabel && (
-              <div style={{ fontSize: 13, color: "#64748b", marginBottom: 12 }}>
+              <div style={{ fontSize: 13, color: "#475569", marginBottom: 12 }}>
                 Case: <strong style={{ color: "#1e293b" }}>{settings.caseLabel}</strong>
               </div>
             )}
 
             <div style={{ textAlign: "center", padding: "24px 0" }}>
-              <div style={{ fontSize: 56, fontWeight: 700, fontFamily: "monospace", color: timerRunning ? (timerPaused ? "#d97706" : "#16a34a") : "#1e293b", marginBottom: 8 }} role="timer" aria-label={`Elapsed time: ${formatTime(elapsed)}`}>
+              <div style={{ fontSize: "clamp(36px, 14vw, 56px)", fontWeight: 700, fontFamily: "monospace", color: timerRunning ? (timerPaused ? "#b45309" : "#166534") : "#1e293b", marginBottom: 8 }} role="timer" aria-label={`Elapsed time: ${formatTime(elapsed)}`}>
                 {formatTime(elapsed)}
               </div>
               {timerRunning && (
                 <div style={{ fontSize: 18, color: "#2563eb", fontWeight: 600, marginBottom: 16 }}>
                   {formatCost(runningCost)}
-                  <span style={{ fontSize: 12, color: "#94a3b8", fontWeight: 400, marginLeft: 6 }}>at {formatCost(rate)}/hr</span>
+                  <span style={{ fontSize: 12, color: "#475569", fontWeight: 400, marginLeft: 6 }}>at {formatCost(rate)}/hr</span>
                 </div>
               )}
               {timerPaused && (
-                <div style={{ fontSize: 13, color: "#d97706", marginBottom: 8 }}>Paused</div>
+                <div style={{ fontSize: 13, color: "#b45309", marginBottom: 8 }}>Paused</div>
               )}
 
               <div style={{ display: "flex", justifyContent: "center", gap: 8, marginTop: 8 }}>
                 {!timerRunning && (
-                  <button onClick={handleStart} style={{ padding: "10px 28px", borderRadius: 8, border: "none", background: "#16a34a", color: "#fff", cursor: "pointer", fontSize: 15, fontWeight: 600 }}>
+                  <button onClick={handleStart} style={{ padding: "10px 28px", borderRadius: 8, border: "none", background: "#15803d", color: "#fff", cursor: "pointer", fontSize: 15, fontWeight: 600 }}>
                     Start Session
                   </button>
                 )}
                 {timerRunning && (
                   <>
-                    <button onClick={handlePause} style={{ padding: "10px 24px", borderRadius: 8, border: "none", background: timerPaused ? "#2563eb" : "#d97706", color: "#fff", cursor: "pointer", fontSize: 15, fontWeight: 600 }}>
+                    <button onClick={handlePause} style={{ padding: "10px 24px", borderRadius: 8, border: "none", background: timerPaused ? "#2563eb" : "#b45309", color: "#fff", cursor: "pointer", fontSize: 15, fontWeight: 600 }}>
                       {timerPaused ? "Resume" : "Pause"}
                     </button>
-                    <button onClick={handleStop} style={{ padding: "10px 24px", borderRadius: 8, border: "1px solid #dc2626", background: "#fff", color: "#dc2626", cursor: "pointer", fontSize: 15, fontWeight: 600 }}>
+                    <button onClick={handleStop} style={{ padding: "10px 24px", borderRadius: 8, border: "1px solid #dc2626", background: "#fff", color: "#b91c1c", cursor: "pointer", fontSize: 15, fontWeight: 600 }}>
                       Stop & Save
                     </button>
                   </>
@@ -342,7 +344,7 @@ export default function SessionTimer() {
             </div>
 
             {timerRunning && (
-              <div style={{ fontSize: 12, color: "#94a3b8", textAlign: "center", marginTop: 4 }}>
+              <div style={{ fontSize: 12, color: "#475569", textAlign: "center", marginTop: 4 }}>
                 Type: {getTypeLabel(settings.defaultType)} | Format: {getFormatLabel(settings.defaultFormat)}
               </div>
             )}
@@ -352,7 +354,7 @@ export default function SessionTimer() {
         {/* ---- SESSION LOG TAB ---- */}
         {activeTab === "log" && (
           <div>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
               <h3 style={{ margin: 0, fontSize: 16, color: "#0f172a" }}>Session Log ({sessions.length} entries)</h3>
               <div style={{ display: "flex", gap: 8 }}>
                 {sessions.length > 0 && (
@@ -366,53 +368,53 @@ export default function SessionTimer() {
               <div style={{ padding: 16, marginBottom: 16, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0" }}>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 8 }}>
                   <div>
-                    <label style={labelStyle}>Date *</label>
-                    <input type="date" value={manualForm.date} onChange={(e) => setManualForm({ ...manualForm, date: e.target.value })} style={inputStyle} />
+                    <label htmlFor={`${fieldId}-1`} style={labelStyle}>Date *</label>
+                    <input id={`${fieldId}-1`} type="date" value={manualForm.date} onChange={(e) => setManualForm({ ...manualForm, date: e.target.value })} style={inputStyle} />
                   </div>
                   <div>
-                    <label style={labelStyle}>Case Label</label>
-                    <input value={manualForm.caseLabel} onChange={(e) => setManualForm({ ...manualForm, caseLabel: e.target.value })} placeholder="Case reference" style={inputStyle} />
+                    <label htmlFor={`${fieldId}-2`} style={labelStyle}>Case Label</label>
+                    <input id={`${fieldId}-2`} value={manualForm.caseLabel} onChange={(e) => setManualForm({ ...manualForm, caseLabel: e.target.value })} placeholder="Case reference" style={inputStyle} />
                   </div>
                   <div>
-                    <label style={labelStyle}>Duration (minutes) *</label>
-                    <input type="number" min="1" value={manualForm.durationMin} onChange={(e) => setManualForm({ ...manualForm, durationMin: e.target.value })} placeholder="e.g. 90" style={inputStyle} />
+                    <label htmlFor={`${fieldId}-3`} style={labelStyle}>Duration (minutes) *</label>
+                    <input id={`${fieldId}-3`} type="number" min="1" value={manualForm.durationMin} onChange={(e) => setManualForm({ ...manualForm, durationMin: e.target.value })} placeholder="e.g. 90" style={inputStyle} />
                   </div>
                   <div>
-                    <label style={labelStyle}>Session Type</label>
-                    <select value={manualForm.sessionType} onChange={(e) => setManualForm({ ...manualForm, sessionType: e.target.value })} style={inputStyle}>
+                    <label htmlFor={`${fieldId}-4`} style={labelStyle}>Session Type</label>
+                    <select id={`${fieldId}-4`} value={manualForm.sessionType} onChange={(e) => setManualForm({ ...manualForm, sessionType: e.target.value })} style={inputStyle}>
                       {SESSION_TYPES.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
                     </select>
                   </div>
                   <div>
-                    <label style={labelStyle}>Format</label>
-                    <select value={manualForm.format} onChange={(e) => setManualForm({ ...manualForm, format: e.target.value })} style={inputStyle}>
+                    <label htmlFor={`${fieldId}-5`} style={labelStyle}>Format</label>
+                    <select id={`${fieldId}-5`} value={manualForm.format} onChange={(e) => setManualForm({ ...manualForm, format: e.target.value })} style={inputStyle}>
                       {FORMATS.map((f) => <option key={f.id} value={f.id}>{f.label}</option>)}
                     </select>
                   </div>
                 </div>
                 <div style={{ display: "flex", gap: 8 }}>
-                  <button onClick={saveManualEntry} style={{ ...btnPrimary, background: "#16a34a" }}>{editingId ? "Update" : "Save Entry"}</button>
+                  <button onClick={saveManualEntry} style={{ ...btnPrimary, background: "#15803d" }}>{editingId ? "Update" : "Save Entry"}</button>
                   <button onClick={() => { setShowManualForm(false); setEditingId(null); }} style={btnSecondary}>Cancel</button>
                 </div>
               </div>
             )}
 
             {sessions.length === 0 && !showManualForm && (
-              <div style={{ padding: 24, textAlign: "center", color: "#94a3b8", fontSize: 14 }}>No sessions recorded yet. Use the timer or add a manual entry.</div>
+              <div style={{ padding: 24, textAlign: "center", color: "#475569", fontSize: 14 }}>No sessions recorded yet. Use the timer or add a manual entry.</div>
             )}
 
             {sessions.map((s) => (
               <div key={s.id} style={{ padding: 12, marginBottom: 8, background: "#fff", borderRadius: 8, border: "1px solid #e2e8f0", display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
                 <div>
                   <div style={{ fontSize: 14, fontWeight: 600, color: "#1e293b" }}>{s.caseLabel}</div>
-                  <div style={{ fontSize: 12, color: "#64748b" }}>
+                  <div style={{ fontSize: 12, color: "#475569" }}>
                     {s.date} · {formatHours(s.durationMs)} hrs · {getTypeLabel(s.sessionType)} · {getFormatLabel(s.format)}
                   </div>
                   <div style={{ fontSize: 13, fontWeight: 600, color: "#2563eb", marginTop: 2 }}>{formatCost(s.cost)}</div>
                 </div>
                 <div style={{ display: "flex", gap: 4, flexShrink: 0 }}>
-                  <button onClick={() => openManualForm(s)} style={{ background: "none", border: "none", color: "#64748b", cursor: "pointer", fontSize: 13, padding: "2px 6px" }} title="Edit">Edit</button>
-                  <button onClick={() => deleteSession(s.id)} style={{ background: "none", border: "none", color: "#94a3b8", cursor: "pointer", fontSize: 16, padding: "2px 6px" }} title="Delete" aria-label="Delete session">x</button>
+                  <button onClick={() => openManualForm(s)} style={{ background: "none", border: "none", color: "#475569", cursor: "pointer", fontSize: 13, minHeight: 24, minWidth: 24, padding: "2px 6px" }} title="Edit">Edit</button>
+                  <button onClick={() => deleteSession(s.id)} style={{ background: "none", border: "none", color: "#475569", cursor: "pointer", fontSize: 16, minHeight: 24, minWidth: 24, padding: "2px 6px" }} title="Delete" aria-label="Delete session">x</button>
                 </div>
               </div>
             ))}
@@ -433,32 +435,32 @@ export default function SessionTimer() {
           <div>
             <h3 style={{ margin: "0 0 12px", fontSize: 16, color: "#0f172a" }}>Billing Summary</h3>
 
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8, marginBottom: 16 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(max(130px, 30%), 1fr))", gap: 8, marginBottom: 16 }}>
               <div>
-                <label style={labelStyle}>Filter by Case</label>
-                <input value={filterCase} onChange={(e) => setFilterCase(e.target.value)} placeholder="Case label" style={inputStyle} />
+                <label htmlFor={`${fieldId}-6`} style={labelStyle}>Filter by Case</label>
+                <input id={`${fieldId}-6`} value={filterCase} onChange={(e) => setFilterCase(e.target.value)} placeholder="Case label" style={inputStyle} />
               </div>
               <div>
-                <label style={labelStyle}>Date From</label>
-                <input type="date" value={filterDateFrom} onChange={(e) => setFilterDateFrom(e.target.value)} style={inputStyle} />
+                <label htmlFor={`${fieldId}-7`} style={labelStyle}>Date From</label>
+                <input id={`${fieldId}-7`} type="date" value={filterDateFrom} onChange={(e) => setFilterDateFrom(e.target.value)} style={inputStyle} />
               </div>
               <div>
-                <label style={labelStyle}>Date To</label>
-                <input type="date" value={filterDateTo} onChange={(e) => setFilterDateTo(e.target.value)} style={inputStyle} />
+                <label htmlFor={`${fieldId}-8`} style={labelStyle}>Date To</label>
+                <input id={`${fieldId}-8`} type="date" value={filterDateTo} onChange={(e) => setFilterDateTo(e.target.value)} style={inputStyle} />
               </div>
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12, marginBottom: 20 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(max(130px, 30%), 1fr))", gap: 12, marginBottom: 20 }}>
               <div style={{ textAlign: "center", padding: 16, background: "#eff6ff", borderRadius: 8, border: "1px solid #bfdbfe" }}>
                 <div style={{ fontSize: 28, fontWeight: 700, color: "#1d4ed8" }}>{filteredSessions.length}</div>
                 <div style={{ fontSize: 12, color: "#1e40af" }}>Sessions</div>
               </div>
               <div style={{ textAlign: "center", padding: 16, background: "#f0fdf4", borderRadius: 8, border: "1px solid #bbf7d0" }}>
-                <div style={{ fontSize: 28, fontWeight: 700, color: "#16a34a" }}>{formatHours(totalMs)}</div>
+                <div style={{ fontSize: 28, fontWeight: 700, color: "#166534", overflowWrap: "break-word" }}>{formatHours(totalMs)}</div>
                 <div style={{ fontSize: 12, color: "#166534" }}>Total Hours</div>
               </div>
               <div style={{ textAlign: "center", padding: 16, background: "#f0fdf4", borderRadius: 8, border: "1px solid #bbf7d0" }}>
-                <div style={{ fontSize: 28, fontWeight: 700, color: "#16a34a" }}>{formatCost(totalCost)}</div>
+                <div style={{ fontSize: 28, fontWeight: 700, color: "#166534", overflowWrap: "break-word" }}>{formatCost(totalCost)}</div>
                 <div style={{ fontSize: 12, color: "#166534" }}>Total Cost</div>
               </div>
             </div>
@@ -470,7 +472,7 @@ export default function SessionTimer() {
                   <div key={label} style={{ padding: 10, marginBottom: 6, background: "#f8fafc", borderRadius: 6, border: "1px solid #e2e8f0", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                     <div>
                       <div style={{ fontSize: 14, fontWeight: 600, color: "#1e293b" }}>{label}</div>
-                      <div style={{ fontSize: 12, color: "#64748b" }}>{data.count} session{data.count !== 1 ? "s" : ""} · {formatHours(data.ms)} hrs</div>
+                      <div style={{ fontSize: 12, color: "#475569" }}>{data.count} session{data.count !== 1 ? "s" : ""} · {formatHours(data.ms)} hrs</div>
                     </div>
                     <div style={{ fontSize: 16, fontWeight: 700, color: "#2563eb" }}>{formatCost(data.cost)}</div>
                   </div>
@@ -483,7 +485,7 @@ export default function SessionTimer() {
             )}
 
             {filteredSessions.length === 0 && (
-              <div style={{ padding: 24, textAlign: "center", color: "#94a3b8", fontSize: 14 }}>No sessions match the current filters.</div>
+              <div style={{ padding: 24, textAlign: "center", color: "#475569", fontSize: 14 }}>No sessions match the current filters.</div>
             )}
           </div>
         )}
@@ -494,27 +496,27 @@ export default function SessionTimer() {
             <h3 style={{ margin: "0 0 12px", fontSize: 16, color: "#0f172a" }}>Settings</h3>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
               <div>
-                <label style={labelStyle}>Hourly Rate ($)</label>
-                <input type="number" min="0" step="10" value={settings.hourlyRate} onChange={(e) => setSettings({ ...settings, hourlyRate: e.target.value })} style={inputStyle} />
+                <label htmlFor={`${fieldId}-9`} style={labelStyle}>Hourly Rate ($)</label>
+                <input id={`${fieldId}-9`} type="number" min="0" step="10" value={settings.hourlyRate} onChange={(e) => setSettings({ ...settings, hourlyRate: e.target.value })} style={inputStyle} />
               </div>
               <div>
-                <label style={labelStyle}>Case Label</label>
-                <input value={settings.caseLabel} onChange={(e) => setSettings({ ...settings, caseLabel: e.target.value })} placeholder="e.g. Smith v. Smith" style={inputStyle} />
+                <label htmlFor={`${fieldId}-10`} style={labelStyle}>Case Label</label>
+                <input id={`${fieldId}-10`} value={settings.caseLabel} onChange={(e) => setSettings({ ...settings, caseLabel: e.target.value })} placeholder="e.g. Smith v. Smith" style={inputStyle} />
               </div>
               <div>
-                <label style={labelStyle}>Default Session Type</label>
-                <select value={settings.defaultType} onChange={(e) => setSettings({ ...settings, defaultType: e.target.value })} style={inputStyle}>
+                <label htmlFor={`${fieldId}-11`} style={labelStyle}>Default Session Type</label>
+                <select id={`${fieldId}-11`} value={settings.defaultType} onChange={(e) => setSettings({ ...settings, defaultType: e.target.value })} style={inputStyle}>
                   {SESSION_TYPES.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
                 </select>
               </div>
               <div>
-                <label style={labelStyle}>Default Format</label>
-                <select value={settings.defaultFormat} onChange={(e) => setSettings({ ...settings, defaultFormat: e.target.value })} style={inputStyle}>
+                <label htmlFor={`${fieldId}-12`} style={labelStyle}>Default Format</label>
+                <select id={`${fieldId}-12`} value={settings.defaultFormat} onChange={(e) => setSettings({ ...settings, defaultFormat: e.target.value })} style={inputStyle}>
                   {FORMATS.map((f) => <option key={f.id} value={f.id}>{f.label}</option>)}
                 </select>
               </div>
             </div>
-            <p style={{ fontSize: 12, color: "#94a3b8", marginTop: 12 }}>Settings are saved automatically. The case label and defaults apply to new timer sessions.</p>
+            <p style={{ fontSize: 12, color: "#475569", marginTop: 12 }}>Settings are saved automatically. The case label and defaults apply to new timer sessions.</p>
           </div>
         )}
       </div>

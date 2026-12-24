@@ -90,7 +90,7 @@ export default function PartyWelcome() {
 
         <h2 style={{ margin: "0 0 4px", fontSize: 20, color: "#1e293b" }}>{path.label}</h2>
         <EducationalNotice />
-        <p style={{ margin: "0 0 16px", fontSize: 13, color: "#64748b" }}>{path.desc}</p>
+        <p style={{ margin: "0 0 16px", fontSize: 13, color: "#475569" }}>{path.desc}</p>
 
         {/* Progress */}
         <div style={{ marginBottom: 16 }}>
@@ -98,14 +98,14 @@ export default function PartyWelcome() {
             <span>{stepsComplete}/{path.steps.length} steps complete</span>
             <span>{progress}%</span>
           </div>
-          <div style={{ height: 8, background: "#e2e8f0", borderRadius: 4, overflow: "hidden" }} role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
+          <div style={{ height: 8, background: "#e2e8f0", borderRadius: 4, overflow: "hidden" }} role="progressbar" aria-label="Preparation progress" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
             <div style={{ height: "100%", width: `${progress}%`, background: progress === 100 ? "#16a34a" : "#2563eb", borderRadius: 4, transition: "width 0.3s" }} />
           </div>
         </div>
 
         {progress === 100 && (
           <div style={{ padding: 16, background: "#f0fdf4", borderRadius: 8, border: "1px solid #bbf7d0", marginBottom: 16, textAlign: "center" }}>
-            <div style={{ fontSize: 18, fontWeight: 700, color: "#16a34a", marginBottom: 4 }}>You're prepared!</div>
+            <div style={{ fontSize: 18, fontWeight: 700, color: "#166534", marginBottom: 4 }}>You're prepared!</div>
             <div style={{ fontSize: 13, color: "#166534" }}>You've completed all preparation steps. Bring your downloaded documents to your mediation session.</div>
           </div>
         )}
@@ -117,13 +117,13 @@ export default function PartyWelcome() {
           return (
             <div key={i} style={{ display: "flex", gap: 12, padding: "12px 0", borderBottom: "1px solid #f1f5f9", alignItems: "flex-start" }}>
               <div style={{ display: "flex", alignItems: "center", flexShrink: 0, paddingTop: 2 }}>
-                <input type="checkbox" checked={done} onChange={() => toggleComplete(path.id, i)} style={{ width: 20, height: 20, accentColor: "#16a34a", cursor: "pointer" }} aria-label={`Mark "${step.label}" as complete`} />
+                <input type="checkbox" checked={done} onChange={() => toggleComplete(path.id, i)} style={{ width: 24, height: 24, accentColor: "#16a34a", cursor: "pointer" }} aria-label={`Mark "${step.label}" as complete`} />
               </div>
               <div style={{ flex: 1 }}>
-                <div style={{ fontSize: 14, fontWeight: 600, color: done ? "#16a34a" : "#1e293b", textDecoration: done ? "line-through" : "none" }}>
+                <div style={{ fontSize: 14, fontWeight: 600, color: done ? "#166534" : "#1e293b", textDecoration: done ? "line-through" : "none" }}>
                   Step {i + 1}: {step.label}
                 </div>
-                <div style={{ fontSize: 13, color: "#64748b", marginTop: 2 }}>{step.step}</div>
+                <div style={{ fontSize: 13, color: "#475569", marginTop: 2 }}>{step.step}</div>
                 {step.tool && (
                   <div style={{ fontSize: 12, color: "#2563eb", marginTop: 4 }}>
                     Tool: app/{step.tool}.jsx
@@ -135,7 +135,7 @@ export default function PartyWelcome() {
         })}
 
         <div style={{ marginTop: 16, display: "flex", gap: 8 }}>
-          <button onClick={resetPath} style={{ padding: "8px 16px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 13, color: "#64748b" }}>Start Over</button>
+          <button onClick={resetPath} style={{ padding: "8px 16px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 13, color: "#475569" }}>Start Over</button>
         </div>
 
         <div style={{ marginTop: 16, padding: 10, background: "#eff6ff", borderRadius: 8, fontSize: 12, color: "#1e40af" }}>
@@ -148,10 +148,10 @@ export default function PartyWelcome() {
   // Welcome screen
   return (
     <div style={{ fontFamily: "system-ui, sans-serif", maxWidth: 700, margin: "0 auto", padding: 16 }}>
-      <div style={{ textAlign: "center", padding: "24px 16px", marginBottom: 20, background: "linear-gradient(135deg, #1e3a5f 0%, #0d9488 100%)", borderRadius: 12, color: "#fff" }}>
+      <div style={{ textAlign: "center", padding: "24px 16px", marginBottom: 20, background: "linear-gradient(135deg, #1e3a5f 0%, #0f766e 100%)", borderRadius: 12, color: "#fff" }}>
         <h2 style={{ margin: "0 0 8px", fontSize: 22, fontWeight: 700 }}>Welcome to Mediation</h2>
         <EducationalNotice />
-        <p style={{ margin: 0, fontSize: 14, opacity: 0.92 }}>Free tools to help you prepare, save time, and save money. What brings you here?</p>
+        <p style={{ margin: 0, fontSize: 14 }}>Free tools to help you prepare, save time, and save money. What brings you here?</p>
       </div>
 
       <div style={{ display: "grid", gap: 12 }}>
@@ -161,7 +161,7 @@ export default function PartyWelcome() {
             background: "#fff", borderRadius: 8, border: "1px solid #e2e8f0", cursor: "pointer",
           }}>
             <div style={{ fontSize: 16, fontWeight: 600, color: "#1e293b", marginBottom: 4 }}>{path.label}</div>
-            <div style={{ fontSize: 13, color: "#64748b" }}>{path.desc}</div>
+            <div style={{ fontSize: 13, color: "#475569" }}>{path.desc}</div>
             <div style={{ fontSize: 12, color: "#2563eb", marginTop: 6 }}>{path.steps.length} steps to get ready</div>
           </button>
         ))}

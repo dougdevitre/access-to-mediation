@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useId } from "react";
 
 const STORAGE_KEY = "mediation-conflict-check";
 const ROLES = [
@@ -42,10 +42,12 @@ const inputStyle = { width: "100%", padding: "8px 10px", border: "1px solid #cbd
 const labelStyle = { display: "block", fontSize: 12, fontWeight: 600, color: "#475569", marginBottom: 4 };
 const btnPrimary = { padding: "8px 16px", background: "#2563eb", color: "#fff", border: "none", borderRadius: 6, fontSize: 14, cursor: "pointer", fontFamily: "inherit" };
 const btnSecondary = { padding: "6px 12px", background: "#f1f5f9", color: "#334155", border: "1px solid #cbd5e1", borderRadius: 6, fontSize: 13, cursor: "pointer", fontFamily: "inherit" };
-const btnDanger = { padding: "4px 10px", background: "#fee2e2", color: "#dc2626", border: "1px solid #fca5a5", borderRadius: 6, fontSize: 12, cursor: "pointer", fontFamily: "inherit" };
+const btnDanger = { minHeight: 24, padding: "4px 10px", background: "#fee2e2", color: "#b91c1c", border: "1px solid #fca5a5", borderRadius: 6, fontSize: 12, cursor: "pointer", fontFamily: "inherit" };
 const tabBtn = (active) => ({ padding: "8px 16px", background: active ? "#2563eb" : "#f1f5f9", color: active ? "#fff" : "#334155", border: "none", borderRadius: 6, fontSize: 14, cursor: "pointer", fontFamily: "inherit", fontWeight: active ? 600 : 400 });
 
 export default function ConflictCheck() {
+  // Ties each label to its field, so the field has a name for screen readers.
+  const fieldId = useId();
   const stored = load();
   const [clients, setClients] = useState(stored.clients || []);
   const [history, setHistory] = useState(stored.history || []);
@@ -125,11 +127,11 @@ export default function ConflictCheck() {
     <div style={wrap}>
       <h2 style={{ margin: "0 0 4px", fontSize: 22, color: "#0f172a" }}>Conflict Check</h2>
       <EducationalNotice />
-      <p style={{ margin: "0 0 16px", fontSize: 14, color: "#64748b" }}>Track past clients and detect conflicts of interest for new cases.</p>
+      <p style={{ margin: "0 0 16px", fontSize: 14, color: "#475569" }}>Track past clients and detect conflicts of interest for new cases.</p>
 
       <div style={{ display: "flex", gap: 6, marginBottom: 16 }}>
         {["check", "database", "history"].map(t => (
-          <button key={t} onClick={() => setTab(t)} style={tabBtn(tab === t)}>{t === "check" ? "Conflict Check" : t === "database" ? "Client Database" : "History"}</button>
+          <button key={t} onClick={() => setTab(t)} aria-pressed={tab === t} style={tabBtn(tab === t)}>{t === "check" ? "Conflict Check" : t === "database" ? "Client Database" : "History"}</button>
         ))}
       </div>
 
@@ -137,12 +139,12 @@ export default function ConflictCheck() {
         <div style={card}>
           <h3 style={{ margin: "0 0 12px", fontSize: 16, color: "#0f172a" }}>New Case Conflict Check</h3>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
-            <div><label style={labelStyle}>Party A Name *</label><input value={checkForm.partyA} onChange={e => setCheckForm({ ...checkForm, partyA: e.target.value })} style={inputStyle} placeholder="Full name" /></div>
-            <div><label style={labelStyle}>Party B Name *</label><input value={checkForm.partyB} onChange={e => setCheckForm({ ...checkForm, partyB: e.target.value })} style={inputStyle} placeholder="Full name" /></div>
-            <div><label style={labelStyle}>Attorney (Party A)</label><input value={checkForm.attorneyA} onChange={e => setCheckForm({ ...checkForm, attorneyA: e.target.value })} style={inputStyle} placeholder="Optional" /></div>
-            <div><label style={labelStyle}>Attorney (Party B)</label><input value={checkForm.attorneyB} onChange={e => setCheckForm({ ...checkForm, attorneyB: e.target.value })} style={inputStyle} placeholder="Optional" /></div>
+            <div><label htmlFor={`${fieldId}-1`} style={labelStyle}>Party A Name *</label><input id={`${fieldId}-1`} value={checkForm.partyA} onChange={e => setCheckForm({ ...checkForm, partyA: e.target.value })} style={inputStyle} placeholder="Full name" /></div>
+            <div><label htmlFor={`${fieldId}-2`} style={labelStyle}>Party B Name *</label><input id={`${fieldId}-2`} value={checkForm.partyB} onChange={e => setCheckForm({ ...checkForm, partyB: e.target.value })} style={inputStyle} placeholder="Full name" /></div>
+            <div><label htmlFor={`${fieldId}-3`} style={labelStyle}>Attorney (Party A)</label><input id={`${fieldId}-3`} value={checkForm.attorneyA} onChange={e => setCheckForm({ ...checkForm, attorneyA: e.target.value })} style={inputStyle} placeholder="Optional" /></div>
+            <div><label htmlFor={`${fieldId}-4`} style={labelStyle}>Attorney (Party B)</label><input id={`${fieldId}-4`} value={checkForm.attorneyB} onChange={e => setCheckForm({ ...checkForm, attorneyB: e.target.value })} style={inputStyle} placeholder="Optional" /></div>
           </div>
-          <div style={{ marginTop: 10 }}><label style={labelStyle}>Related Parties (comma-separated)</label><input value={checkForm.related} onChange={e => setCheckForm({ ...checkForm, related: e.target.value })} style={inputStyle} placeholder="e.g. John Doe, Jane Smith" /></div>
+          <div style={{ marginTop: 10 }}><label htmlFor={`${fieldId}-5`} style={labelStyle}>Related Parties (comma-separated)</label><input id={`${fieldId}-5`} value={checkForm.related} onChange={e => setCheckForm({ ...checkForm, related: e.target.value })} style={inputStyle} placeholder="e.g. John Doe, Jane Smith" /></div>
           <div style={{ marginTop: 14, display: "flex", gap: 8 }}>
             <button onClick={runCheck} disabled={!checkForm.partyA.trim() || !checkForm.partyB.trim()} style={{ ...btnPrimary, opacity: (!checkForm.partyA.trim() || !checkForm.partyB.trim()) ? 0.5 : 1 }}>Run Conflict Check</button>
             <button onClick={() => { setCheckForm({ partyA: "", partyB: "", attorneyA: "", attorneyB: "", related: "" }); setResults(null); }} style={btnSecondary}>Clear</button>
@@ -155,11 +157,11 @@ export default function ConflictCheck() {
               )}
               {results.matches.filter(m => m.matchType === "exact" || m.matchType === "partial").length > 0 && (
                 <div style={{ padding: 16, background: "#fef2f2", border: "1px solid #fca5a5", borderRadius: 8, marginBottom: 8 }}>
-                  <div style={{ fontWeight: 700, color: "#dc2626", marginBottom: 8 }}>Potential conflict detected</div>
+                  <div style={{ fontWeight: 700, color: "#b91c1c", marginBottom: 8 }}>Potential conflict detected</div>
                   {results.matches.filter(m => m.matchType === "exact" || m.matchType === "partial").map((m, i) => (
                     <div key={i} style={{ padding: 8, background: "#fff", borderRadius: 6, marginBottom: 6, fontSize: 13 }}>
                       <div><strong>{m.conflictType}:</strong> "{m.queryName}" ({m.queryRole}) matched "{m.matchedName}" ({m.matchType})</div>
-                      <div style={{ color: "#64748b", marginTop: 2 }}>Case: {m.client.caseNumber || "N/A"} | {m.client.caseType || "N/A"} | {roleLabel(m.client.role)} | {m.client.status}</div>
+                      <div style={{ color: "#475569", marginTop: 2 }}>Case: {m.client.caseNumber || "N/A"} | {m.client.caseType || "N/A"} | {roleLabel(m.client.role)} | {m.client.status}</div>
                     </div>
                   ))}
                 </div>
@@ -170,7 +172,7 @@ export default function ConflictCheck() {
                   {results.matches.filter(m => m.matchType === "fuzzy").map((m, i) => (
                     <div key={i} style={{ padding: 8, background: "#fff", borderRadius: 6, marginBottom: 6, fontSize: 13 }}>
                       <div><strong>{m.conflictType}:</strong> "{m.queryName}" ({m.queryRole}) ~ "{m.matchedName}" (fuzzy)</div>
-                      <div style={{ color: "#64748b", marginTop: 2 }}>Case: {m.client.caseNumber || "N/A"} | {m.client.caseType || "N/A"} | {roleLabel(m.client.role)} | {m.client.status}</div>
+                      <div style={{ color: "#475569", marginTop: 2 }}>Case: {m.client.caseNumber || "N/A"} | {m.client.caseType || "N/A"} | {roleLabel(m.client.role)} | {m.client.status}</div>
                     </div>
                   ))}
                 </div>
@@ -185,13 +187,13 @@ export default function ConflictCheck() {
         <div style={card}>
           <h3 style={{ margin: "0 0 12px", fontSize: 16, color: "#0f172a" }}>{editId ? "Edit Client" : "Add Client"}</h3>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
-            <div><label style={labelStyle}>Full Name *</label><input value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} style={inputStyle} placeholder="Full name" /></div>
-            <div><label style={labelStyle}>Aliases / Maiden Names</label><input value={form.aliases} onChange={e => setForm({ ...form, aliases: e.target.value })} style={inputStyle} placeholder="Comma-separated" /></div>
-            <div><label style={labelStyle}>Case Number</label><input value={form.caseNumber} onChange={e => setForm({ ...form, caseNumber: e.target.value })} style={inputStyle} placeholder="e.g. 2026-CV-001" /></div>
-            <div><label style={labelStyle}>Case Type</label><input value={form.caseType} onChange={e => setForm({ ...form, caseType: e.target.value })} style={inputStyle} placeholder="e.g. Divorce, Commercial" /></div>
-            <div><label style={labelStyle}>Date</label><input type="date" value={form.date} onChange={e => setForm({ ...form, date: e.target.value })} style={inputStyle} /></div>
-            <div><label style={labelStyle}>Role</label><select value={form.role} onChange={e => setForm({ ...form, role: e.target.value })} style={inputStyle}>{ROLES.map(r => <option key={r.id} value={r.id}>{r.label}</option>)}</select></div>
-            <div><label style={labelStyle}>Status</label><select value={form.status} onChange={e => setForm({ ...form, status: e.target.value })} style={inputStyle}><option value="active">Active</option><option value="closed">Closed</option></select></div>
+            <div><label htmlFor={`${fieldId}-6`} style={labelStyle}>Full Name *</label><input id={`${fieldId}-6`} value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} style={inputStyle} placeholder="Full name" /></div>
+            <div><label htmlFor={`${fieldId}-7`} style={labelStyle}>Aliases / Maiden Names</label><input id={`${fieldId}-7`} value={form.aliases} onChange={e => setForm({ ...form, aliases: e.target.value })} style={inputStyle} placeholder="Comma-separated" /></div>
+            <div><label htmlFor={`${fieldId}-8`} style={labelStyle}>Case Number</label><input id={`${fieldId}-8`} value={form.caseNumber} onChange={e => setForm({ ...form, caseNumber: e.target.value })} style={inputStyle} placeholder="e.g. 2026-CV-001" /></div>
+            <div><label htmlFor={`${fieldId}-9`} style={labelStyle}>Case Type</label><input id={`${fieldId}-9`} value={form.caseType} onChange={e => setForm({ ...form, caseType: e.target.value })} style={inputStyle} placeholder="e.g. Divorce, Commercial" /></div>
+            <div><label htmlFor={`${fieldId}-10`} style={labelStyle}>Date</label><input id={`${fieldId}-10`} type="date" value={form.date} onChange={e => setForm({ ...form, date: e.target.value })} style={inputStyle} /></div>
+            <div><label htmlFor={`${fieldId}-11`} style={labelStyle}>Role</label><select id={`${fieldId}-11`} value={form.role} onChange={e => setForm({ ...form, role: e.target.value })} style={inputStyle}>{ROLES.map(r => <option key={r.id} value={r.id}>{r.label}</option>)}</select></div>
+            <div><label htmlFor={`${fieldId}-12`} style={labelStyle}>Status</label><select id={`${fieldId}-12`} value={form.status} onChange={e => setForm({ ...form, status: e.target.value })} style={inputStyle}><option value="active">Active</option><option value="closed">Closed</option></select></div>
           </div>
           <div style={{ marginTop: 12, display: "flex", gap: 8 }}>
             <button onClick={handleSaveClient} disabled={!form.name.trim()} style={{ ...btnPrimary, opacity: !form.name.trim() ? 0.5 : 1 }}>{editId ? "Update" : "Add Client"}</button>
@@ -201,14 +203,14 @@ export default function ConflictCheck() {
           <div style={{ marginTop: 20, borderTop: "1px solid #e2e8f0", paddingTop: 16 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
               <h4 style={{ margin: 0, fontSize: 14, color: "#0f172a" }}>Client Database ({clients.length})</h4>
-              <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search clients..." style={{ ...inputStyle, width: 200 }} />
+              <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search clients..." aria-label="Search clients" style={{ ...inputStyle, width: 200 }} />
             </div>
-            {filtered.length === 0 && <div style={{ padding: 20, textAlign: "center", color: "#94a3b8", fontSize: 14 }}>No clients found.</div>}
+            {filtered.length === 0 && <div style={{ padding: 20, textAlign: "center", color: "#475569", fontSize: 14 }}>No clients found.</div>}
             {filtered.map(c => (
               <div key={c.id} style={{ padding: 10, marginBottom: 6, background: "#f8fafc", borderRadius: 6, border: "1px solid #e2e8f0", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <div>
                   <div style={{ fontSize: 14, fontWeight: 600, color: "#1e293b" }}>{c.name}{c.aliases ? ` (${c.aliases})` : ""}</div>
-                  <div style={{ fontSize: 12, color: "#64748b" }}>{c.caseNumber || "No case #"} · {c.caseType || "N/A"} · {roleLabel(c.role)} · <span style={{ color: c.status === "active" ? "#16a34a" : "#94a3b8" }}>{c.status}</span>{c.date ? ` · ${c.date}` : ""}</div>
+                  <div style={{ fontSize: 12, color: "#475569" }}>{c.caseNumber || "No case #"} · {c.caseType || "N/A"} · {roleLabel(c.role)} · <span style={{ color: c.status === "active" ? "#166534" : "#475569" }}>{c.status}</span>{c.date ? ` · ${c.date}` : ""}</div>
                 </div>
                 <div style={{ display: "flex", gap: 4 }}>
                   <button onClick={() => handleEdit(c)} style={btnSecondary}>Edit</button>
@@ -223,13 +225,13 @@ export default function ConflictCheck() {
       {tab === "history" && (
         <div style={card}>
           <h3 style={{ margin: "0 0 12px", fontSize: 16, color: "#0f172a" }}>Check History</h3>
-          {history.length === 0 && <div style={{ padding: 20, textAlign: "center", color: "#94a3b8", fontSize: 14 }}>No conflict checks performed yet.</div>}
+          {history.length === 0 && <div style={{ padding: 20, textAlign: "center", color: "#475569", fontSize: 14 }}>No conflict checks performed yet.</div>}
           {history.map(h => (
             <div key={h.id} style={{ padding: 12, marginBottom: 8, background: "#f8fafc", borderRadius: 6, border: `1px solid ${h.matchCount === 0 ? "#86efac" : "#fca5a5"}` }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <div>
                   <div style={{ fontSize: 14, fontWeight: 600, color: "#1e293b" }}>{h.query.partyA} vs. {h.query.partyB}</div>
-                  <div style={{ fontSize: 12, color: "#64748b" }}>{new Date(h.date).toLocaleString()} · {h.matchCount === 0 ? <span style={{ color: "#16a34a" }}>Clear</span> : <span style={{ color: "#dc2626" }}>{h.matchCount} conflict(s)</span>}</div>
+                  <div style={{ fontSize: 12, color: "#475569" }}>{new Date(h.date).toLocaleString()} · {h.matchCount === 0 ? <span style={{ color: "#166534" }}>Clear</span> : <span style={{ color: "#b91c1c" }}>{h.matchCount} conflict(s)</span>}</div>
                 </div>
                 <button onClick={() => downloadReport(h)} style={btnSecondary}>Download</button>
               </div>

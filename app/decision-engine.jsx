@@ -187,7 +187,7 @@ export default function DecisionEngine() {
   };
 
   const cardStyle = { padding: 16, marginBottom: 12, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0" };
-  const levelColor = { required: "#dc2626", recommended: "#ca8a04", permitted: "#16a34a", discretionary: "#2563eb" };
+  const levelColor = { required: "#b91c1c", recommended: "#854d0e", permitted: "#166534", discretionary: "#1d4ed8" };
 
   // Dilemma detail view
   if (activeDilemma) {
@@ -200,7 +200,7 @@ export default function DecisionEngine() {
         <button onClick={() => setActiveDilemma(null)} style={{ padding: "6px 14px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 13, marginBottom: 16 }}>Back</button>
         <h2 style={{ margin: "0 0 4px", fontSize: 18, color: "#1e293b" }}>{dilemma.title}</h2>
         <EducationalNotice />
-        <div style={{ fontSize: 12, color: "#64748b", marginBottom: 16 }}>Category: {dilemma.category} | Triggers: {dilemma.triggers.join(", ")}</div>
+        <div style={{ fontSize: 12, color: "#475569", marginBottom: 16 }}>Category: {dilemma.category} | Triggers: {dilemma.triggers.join(", ")}</div>
 
         {/* Decision tree questions */}
         {dilemma.decisionTree.map((step, idx) => {
@@ -209,20 +209,20 @@ export default function DecisionEngine() {
           const isPast = currentStep === -1 || idx < currentStep;
           if (!isPast && !isActive) return null;
           return (
-            <div key={idx} style={{ ...cardStyle, borderLeft: isActive ? "4px solid #2563eb" : ans === "yes" ? "4px solid #16a34a" : ans === "no" ? "4px solid #f59e0b" : "4px solid #e2e8f0", opacity: isActive ? 1 : 0.7 }}>
+            <div key={idx} style={{ ...cardStyle, borderLeft: isActive ? "4px solid #2563eb" : ans === "yes" ? "4px solid #16a34a" : ans === "no" ? "4px solid #f59e0b" : "4px solid #e2e8f0", background: isActive ? "#fff" : "#f8fafc" }}>
               <div style={{ fontSize: 14, fontWeight: 600, color: "#1e293b", marginBottom: 8 }}>{step.q}</div>
               <div style={{ display: "flex", gap: 8 }}>
-                <button onClick={() => setAnswer(dilemma.id, idx, "yes")} style={{
+                <button onClick={() => setAnswer(dilemma.id, idx, "yes")} aria-pressed={ans === "yes"} style={{
                   padding: "6px 20px", borderRadius: 6, fontSize: 13, cursor: "pointer",
                   border: ans === "yes" ? "2px solid #16a34a" : "1px solid #cbd5e1",
                   background: ans === "yes" ? "#f0fdf4" : "#fff",
-                  color: ans === "yes" ? "#16a34a" : "#64748b", fontWeight: ans === "yes" ? 600 : 400,
+                  color: ans === "yes" ? "#166534" : "#475569", fontWeight: ans === "yes" ? 600 : 400,
                 }}>Yes</button>
-                <button onClick={() => setAnswer(dilemma.id, idx, "no")} style={{
+                <button onClick={() => setAnswer(dilemma.id, idx, "no")} aria-pressed={ans === "no"} style={{
                   padding: "6px 20px", borderRadius: 6, fontSize: 13, cursor: "pointer",
                   border: ans === "no" ? "2px solid #f59e0b" : "1px solid #cbd5e1",
                   background: ans === "no" ? "#fefce8" : "#fff",
-                  color: ans === "no" ? "#ca8a04" : "#64748b", fontWeight: ans === "no" ? 600 : 400,
+                  color: ans === "no" ? "#854d0e" : "#475569", fontWeight: ans === "no" ? 600 : 400,
                 }}>No</button>
               </div>
             </div>
@@ -232,16 +232,16 @@ export default function DecisionEngine() {
         {/* Result */}
         {result && (
           <div style={{ padding: 20, background: "#fff", borderRadius: 8, border: `2px solid ${levelColor[result.level]}`, marginBottom: 16 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
-              <div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "4px 8px" }}>
                 <span style={{ fontSize: 11, padding: "2px 8px", borderRadius: 4, background: `${levelColor[result.level]}15`, color: levelColor[result.level], fontWeight: 600, textTransform: "uppercase" }}>{result.level}</span>
-                <span style={{ fontSize: 18, fontWeight: 700, color: "#1e293b", marginLeft: 8 }}>{result.label}</span>
+                <span style={{ fontSize: 18, fontWeight: 700, color: "#1e293b" }}>{result.label}</span>
               </div>
-              <button onClick={() => { exportDecision(dilemma, result); saveToHistory(dilemma, result); }} style={{ padding: "5px 12px", borderRadius: 6, border: "none", background: "#16a34a", color: "#fff", cursor: "pointer", fontSize: 12 }}>Save & Download</button>
+              <button onClick={() => { exportDecision(dilemma, result); saveToHistory(dilemma, result); }} style={{ padding: "5px 12px", borderRadius: 6, border: "none", background: "#15803d", color: "#fff", cursor: "pointer", fontSize: 12 }}>Save & Download</button>
             </div>
             <div style={{ fontSize: 14, color: "#334155", lineHeight: 1.6, marginBottom: 12 }}>{result.text}</div>
             <div style={{ fontSize: 12, color: "#2563eb", fontStyle: "italic", marginBottom: 8 }}>{result.standard}</div>
-            <div style={{ fontSize: 12, color: "#64748b" }}>
+            <div style={{ fontSize: 12, color: "#475569" }}>
               <strong>References:</strong> {result.refs.join(", ")}
             </div>
           </div>
@@ -253,7 +253,7 @@ export default function DecisionEngine() {
           <textarea id={`note-${dilemma.id}`} value={notes[dilemma.id] || ""} onChange={(e) => setNotes({ ...notes, [dilemma.id]: e.target.value })} placeholder="Document your reasoning and case-specific considerations..." style={{ width: "100%", padding: 10, border: "1px solid #cbd5e1", borderRadius: 6, fontSize: 13, resize: "vertical", minHeight: 60, fontFamily: "inherit", boxSizing: "border-box" }} />
         </div>
 
-        <button onClick={() => resetDilemma(dilemma.id)} style={{ padding: "6px 14px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 12, color: "#64748b" }}>Reset This Decision</button>
+        <button onClick={() => resetDilemma(dilemma.id)} style={{ padding: "6px 14px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 12, color: "#475569" }}>Reset This Decision</button>
       </div>
     );
   }
@@ -264,11 +264,11 @@ export default function DecisionEngine() {
     <div style={{ fontFamily: "system-ui, sans-serif", maxWidth: 700, margin: "0 auto", padding: 16 }}>
       <h2 style={{ margin: "0 0 4px", fontSize: 20, color: "#1e293b" }}>Ethical Decision Engine</h2>
       <EducationalNotice />
-      <p style={{ margin: "0 0 16px", fontSize: 13, color: "#64748b" }}>Standards-based decision trees for common ethical dilemmas. Answer questions, get a recommendation with citations.</p>
+      <p style={{ margin: "0 0 16px", fontSize: 13, color: "#475569" }}>Standards-based decision trees for common ethical dilemmas. Answer questions, get a recommendation with citations.</p>
 
       {categories.map((cat) => (
         <div key={cat} style={{ marginBottom: 16 }}>
-          <h3 style={{ fontSize: 14, color: "#64748b", marginBottom: 8, textTransform: "uppercase", letterSpacing: 1 }}>{cat}</h3>
+          <h3 style={{ fontSize: 14, color: "#475569", marginBottom: 8, textTransform: "uppercase", letterSpacing: 1 }}>{cat}</h3>
           {DILEMMAS.filter((d) => d.category === cat).map((d) => {
             const result = getResult(d);
             return (
@@ -280,7 +280,7 @@ export default function DecisionEngine() {
                   <div style={{ fontSize: 14, fontWeight: 600, color: "#1e293b" }}>{d.title}</div>
                   {result && <span style={{ fontSize: 11, padding: "2px 8px", borderRadius: 4, background: `${levelColor[result.level]}15`, color: levelColor[result.level], fontWeight: 600 }}>{result.label}</span>}
                 </div>
-                <div style={{ fontSize: 12, color: "#64748b", marginTop: 2 }}>{d.triggers.join(" · ")}</div>
+                <div style={{ fontSize: 12, color: "#475569", marginTop: 2 }}>{d.triggers.join(" · ")}</div>
               </button>
             );
           })}
@@ -289,7 +289,7 @@ export default function DecisionEngine() {
 
       {history.length > 0 && (
         <div style={{ marginTop: 20 }}>
-          <h3 style={{ fontSize: 14, color: "#64748b", marginBottom: 8, textTransform: "uppercase", letterSpacing: 1 }}>Decision History</h3>
+          <h3 style={{ fontSize: 14, color: "#475569", marginBottom: 8, textTransform: "uppercase", letterSpacing: 1 }}>Decision History</h3>
           {history.slice(0, 10).map((h, i) => (
             <div key={i} style={{ fontSize: 12, color: "#475569", padding: "4px 0", borderBottom: "1px solid #f1f5f9" }}>
               {h.date} — {h.dilemma} — <span style={{ fontWeight: 600, color: levelColor[h.level] }}>{h.result}</span>

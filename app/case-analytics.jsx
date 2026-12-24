@@ -110,17 +110,17 @@ export default function CaseAnalytics() {
     <div style={{ fontFamily: "system-ui, sans-serif", maxWidth: 700, margin: "0 auto", padding: 16 }}>
       <h2 style={{ margin: "0 0 4px", fontSize: 20, color: "#1e293b" }}>Practice Analytics</h2>
       <EducationalNotice />
-      <p style={{ margin: "0 0 16px", fontSize: 13, color: "#64748b" }}>Track case outcomes, workload, and practice metrics over time.</p>
+      <p style={{ margin: "0 0 16px", fontSize: 13, color: "#475569" }}>Track case outcomes, workload, and practice metrics over time.</p>
 
       {/* Filter & Actions */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12, flexWrap: "wrap", gap: 8 }}>
         <div style={{ display: "flex", gap: 4 }}>
           {[["all", "All Time"], ["ytd", "This Year"], ["12m", "Last 12 Mo"], ["active", "Active"]].map(([val, label]) => (
-            <button key={val} onClick={() => setDateFilter(val)} style={{
-              padding: "4px 10px", borderRadius: 6, fontSize: 12, cursor: "pointer",
+            <button key={val} onClick={() => setDateFilter(val)} aria-pressed={dateFilter === val} style={{
+              minHeight: 24, padding: "4px 10px", borderRadius: 6, fontSize: 12, cursor: "pointer",
               border: dateFilter === val ? "2px solid #2563eb" : "1px solid #e2e8f0",
               background: dateFilter === val ? "#dbeafe" : "#fff",
-              color: dateFilter === val ? "#1e40af" : "#64748b",
+              color: dateFilter === val ? "#1e40af" : "#475569",
               fontWeight: dateFilter === val ? 600 : 400,
             }}>{label}</button>
           ))}
@@ -182,7 +182,7 @@ export default function CaseAnalytics() {
             <input type="checkbox" checked={form.dvScreened} onChange={(e) => setForm({ ...form, dvScreened: e.target.checked })} style={{ accentColor: "#2563eb" }} />
             DV screening completed
           </label>
-          <button onClick={addCase} disabled={!form.label.trim()} style={{ marginTop: 8, padding: "8px 20px", borderRadius: 6, border: "none", background: form.label.trim() ? "#16a34a" : "#94a3b8", color: "#fff", cursor: form.label.trim() ? "pointer" : "default", fontSize: 13 }}>
+          <button onClick={addCase} disabled={!form.label.trim()} style={{ marginTop: 8, padding: "8px 20px", borderRadius: 6, border: "none", background: form.label.trim() ? "#15803d" : "#94a3b8", color: "#fff", cursor: form.label.trim() ? "pointer" : "default", fontSize: 13 }}>
             {editId ? "Update Case" : "Log Case"}
           </button>
         </div>
@@ -191,26 +191,26 @@ export default function CaseAnalytics() {
       {/* Stats Cards */}
       {totalCases > 0 && (
         <>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 8, marginBottom: 16 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(max(110px, 22%), 1fr))", gap: 8, marginBottom: 16 }}>
             <div style={{ textAlign: "center", padding: 12, background: "#f0fdf4", borderRadius: 8, border: "1px solid #bbf7d0" }}>
-              <div style={{ fontSize: 22, fontWeight: 700, color: "#16a34a" }}>{agreementRate}%</div>
+              <div style={{ fontSize: 22, fontWeight: 700, color: "#166534", overflowWrap: "break-word" }}>{agreementRate}%</div>
               <div style={{ fontSize: 11, color: "#166534" }}>Agreement Rate</div>
             </div>
             <div style={{ textAlign: "center", padding: 12, background: "#eff6ff", borderRadius: 8, border: "1px solid #bfdbfe" }}>
-              <div style={{ fontSize: 22, fontWeight: 700, color: "#1d4ed8" }}>{totalCases}</div>
+              <div style={{ fontSize: 22, fontWeight: 700, color: "#1d4ed8", overflowWrap: "break-word" }}>{totalCases}</div>
               <div style={{ fontSize: 11, color: "#1e40af" }}>Cases</div>
             </div>
             <div style={{ textAlign: "center", padding: 12, background: "#fefce8", borderRadius: 8, border: "1px solid #fde68a" }}>
-              <div style={{ fontSize: 22, fontWeight: 700, color: "#ca8a04" }}>{avgSessions}</div>
+              <div style={{ fontSize: 22, fontWeight: 700, color: "#854d0e", overflowWrap: "break-word" }}>{avgSessions}</div>
               <div style={{ fontSize: 11, color: "#854d0e" }}>Avg Sessions</div>
             </div>
             <div style={{ textAlign: "center", padding: 12, background: "#faf5ff", borderRadius: 8, border: "1px solid #d8b4fe" }}>
-              <div style={{ fontSize: 22, fontWeight: 700, color: "#7c3aed" }}>{fmt(totalFees)}</div>
+              <div style={{ fontSize: 22, fontWeight: 700, color: "#7c3aed", overflowWrap: "break-word" }}>{fmt(totalFees)}</div>
               <div style={{ fontSize: 11, color: "#5b21b6" }}>Revenue</div>
             </div>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8, marginBottom: 16 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(max(130px, 30%), 1fr))", gap: 8, marginBottom: 16 }}>
             <div style={{ ...cardStyle, padding: 12 }}>
               <div style={{ fontSize: 12, fontWeight: 600, color: "#475569", marginBottom: 6 }}>Outcomes</div>
               {outcomeBreakdown.map((o) => (
@@ -240,9 +240,9 @@ export default function CaseAnalytics() {
             </div>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8, marginBottom: 16 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(max(130px, 30%), 1fr))", gap: 8, marginBottom: 16 }}>
             <div style={{ padding: 10, background: dvScreenedPct === 100 ? "#f0fdf4" : "#fef2f2", borderRadius: 8, border: "1px solid " + (dvScreenedPct === 100 ? "#bbf7d0" : "#fecaca"), textAlign: "center" }}>
-              <div style={{ fontSize: 18, fontWeight: 700, color: dvScreenedPct === 100 ? "#16a34a" : "#dc2626" }}>{dvScreenedPct}%</div>
+              <div style={{ fontSize: 18, fontWeight: 700, color: dvScreenedPct === 100 ? "#166534" : "#b91c1c" }}>{dvScreenedPct}%</div>
               <div style={{ fontSize: 11 }}>DV Screening Rate</div>
             </div>
             <div style={{ padding: 10, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0", textAlign: "center" }}>
@@ -250,7 +250,7 @@ export default function CaseAnalytics() {
               <div style={{ fontSize: 11 }}>Children Served</div>
             </div>
             <div style={{ padding: 10, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0", textAlign: "center" }}>
-              <div style={{ fontSize: 18, fontWeight: 700, color: "#0f172a" }}>{totalHours.toFixed(1)}</div>
+              <div style={{ fontSize: 18, fontWeight: 700, color: "#0f172a", overflowWrap: "break-word" }}>{totalHours.toFixed(1)}</div>
               <div style={{ fontSize: 11 }}>Total Hours</div>
             </div>
           </div>
@@ -260,23 +260,23 @@ export default function CaseAnalytics() {
       {/* Case List */}
       <h3 style={{ fontSize: 15, color: "#0f172a", marginBottom: 8 }}>Case Log ({filtered.length})</h3>
       {filtered.length === 0 && !showForm && (
-        <div style={{ padding: 20, textAlign: "center", color: "#94a3b8", fontSize: 14 }}>No cases logged yet. Click "+ Log Case" to start tracking your practice metrics.</div>
+        <div style={{ padding: 20, textAlign: "center", color: "#475569", fontSize: 14 }}>No cases logged yet. Click "+ Log Case" to start tracking your practice metrics.</div>
       )}
       {filtered.map((c) => (
         <div key={c.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "8px 12px", marginBottom: 4, background: "#fff", borderRadius: 6, border: "1px solid #e2e8f0" }}>
           <div>
             <div style={{ fontSize: 14, fontWeight: 500, color: "#1e293b" }}>{c.label}</div>
-            <div style={{ fontSize: 11, color: "#64748b" }}>{c.type} · {c.sessions} sessions · {c.outcome} · {c.dateClosed || "Active"}</div>
+            <div style={{ fontSize: 11, color: "#475569" }}>{c.type} · {c.sessions} sessions · {c.outcome} · {c.dateClosed || "Active"}</div>
           </div>
           <div style={{ display: "flex", gap: 4 }}>
-            <button onClick={() => editCase(c)} style={{ padding: "3px 8px", borderRadius: 4, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 11, color: "#475569" }}>Edit</button>
-            <button onClick={() => removeCase(c.id)} style={{ background: "none", border: "none", color: "#94a3b8", cursor: "pointer", fontSize: 14 }} aria-label={`Remove ${c.label}`}>x</button>
+            <button onClick={() => editCase(c)} style={{ minHeight: 24, padding: "3px 8px", borderRadius: 4, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 11, color: "#475569" }}>Edit</button>
+            <button onClick={() => removeCase(c.id)} style={{ minHeight: 24, minWidth: 24, background: "none", border: "none", color: "#475569", cursor: "pointer", fontSize: 14 }} aria-label={`Remove ${c.label}`}>x</button>
           </div>
         </div>
       ))}
 
       {cases.length > 0 && (
-        <button onClick={clearAll} style={{ marginTop: 12, padding: "5px 12px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 12, color: "#64748b" }}>Clear All Cases</button>
+        <button onClick={clearAll} style={{ marginTop: 12, padding: "5px 12px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 12, color: "#475569" }}>Clear All Cases</button>
       )}
     </div>
   );

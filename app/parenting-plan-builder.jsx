@@ -212,27 +212,27 @@ export default function ParentingPlanBuilder() {
     const summary = getSummary();
     return (
       <div style={{ fontFamily: "system-ui, sans-serif", maxWidth: 700, margin: "0 auto", padding: 16 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
           <h2 style={{ margin: 0, fontSize: 20, color: "#1e293b" }}>Plan Summary — {selected.size} Provisions</h2>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             <button onClick={() => setView("builder")} style={{ padding: "6px 14px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 13 }}>Back</button>
             <button onClick={handleCopy} style={{ padding: "6px 14px", borderRadius: 6, border: "none", background: "#2563eb", color: "#fff", cursor: "pointer", fontSize: 13 }} aria-label="Copy plan to clipboard">
               {copied ? "Copied" : "Copy"}
             </button>
-            <button onClick={handleDownload} style={{ padding: "6px 14px", borderRadius: 6, border: "none", background: "#16a34a", color: "#fff", cursor: "pointer", fontSize: 13 }} aria-label="Download plan as text file">
+            <button onClick={handleDownload} style={{ padding: "6px 14px", borderRadius: 6, border: "none", background: "#15803d", color: "#fff", cursor: "pointer", fontSize: 13 }} aria-label="Download plan as text file">
               Download
             </button>
           </div>
         </div>
         <EducationalNotice />
-        {summary.length === 0 && <p style={{ color: "#64748b" }}>No provisions selected yet. Go back and select provisions to include in the plan.</p>}
+        {summary.length === 0 && <p style={{ color: "#475569" }}>No provisions selected yet. Go back and select provisions to include in the plan.</p>}
         {summary.map((s) => (
           <div key={s.category} style={{ marginBottom: 20, background: "#f8fafc", borderRadius: 8, padding: 16, border: "1px solid #e2e8f0" }}>
             <h3 style={{ margin: "0 0 10px", fontSize: 16, color: "#0f172a" }}>{s.category}</h3>
             {s.items.map((item) => (
               <div key={item.label} style={{ marginBottom: 8, paddingLeft: 12, borderLeft: "3px solid #3b82f6" }}>
                 <div style={{ fontWeight: 600, fontSize: 14, color: "#1e293b" }}>{item.label}</div>
-                <div style={{ fontSize: 12, color: "#94a3b8", marginTop: 1 }}>{item.detail}</div>
+                <div style={{ fontSize: 12, color: "#475569", marginTop: 1 }}>{item.detail}</div>
                 {item.note && <div style={{ fontSize: 13, color: "#475569", marginTop: 2 }}>{item.note}</div>}
               </div>
             ))}
@@ -258,13 +258,13 @@ export default function ParentingPlanBuilder() {
       <div style={{ marginBottom: 16 }}>
         <h2 style={{ margin: "0 0 4px", fontSize: 20, color: "#1e293b" }}>Parenting Plan Builder</h2>
         <EducationalNotice />
-        <p style={{ margin: 0, fontSize: 13, color: "#64748b" }}>Select provisions to include. Add notes for each. Based on 2025 AFCC/ABA Model Standards.</p>
+        <p style={{ margin: 0, fontSize: 13, color: "#475569" }}>Select provisions to include. Add notes for each. Based on 2025 AFCC/ABA Model Standards.</p>
       </div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12, padding: "8px 12px", background: "#eff6ff", borderRadius: 8 }}>
         <div>
           <span style={{ fontSize: 14, fontWeight: 600, color: "#1e40af" }}>{selected.size} provisions selected</span>
           {selected.size > 0 && (
-            <button onClick={clearAll} style={{ marginLeft: 8, padding: "2px 8px", borderRadius: 4, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 11, color: "#64748b" }} aria-label="Clear all selections">
+            <button onClick={clearAll} style={{ marginLeft: 8, minHeight: 24, padding: "2px 8px", borderRadius: 4, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 11, color: "#475569" }} aria-label="Clear all selections">
               Clear all
             </button>
           )}
@@ -286,7 +286,7 @@ export default function ParentingPlanBuilder() {
           <div key={cat.name} style={{ marginBottom: 8, border: "1px solid #e2e8f0", borderRadius: 8, overflow: "hidden" }}>
             <button onClick={() => toggleCat(cat.name)} aria-expanded={expandedCat.has(cat.name)} style={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 14px", background: "#f8fafc", border: "none", cursor: "pointer", fontSize: 15, fontWeight: 600, color: "#0f172a" }}>
               <span>{cat.name}</span>
-              <span style={{ fontSize: 12, color: "#64748b" }}>
+              <span style={{ fontSize: 12, color: "#475569" }}>
                 {selectedInCat}/{cat.provisions.length} {expandedCat.has(cat.name) ? "[-]" : "[+]"}
               </span>
             </button>
@@ -298,7 +298,7 @@ export default function ParentingPlanBuilder() {
                       <input id={`provision-${p.id}`} type="checkbox" checked={selected.has(p.id)} onChange={() => toggle(p.id)} style={{ marginTop: 3, accentColor: "#2563eb" }} />
                       <div>
                         <div style={{ fontSize: 14, fontWeight: 500, color: "#1e293b" }}>{p.label}</div>
-                        <div style={{ fontSize: 12, color: "#64748b" }}>{p.detail}</div>
+                        <div style={{ fontSize: 12, color: "#475569" }}>{p.detail}</div>
                       </div>
                     </label>
                     {selected.has(p.id) && (

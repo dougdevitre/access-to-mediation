@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useId } from "react";
 
 const STORAGE_KEY = "mediation-intake-workflow";
 
@@ -129,6 +129,8 @@ function buildInitialState() {
 }
 
 export default function IntakeWorkflow() {
+  // For ids that tie each step's header to its content, and each label to its field.
+  const fieldId = useId();
   const stored = loadFromStorage();
   const [steps, setSteps] = useState(stored?.steps || buildInitialState());
   const [expandedStep, setExpandedStep] = useState(null);
@@ -195,8 +197,8 @@ export default function IntakeWorkflow() {
   const statusColors = {
     completed: { bg: "#f0fdf4", border: "#bbf7d0", dot: "#16a34a", text: "#166534" },
     "in-progress": { bg: "#eff6ff", border: "#bfdbfe", dot: "#2563eb", text: "#1e40af" },
-    "not-started": { bg: "#f8fafc", border: "#e2e8f0", dot: "#94a3b8", text: "#64748b" },
-    skipped: { bg: "#f8fafc", border: "#e2e8f0", dot: "#cbd5e1", text: "#94a3b8" },
+    "not-started": { bg: "#f8fafc", border: "#e2e8f0", dot: "#94a3b8", text: "#475569" },
+    skipped: { bg: "#f8fafc", border: "#e2e8f0", dot: "#cbd5e1", text: "#475569" },
   };
 
   const allSubstepsChecked = (step) => {
@@ -245,14 +247,14 @@ export default function IntakeWorkflow() {
 
   const btnBase = { padding: "5px 12px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 12, color: "#475569" };
   const btnPrimary = { ...btnBase, border: "none", background: "#2563eb", color: "#fff" };
-  const btnSuccess = { ...btnBase, border: "none", background: "#16a34a", color: "#fff" };
+  const btnSuccess = { ...btnBase, border: "none", background: "#15803d", color: "#fff" };
   const labelStyle = { display: "block", fontSize: 12, fontWeight: 600, color: "#475569", marginBottom: 2 };
 
   return (
     <div style={{ fontFamily: "system-ui, sans-serif", maxWidth: 700, margin: "0 auto", padding: 16 }}>
       <h2 style={{ margin: "0 0 4px", fontSize: 20, color: "#1e293b" }}>Intake Workflow</h2>
       <EducationalNotice />
-      <p style={{ margin: "0 0 16px", fontSize: 13, color: "#64748b" }}>
+      <p style={{ margin: "0 0 16px", fontSize: 13, color: "#475569" }}>
         Guide mediators through the complete intake process in the correct order, tracking which steps are complete.
       </p>
 
@@ -262,7 +264,7 @@ export default function IntakeWorkflow() {
           <span style={{ fontSize: 13, fontWeight: 600, color: "#1e293b" }}>
             Overall Progress: {completedCount}/{totalActive} steps
           </span>
-          <span style={{ fontSize: 12, color: "#64748b" }}>
+          <span style={{ fontSize: 12, color: "#475569" }}>
             {checkedSubsteps}/{totalSubsteps} substeps checked
           </span>
         </div>
@@ -277,15 +279,15 @@ export default function IntakeWorkflow() {
             }}
           />
         </div>
-        <div style={{ fontSize: 12, color: progressPct === 100 ? "#16a34a" : "#64748b", marginTop: 2, textAlign: "right" }}>
+        <div style={{ fontSize: 12, color: progressPct === 100 ? "#166534" : "#475569", marginTop: 2, textAlign: "right" }}>
           {progressPct}%
         </div>
       </div>
 
       {/* Summary cards */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 8, marginBottom: 16 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(max(110px, 22%), 1fr))", gap: 8, marginBottom: 16 }}>
         <div style={{ textAlign: "center", padding: 10, background: "#f0fdf4", borderRadius: 8, border: "1px solid #bbf7d0" }}>
-          <div style={{ fontSize: 22, fontWeight: 700, color: "#16a34a" }}>{completedCount}</div>
+          <div style={{ fontSize: 22, fontWeight: 700, color: "#166534" }}>{completedCount}</div>
           <div style={{ fontSize: 11, color: "#166534" }}>Completed</div>
         </div>
         <div style={{ textAlign: "center", padding: 10, background: "#eff6ff", borderRadius: 8, border: "1px solid #bfdbfe" }}>
@@ -295,16 +297,16 @@ export default function IntakeWorkflow() {
           <div style={{ fontSize: 11, color: "#1e40af" }}>In Progress</div>
         </div>
         <div style={{ textAlign: "center", padding: 10, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0" }}>
-          <div style={{ fontSize: 22, fontWeight: 700, color: "#64748b" }}>
+          <div style={{ fontSize: 22, fontWeight: 700, color: "#475569" }}>
             {STEPS.filter((s) => getStepStatus(s) === "not-started").length}
           </div>
-          <div style={{ fontSize: 11, color: "#64748b" }}>Not Started</div>
+          <div style={{ fontSize: 11, color: "#475569" }}>Not Started</div>
         </div>
         <div style={{ textAlign: "center", padding: 10, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0" }}>
-          <div style={{ fontSize: 22, fontWeight: 700, color: "#94a3b8" }}>
+          <div style={{ fontSize: 22, fontWeight: 700, color: "#475569" }}>
             {STEPS.filter((s) => steps[s.id].skipped).length}
           </div>
-          <div style={{ fontSize: 11, color: "#94a3b8" }}>Skipped</div>
+          <div style={{ fontSize: 11, color: "#475569" }}>Skipped</div>
         </div>
       </div>
 
@@ -332,19 +334,29 @@ export default function IntakeWorkflow() {
               overflow: "hidden",
             }}
           >
-            {/* Step header */}
-            <div
+            {/* Step header. A real button: it opens with the keyboard and says whether it is open. */}
+            <button
+              type="button"
               onClick={() => setExpandedStep(isExpanded ? null : step.id)}
+              aria-expanded={isExpanded}
+              aria-controls={`${fieldId}-step-${step.id}`}
               style={{
+                width: "100%",
                 padding: "12px 14px",
+                border: "none",
+                background: "transparent",
+                font: "inherit",
+                color: "inherit",
+                textAlign: "left",
                 cursor: "pointer",
                 display: "flex",
                 alignItems: "center",
                 gap: 10,
-                userSelect: "none",
+                // The card clips what is outside it, so the focus ring is drawn inside the button.
+                outlineOffset: -3,
               }}
             >
-              <div
+              <span
                 style={{
                   width: 12,
                   height: 12,
@@ -353,26 +365,26 @@ export default function IntakeWorkflow() {
                   flexShrink: 0,
                 }}
               />
-              <div style={{ flex: 1 }}>
-                <div style={{ fontSize: 14, fontWeight: 600, color: colors.text, textDecoration: status === "skipped" ? "line-through" : "none" }}>
+              <span style={{ flex: 1 }}>
+                <span style={{ display: "block", fontSize: 14, fontWeight: 600, color: colors.text, textDecoration: status === "skipped" ? "line-through" : "none" }}>
                   {step.title}
-                  {step.optional && <span style={{ fontSize: 11, fontWeight: 400, color: "#94a3b8", marginLeft: 6 }}>(optional)</span>}
-                </div>
-                <div style={{ fontSize: 11, color: "#64748b", marginTop: 1 }}>
+                  {step.optional && <span style={{ fontSize: 11, fontWeight: 400, color: "#475569", marginLeft: 6 }}>(optional)</span>}
+                </span>
+                <span style={{ display: "block", fontSize: 11, color: "#475569", marginTop: 1 }}>
                   {status === "completed" && "All substeps completed"}
                   {status === "in-progress" && `${step.substeps.filter((s) => state.checked[s.id]).length}/${step.substeps.length} substeps`}
                   {status === "not-started" && `${step.substeps.length} substeps`}
                   {status === "skipped" && "Skipped"}
-                </div>
-              </div>
-              <span style={{ fontSize: 14, color: "#94a3b8", flexShrink: 0 }}>{isExpanded ? "\u25B2" : "\u25BC"}</span>
-            </div>
+                </span>
+              </span>
+              <span aria-hidden="true" style={{ fontSize: 14, color: "#475569", flexShrink: 0 }}>{isExpanded ? "\u25B2" : "\u25BC"}</span>
+            </button>
 
             {/* Expanded content */}
             {isExpanded && (
-              <div style={{ padding: "0 14px 14px", borderTop: `1px solid ${colors.border}` }}>
+              <div id={`${fieldId}-step-${step.id}`} style={{ padding: "0 14px 14px", borderTop: `1px solid ${colors.border}` }}>
                 {/* Reference and template info */}
-                <div style={{ fontSize: 11, color: "#64748b", marginTop: 10, marginBottom: 10 }}>
+                <div style={{ fontSize: 11, color: "#475569", marginTop: 10, marginBottom: 10 }}>
                   {step.reference && <div>Reference: <span style={{ color: "#2563eb" }}>{step.reference}</span></div>}
                   {step.template && <div>Template: <span style={{ color: "#2563eb" }}>{step.template}</span></div>}
                 </div>
@@ -407,8 +419,9 @@ export default function IntakeWorkflow() {
                 {/* Notes */}
                 {!state.skipped && (
                   <div style={{ marginTop: 10 }}>
-                    <label style={labelStyle}>Case Notes</label>
+                    <label htmlFor={`${fieldId}-notes-${step.id}`} style={labelStyle}>Case Notes</label>
                     <textarea
+                      id={`${fieldId}-notes-${step.id}`}
                       value={state.notes}
                       onChange={(e) => setNotes(step.id, e.target.value)}
                       placeholder="Add notes for this step..."
