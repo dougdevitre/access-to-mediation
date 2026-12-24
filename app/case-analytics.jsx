@@ -116,7 +116,7 @@ export default function CaseAnalytics() {
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12, flexWrap: "wrap", gap: 8 }}>
         <div style={{ display: "flex", gap: 4 }}>
           {[["all", "All Time"], ["ytd", "This Year"], ["12m", "Last 12 Mo"], ["active", "Active"]].map(([val, label]) => (
-            <button key={val} onClick={() => setDateFilter(val)} style={{
+            <button key={val} onClick={() => setDateFilter(val)} aria-pressed={dateFilter === val} style={{
               minHeight: 24, padding: "4px 10px", borderRadius: 6, fontSize: 12, cursor: "pointer",
               border: dateFilter === val ? "2px solid #2563eb" : "1px solid #e2e8f0",
               background: dateFilter === val ? "#dbeafe" : "#fff",

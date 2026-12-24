@@ -131,7 +131,7 @@ export default function ConflictCheck() {
 
       <div style={{ display: "flex", gap: 6, marginBottom: 16 }}>
         {["check", "database", "history"].map(t => (
-          <button key={t} onClick={() => setTab(t)} style={tabBtn(tab === t)}>{t === "check" ? "Conflict Check" : t === "database" ? "Client Database" : "History"}</button>
+          <button key={t} onClick={() => setTab(t)} aria-pressed={tab === t} style={tabBtn(tab === t)}>{t === "check" ? "Conflict Check" : t === "database" ? "Client Database" : "History"}</button>
         ))}
       </div>
 

@@ -293,10 +293,10 @@ export default function SessionTimer() {
 
       {/* Tabs */}
       <div style={{ display: "flex", flexWrap: "wrap", gap: 4, marginBottom: 0 }}>
-        <button onClick={() => setActiveTab("timer")} style={tabStyle("timer")}>Timer</button>
-        <button onClick={() => setActiveTab("log")} style={tabStyle("log")}>Session Log</button>
-        <button onClick={() => setActiveTab("billing")} style={tabStyle("billing")}>Billing</button>
-        <button onClick={() => setActiveTab("settings")} style={tabStyle("settings")}>Settings</button>
+        <button onClick={() => setActiveTab("timer")} aria-pressed={activeTab === "timer"} style={tabStyle("timer")}>Timer</button>
+        <button onClick={() => setActiveTab("log")} aria-pressed={activeTab === "log"} style={tabStyle("log")}>Session Log</button>
+        <button onClick={() => setActiveTab("billing")} aria-pressed={activeTab === "billing"} style={tabStyle("billing")}>Billing</button>
+        <button onClick={() => setActiveTab("settings")} aria-pressed={activeTab === "settings"} style={tabStyle("settings")}>Settings</button>
       </div>
 
       <div style={{ border: "1px solid #e2e8f0", borderRadius: "0 8px 8px 8px", padding: 16, background: "#fff", minHeight: 200 }}>

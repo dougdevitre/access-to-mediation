@@ -235,7 +235,7 @@ export default function TrainingSimulator() {
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
         <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
           {["All", ...CATEGORIES.map((c) => c.id)].map((cat) => (
-            <button key={cat} onClick={() => { setFilterCategory(cat); setActiveScenario(null); }} style={{
+            <button key={cat} onClick={() => { setFilterCategory(cat); setActiveScenario(null); }} aria-pressed={filterCategory === cat} style={{
               minHeight: 24, padding: "4px 10px", borderRadius: 12, fontSize: 11, cursor: "pointer",
               border: filterCategory === cat ? "1px solid #2563eb" : "1px solid #cbd5e1",
               background: filterCategory === cat ? "#dbeafe" : "#fff",

@@ -124,7 +124,7 @@ export default function ClauseLibrary() {
 
       <div style={{ display: "flex", gap: 8, marginBottom: 12 }}>
         <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search clauses..." aria-label="Search clauses" style={{ flex: 1, padding: 8, border: "1px solid #cbd5e1", borderRadius: 6, fontSize: 13 }} />
-        <button onClick={() => setShowSaved(!showSaved)} style={{
+        <button onClick={() => setShowSaved(!showSaved)} aria-pressed={showSaved} style={{
           padding: "6px 14px", borderRadius: 6, fontSize: 12, cursor: "pointer",
           border: showSaved ? "2px solid #f59e0b" : "1px solid #cbd5e1",
           background: showSaved ? "#fef3c7" : "#fff",
@@ -136,7 +136,7 @@ export default function ClauseLibrary() {
       </div>
 
       <div style={{ display: "flex", gap: 4, marginBottom: 16, flexWrap: "wrap" }}>
-        <button onClick={() => setFilterCat("all")} style={{
+        <button onClick={() => setFilterCat("all")} aria-pressed={filterCat === "all"} style={{
           minHeight: 24, padding: "3px 10px", borderRadius: 12, fontSize: 11, cursor: "pointer",
           border: filterCat === "all" ? "2px solid #2563eb" : "1px solid #e2e8f0",
           background: filterCat === "all" ? "#dbeafe" : "#fff",
@@ -146,7 +146,7 @@ export default function ClauseLibrary() {
         {CATEGORIES.map((cat) => {
           const count = CLAUSES.filter((c) => c.cat === cat).length;
           return (
-            <button key={cat} onClick={() => setFilterCat(cat)} style={{
+            <button key={cat} onClick={() => setFilterCat(cat)} aria-pressed={filterCat === cat} style={{
               minHeight: 24, padding: "3px 10px", borderRadius: 12, fontSize: 11, cursor: "pointer",
               border: filterCat === cat ? "2px solid #2563eb" : "1px solid #e2e8f0",
               background: filterCat === cat ? "#dbeafe" : "#fff",

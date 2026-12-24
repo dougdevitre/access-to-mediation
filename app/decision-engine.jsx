@@ -226,13 +226,13 @@ export default function DecisionEngine() {
             <div key={idx} style={{ ...cardStyle, borderLeft: isActive ? "4px solid #2563eb" : ans === "yes" ? "4px solid #16a34a" : ans === "no" ? "4px solid #f59e0b" : "4px solid #e2e8f0", background: isActive ? "#fff" : "#f8fafc" }}>
               <div style={{ fontSize: 14, fontWeight: 600, color: "#1e293b", marginBottom: 8 }}>{step.q}</div>
               <div style={{ display: "flex", gap: 8 }}>
-                <button onClick={() => setAnswer(dilemma.id, idx, "yes")} style={{
+                <button onClick={() => setAnswer(dilemma.id, idx, "yes")} aria-pressed={ans === "yes"} style={{
                   padding: "6px 20px", borderRadius: 6, fontSize: 13, cursor: "pointer",
                   border: ans === "yes" ? "2px solid #16a34a" : "1px solid #cbd5e1",
                   background: ans === "yes" ? "#f0fdf4" : "#fff",
                   color: ans === "yes" ? "#166534" : "#475569", fontWeight: ans === "yes" ? 600 : 400,
                 }}>Yes</button>
-                <button onClick={() => setAnswer(dilemma.id, idx, "no")} style={{
+                <button onClick={() => setAnswer(dilemma.id, idx, "no")} aria-pressed={ans === "no"} style={{
                   padding: "6px 20px", borderRadius: 6, fontSize: 13, cursor: "pointer",
                   border: ans === "no" ? "2px solid #f59e0b" : "1px solid #cbd5e1",
                   background: ans === "no" ? "#fefce8" : "#fff",
