@@ -250,7 +250,7 @@ export default function CETracker() {
             <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
               {REQUIRED_TOPICS.map((t) => (
                 <button key={t.id} onClick={() => toggleTopic(t.id)} type="button" role="checkbox" aria-checked={form.topics.includes(t.id)} style={{
-                  padding: "3px 10px", borderRadius: 12, fontSize: 11, cursor: "pointer",
+                  minHeight: 24, padding: "3px 10px", borderRadius: 12, fontSize: 11, cursor: "pointer",
                   border: form.topics.includes(t.id) ? "1px solid #2563eb" : "1px solid #cbd5e1",
                   background: form.topics.includes(t.id) ? "#dbeafe" : "#fff",
                   color: form.topics.includes(t.id) ? "#1e40af" : "#475569",
@@ -287,8 +287,8 @@ export default function CETracker() {
             )}
           </div>
           <div style={{ display: "flex", gap: 4, flexShrink: 0 }}>
-            <button onClick={() => editTraining(t)} style={{ background: "none", border: "none", color: "#475569", cursor: "pointer", fontSize: 13, padding: "2px 6px" }} aria-label={`Edit ${t.title}`} title="Edit">Edit</button>
-            <button onClick={() => removeTraining(t.id)} style={{ background: "none", border: "none", color: "#475569", cursor: "pointer", fontSize: 16, padding: "2px 6px" }} aria-label={`Remove ${t.title}`} title="Remove">x</button>
+            <button onClick={() => editTraining(t)} style={{ background: "none", border: "none", color: "#475569", cursor: "pointer", fontSize: 13, minHeight: 24, minWidth: 24, padding: "2px 6px" }} aria-label={`Edit ${t.title}`} title="Edit">Edit</button>
+            <button onClick={() => removeTraining(t.id)} style={{ background: "none", border: "none", color: "#475569", cursor: "pointer", fontSize: 16, minHeight: 24, minWidth: 24, padding: "2px 6px" }} aria-label={`Remove ${t.title}`} title="Remove">x</button>
           </div>
         </div>
       ))}

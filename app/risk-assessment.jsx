@@ -310,7 +310,7 @@ export default function RiskAssessment() {
                   <div style={{ display: "flex", gap: 6 }} role="radiogroup" aria-label={ind.label}>
                     {[["yes", "Yes", "#b91c1c"], ["sometimes", "Sometimes", "#854d0e"], ["no", "No", "#166534"]].map(([val, label, color]) => (
                       <button key={val} onClick={() => setResponse(ind.id, val)} role="radio" aria-checked={r === val} style={{
-                        padding: "3px 12px", borderRadius: 4, fontSize: 12, cursor: "pointer",
+                        minHeight: 24, padding: "3px 12px", borderRadius: 4, fontSize: 12, cursor: "pointer",
                         border: r === val ? `2px solid ${color}` : "1px solid #cbd5e1",
                         background: r === val ? `${color}15` : "#fff",
                         color: r === val ? color : "#475569", fontWeight: r === val ? 600 : 400,

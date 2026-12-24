@@ -378,7 +378,7 @@ export default function ComplianceDashboard() {
           <span style={{ fontSize: 13, color: "#475569" }}>Progress: {answeredItems}/{totalItems} items ({progressPct}%)</span>
           <div style={{ display: "flex", gap: 8 }}>
             {answeredItems > 0 && (
-              <button onClick={clearAll} style={{ padding: "4px 10px", borderRadius: 4, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 11, color: "#475569" }} aria-label="Clear all responses">
+              <button onClick={clearAll} style={{ minHeight: 24, padding: "4px 10px", borderRadius: 4, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 11, color: "#475569" }} aria-label="Clear all responses">
                 Clear all
               </button>
             )}
@@ -421,7 +421,7 @@ export default function ComplianceDashboard() {
                         ["no", "No — Non-compliant", "#b91c1c"],
                       ].map(([val, label, color]) => (
                         <button key={val} onClick={() => setResponse(sIdx, iIdx, val)} role="radio" aria-checked={r === val} aria-label={label} style={{
-                          padding: "4px 12px", borderRadius: 4, fontSize: 12, cursor: "pointer",
+                          minHeight: 24, padding: "4px 12px", borderRadius: 4, fontSize: 12, cursor: "pointer",
                           border: r === val ? `2px solid ${color}` : "1px solid #cbd5e1",
                           background: r === val ? `${color}15` : "#fff",
                           color: r === val ? color : "#475569", fontWeight: r === val ? 600 : 400,

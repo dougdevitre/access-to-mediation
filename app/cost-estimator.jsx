@@ -157,7 +157,7 @@ export default function CostEstimator() {
         <div style={{ padding: 20, background: "#f0fdf4", borderRadius: 8, border: "1px solid #bbf7d0", marginBottom: 16 }}>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
             <h3 style={{ margin: 0, fontSize: 16, color: "#0f172a" }}>Estimated Cost</h3>
-            <button onClick={exportEstimate} style={{ padding: "4px 12px", borderRadius: 6, border: "none", background: "#15803d", color: "#fff", cursor: "pointer", fontSize: 12 }}>Download</button>
+            <button onClick={exportEstimate} style={{ minHeight: 24, padding: "4px 12px", borderRadius: 6, border: "none", background: "#15803d", color: "#fff", cursor: "pointer", fontSize: 12 }}>Download</button>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(max(130px, 30%), 1fr))", gap: 12, marginBottom: 12 }}>
             <div style={{ textAlign: "center" }}>

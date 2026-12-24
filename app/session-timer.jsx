@@ -413,8 +413,8 @@ export default function SessionTimer() {
                   <div style={{ fontSize: 13, fontWeight: 600, color: "#2563eb", marginTop: 2 }}>{formatCost(s.cost)}</div>
                 </div>
                 <div style={{ display: "flex", gap: 4, flexShrink: 0 }}>
-                  <button onClick={() => openManualForm(s)} style={{ background: "none", border: "none", color: "#475569", cursor: "pointer", fontSize: 13, padding: "2px 6px" }} title="Edit">Edit</button>
-                  <button onClick={() => deleteSession(s.id)} style={{ background: "none", border: "none", color: "#475569", cursor: "pointer", fontSize: 16, padding: "2px 6px" }} title="Delete" aria-label="Delete session">x</button>
+                  <button onClick={() => openManualForm(s)} style={{ background: "none", border: "none", color: "#475569", cursor: "pointer", fontSize: 13, minHeight: 24, minWidth: 24, padding: "2px 6px" }} title="Edit">Edit</button>
+                  <button onClick={() => deleteSession(s.id)} style={{ background: "none", border: "none", color: "#475569", cursor: "pointer", fontSize: 16, minHeight: 24, minWidth: 24, padding: "2px 6px" }} title="Delete" aria-label="Delete session">x</button>
                 </div>
               </div>
             ))}

@@ -176,8 +176,8 @@ export default function MediatorDashboard() {
                 <span style={{ fontSize: 12, color: "#475569", marginLeft: 8 }}>{c.date}</span>
               </div>
               <div style={{ display: "flex", gap: 4 }}>
-                <button onClick={() => setActivePhase(c.phase)} style={{ padding: "3px 10px", borderRadius: 4, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 11, color: "#475569" }}>Open</button>
-                <button onClick={() => removeCase(i)} style={{ background: "none", border: "none", color: "#475569", cursor: "pointer", fontSize: 14 }} aria-label={`Remove ${c.label}`}>x</button>
+                <button onClick={() => setActivePhase(c.phase)} style={{ minHeight: 24, padding: "3px 10px", borderRadius: 4, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 11, color: "#475569" }}>Open</button>
+                <button onClick={() => removeCase(i)} style={{ minHeight: 24, minWidth: 24, background: "none", border: "none", color: "#475569", cursor: "pointer", fontSize: 14 }} aria-label={`Remove ${c.label}`}>x</button>
               </div>
             </div>
           ))}

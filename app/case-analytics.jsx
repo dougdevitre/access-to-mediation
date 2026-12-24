@@ -117,7 +117,7 @@ export default function CaseAnalytics() {
         <div style={{ display: "flex", gap: 4 }}>
           {[["all", "All Time"], ["ytd", "This Year"], ["12m", "Last 12 Mo"], ["active", "Active"]].map(([val, label]) => (
             <button key={val} onClick={() => setDateFilter(val)} style={{
-              padding: "4px 10px", borderRadius: 6, fontSize: 12, cursor: "pointer",
+              minHeight: 24, padding: "4px 10px", borderRadius: 6, fontSize: 12, cursor: "pointer",
               border: dateFilter === val ? "2px solid #2563eb" : "1px solid #e2e8f0",
               background: dateFilter === val ? "#dbeafe" : "#fff",
               color: dateFilter === val ? "#1e40af" : "#475569",
@@ -269,8 +269,8 @@ export default function CaseAnalytics() {
             <div style={{ fontSize: 11, color: "#475569" }}>{c.type} · {c.sessions} sessions · {c.outcome} · {c.dateClosed || "Active"}</div>
           </div>
           <div style={{ display: "flex", gap: 4 }}>
-            <button onClick={() => editCase(c)} style={{ padding: "3px 8px", borderRadius: 4, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 11, color: "#475569" }}>Edit</button>
-            <button onClick={() => removeCase(c.id)} style={{ background: "none", border: "none", color: "#475569", cursor: "pointer", fontSize: 14 }} aria-label={`Remove ${c.label}`}>x</button>
+            <button onClick={() => editCase(c)} style={{ minHeight: 24, padding: "3px 8px", borderRadius: 4, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 11, color: "#475569" }}>Edit</button>
+            <button onClick={() => removeCase(c.id)} style={{ minHeight: 24, minWidth: 24, background: "none", border: "none", color: "#475569", cursor: "pointer", fontSize: 14 }} aria-label={`Remove ${c.label}`}>x</button>
           </div>
         </div>
       ))}

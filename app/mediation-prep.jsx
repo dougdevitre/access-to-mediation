@@ -196,7 +196,7 @@ export default function MediationPrep() {
           const i = STEPS.indexOf(s);
           return (
             <button key={s.id} onClick={() => setStep(i)} aria-current={step === i ? "step" : undefined} style={{
-              padding: "4px 12px", borderRadius: 12, fontSize: 12, cursor: "pointer",
+              minHeight: 24, padding: "4px 12px", borderRadius: 12, fontSize: 12, cursor: "pointer",
               border: step === i ? "2px solid #2563eb" : "1px solid #e2e8f0",
               background: step === i ? "#dbeafe" : "#fff",
               color: step === i ? "#1e40af" : "#475569",
@@ -291,7 +291,7 @@ export default function MediationPrep() {
                     ["flexible", "Flexible", "#166534"],
                   ].map(([val, label, color]) => (
                     <button key={val} onClick={() => setPriority(issue.id, val)} role="radio" aria-checked={priorities[issue.id] === val} style={{
-                      padding: "3px 12px", borderRadius: 4, fontSize: 12, cursor: "pointer",
+                      minHeight: 24, padding: "3px 12px", borderRadius: 4, fontSize: 12, cursor: "pointer",
                       border: priorities[issue.id] === val ? "2px solid " + color : "1px solid #cbd5e1",
                       background: priorities[issue.id] === val ? color + "15" : "#fff",
                       color: priorities[issue.id] === val ? color : "#475569",

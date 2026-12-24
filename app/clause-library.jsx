@@ -137,7 +137,7 @@ export default function ClauseLibrary() {
 
       <div style={{ display: "flex", gap: 4, marginBottom: 16, flexWrap: "wrap" }}>
         <button onClick={() => setFilterCat("all")} style={{
-          padding: "3px 10px", borderRadius: 12, fontSize: 11, cursor: "pointer",
+          minHeight: 24, padding: "3px 10px", borderRadius: 12, fontSize: 11, cursor: "pointer",
           border: filterCat === "all" ? "2px solid #2563eb" : "1px solid #e2e8f0",
           background: filterCat === "all" ? "#dbeafe" : "#fff",
           color: filterCat === "all" ? "#1e40af" : "#475569",
@@ -147,7 +147,7 @@ export default function ClauseLibrary() {
           const count = CLAUSES.filter((c) => c.cat === cat).length;
           return (
             <button key={cat} onClick={() => setFilterCat(cat)} style={{
-              padding: "3px 10px", borderRadius: 12, fontSize: 11, cursor: "pointer",
+              minHeight: 24, padding: "3px 10px", borderRadius: 12, fontSize: 11, cursor: "pointer",
               border: filterCat === cat ? "2px solid #2563eb" : "1px solid #e2e8f0",
               background: filterCat === cat ? "#dbeafe" : "#fff",
               color: filterCat === cat ? "#1e40af" : "#475569",
@@ -175,11 +175,11 @@ export default function ClauseLibrary() {
             <div style={{ padding: "0 14px 12px" }}>
               <div style={{ padding: 12, background: "#f8fafc", borderRadius: 6, fontSize: 13, color: "#334155", lineHeight: 1.6, marginBottom: 8, border: "1px solid #e2e8f0", whiteSpace: "pre-wrap" }}>{c.text}</div>
               <div style={{ display: "flex", gap: 6 }}>
-                <button onClick={() => copyClause(c.id, c.text)} style={{ padding: "4px 12px", borderRadius: 4, border: "none", background: "#2563eb", color: "#fff", cursor: "pointer", fontSize: 12 }}>
+                <button onClick={() => copyClause(c.id, c.text)} style={{ minHeight: 24, padding: "4px 12px", borderRadius: 4, border: "none", background: "#2563eb", color: "#fff", cursor: "pointer", fontSize: 12 }}>
                   {copied === c.id ? "Copied" : "Copy"}
                 </button>
                 <button onClick={() => toggleSaved(c.id)} style={{
-                  padding: "4px 12px", borderRadius: 4, fontSize: 12, cursor: "pointer",
+                  minHeight: 24, padding: "4px 12px", borderRadius: 4, fontSize: 12, cursor: "pointer",
                   border: saved.has(c.id) ? "1px solid #f59e0b" : "1px solid #cbd5e1",
                   background: saved.has(c.id) ? "#fef3c7" : "#fff",
                   color: saved.has(c.id) ? "#92400e" : "#475569",

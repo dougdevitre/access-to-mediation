@@ -236,7 +236,7 @@ export default function TrainingSimulator() {
         <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
           {["All", ...CATEGORIES.map((c) => c.id)].map((cat) => (
             <button key={cat} onClick={() => { setFilterCategory(cat); setActiveScenario(null); }} style={{
-              padding: "4px 10px", borderRadius: 12, fontSize: 11, cursor: "pointer",
+              minHeight: 24, padding: "4px 10px", borderRadius: 12, fontSize: 11, cursor: "pointer",
               border: filterCategory === cat ? "1px solid #2563eb" : "1px solid #cbd5e1",
               background: filterCategory === cat ? "#dbeafe" : "#fff",
               color: filterCategory === cat ? "#1d4ed8" : "#475569", fontWeight: filterCategory === cat ? 600 : 400,
@@ -244,7 +244,7 @@ export default function TrainingSimulator() {
           ))}
         </div>
         {completedCount > 0 && (
-          <button onClick={resetAll} style={{ padding: "4px 12px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 12, color: "#475569" }}>Reset All</button>
+          <button onClick={resetAll} style={{ minHeight: 24, padding: "4px 12px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 12, color: "#475569" }}>Reset All</button>
         )}
       </div>
 
@@ -276,7 +276,7 @@ export default function TrainingSimulator() {
           const cm = catMeta(s.category);
           return (
             <div>
-              <button onClick={() => setActiveScenario(null)} style={{ padding: "4px 12px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 12, color: "#475569", marginBottom: 12 }}>Back to scenarios</button>
+              <button onClick={() => setActiveScenario(null)} style={{ minHeight: 24, padding: "4px 12px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 12, color: "#475569", marginBottom: 12 }}>Back to scenarios</button>
 
               <div style={{ padding: 16, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0", marginBottom: 16 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>

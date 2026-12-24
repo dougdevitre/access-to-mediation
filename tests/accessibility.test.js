@@ -278,6 +278,23 @@ describe("names and labels", () => {
 
 // --- Small screens ----------------------------------------------------------
 describe("small screens", () => {
+  it("small buttons keep a 24px tap target", () => {
+    // WCAG 2.5.8. A button with 4px of padding or less above and below its words is under 24px tall
+    // unless it is told otherwise. The one button inside a sentence (Clear saved data, in the notice) is exempt.
+    const small = [];
+    for (const { file, src } of tools) {
+      for (const t of openingTags(src)) {
+        if (t.tag !== "button" || /clearSavedData/.test(t.attrs)) continue;
+        if (/padding:\s*"[0-4]px \d+px"/.test(t.attrs) && !/minHeight:\s*(2[4-9]|[3-9]\d)/.test(t.attrs)) small.push(`${file}:${t.line}`);
+        // A one-letter button with no padding of its own, such as the "x" that removes a row.
+        const end = src.indexOf("</button>", t.end);
+        const words = src.slice(t.end + 1, end).trim();
+        if (/^[x×✕+\-−]$/.test(words) && !/minWidth:\s*(2[4-9]|[3-9]\d)/.test(t.attrs)) small.push(`${file}:${t.line} "${words}"`);
+      }
+    }
+    expect(small).toEqual([]);
+  });
+
   it("grids of three or more columns fold instead of pushing the page sideways", () => {
     const fixed = [];
     for (const { file, src } of tools) {

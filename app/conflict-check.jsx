@@ -42,7 +42,7 @@ const inputStyle = { width: "100%", padding: "8px 10px", border: "1px solid #cbd
 const labelStyle = { display: "block", fontSize: 12, fontWeight: 600, color: "#475569", marginBottom: 4 };
 const btnPrimary = { padding: "8px 16px", background: "#2563eb", color: "#fff", border: "none", borderRadius: 6, fontSize: 14, cursor: "pointer", fontFamily: "inherit" };
 const btnSecondary = { padding: "6px 12px", background: "#f1f5f9", color: "#334155", border: "1px solid #cbd5e1", borderRadius: 6, fontSize: 13, cursor: "pointer", fontFamily: "inherit" };
-const btnDanger = { padding: "4px 10px", background: "#fee2e2", color: "#b91c1c", border: "1px solid #fca5a5", borderRadius: 6, fontSize: 12, cursor: "pointer", fontFamily: "inherit" };
+const btnDanger = { minHeight: 24, padding: "4px 10px", background: "#fee2e2", color: "#b91c1c", border: "1px solid #fca5a5", borderRadius: 6, fontSize: 12, cursor: "pointer", fontFamily: "inherit" };
 const tabBtn = (active) => ({ padding: "8px 16px", background: active ? "#2563eb" : "#f1f5f9", color: active ? "#fff" : "#334155", border: "none", borderRadius: 6, fontSize: 14, cursor: "pointer", fontFamily: "inherit", fontWeight: active ? 600 : 400 });
 
 export default function ConflictCheck() {

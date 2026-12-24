@@ -181,7 +181,7 @@ export default function ComplianceTracker() {
                 {item.recurring !== "none" && <span>Recurring: {item.recurring}</span>}
               </div>
             </div>
-            <button onClick={() => removeItem(item.id)} style={{ background: "none", border: "none", color: "#475569", cursor: "pointer", fontSize: 16, padding: "2px 6px", flexShrink: 0 }} aria-label={`Remove ${item.title}`}>x</button>
+            <button onClick={() => removeItem(item.id)} style={{ background: "none", border: "none", color: "#475569", cursor: "pointer", fontSize: 16, minHeight: 24, minWidth: 24, padding: "2px 6px", flexShrink: 0 }} aria-label={`Remove ${item.title}`}>x</button>
           </div>
         );
       })}

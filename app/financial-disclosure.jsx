@@ -243,7 +243,7 @@ export default function FinancialDisclosure() {
       <div style={{ display: "flex", gap: 4, marginBottom: 20, flexWrap: "wrap" }}>
         {SECTIONS.map((s, i) => (
           <button key={s.id} onClick={() => setSection(i)} aria-current={section === i ? "step" : undefined} style={{
-            padding: "4px 12px", borderRadius: 12, fontSize: 12, cursor: "pointer",
+            minHeight: 24, padding: "4px 12px", borderRadius: 12, fontSize: 12, cursor: "pointer",
             border: section === i ? "2px solid #2563eb" : "1px solid #e2e8f0",
             background: section === i ? "#dbeafe" : "#fff",
             color: section === i ? "#1e40af" : "#475569",

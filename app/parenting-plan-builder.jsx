@@ -264,7 +264,7 @@ export default function ParentingPlanBuilder() {
         <div>
           <span style={{ fontSize: 14, fontWeight: 600, color: "#1e40af" }}>{selected.size} provisions selected</span>
           {selected.size > 0 && (
-            <button onClick={clearAll} style={{ marginLeft: 8, padding: "2px 8px", borderRadius: 4, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 11, color: "#475569" }} aria-label="Clear all selections">
+            <button onClick={clearAll} style={{ marginLeft: 8, minHeight: 24, padding: "2px 8px", borderRadius: 4, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 11, color: "#475569" }} aria-label="Clear all selections">
               Clear all
             </button>
           )}
