@@ -1,5 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
 
+// This tool never saves answers. The key is kept only so that answers an
+// earlier version stored in the browser can be deleted when the tool opens.
 const STORAGE_KEY = "mediation-risk-assessment";
 
 export const DOMAINS = [
@@ -177,11 +179,11 @@ export function scoreRisk(responses) {
   };
 }
 
-function loadFromStorage() {
-  try { const d = localStorage.getItem(STORAGE_KEY); return d ? JSON.parse(d) : null; } catch { return null; }
-}
-function saveToStorage(s) {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch {}
+// Answers to an abuse screening must not be left on a device the other party
+// may use. They live only in the open page: closing or reloading it clears them.
+// Export makes a file on purpose when a record is needed.
+function deleteAnswersSavedByEarlierVersion() {
+  try { window.localStorage.removeItem(STORAGE_KEY); } catch { /* storage unavailable */ }
 }
 function downloadFile(content, filename) {
   const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
@@ -191,12 +193,12 @@ function downloadFile(content, filename) {
 }
 
 export default function RiskAssessment() {
-  const stored = loadFromStorage();
-  const [responses, setResponses] = useState(stored?.responses || {});
+  const [responses, setResponses] = useState({});
   const [showResults, setShowResults] = useState(false);
-  const [notes, setNotes] = useState(stored?.notes || "");
+  const [notes, setNotes] = useState("");
 
-  useEffect(() => { saveToStorage({ responses, notes }); }, [responses, notes]);
+  // Nothing is read from or written to the browser. Old saved answers are removed, never shown.
+  useEffect(() => { deleteAnswersSavedByEarlierVersion(); }, []);
 
   const setResponse = (id, val) => setResponses({ ...responses, [id]: val });
   const clearAll = () => { setResponses({}); setShowResults(false); setNotes(""); };
@@ -327,8 +329,9 @@ export default function RiskAssessment() {
   );
 }
 
-// --- Standard educational notice. Keep identical in every tool in app/;
-// scripts/check-notice.mjs fails CI if it is missing. ---
+// --- Standard educational notice; scripts/check-notice.mjs fails CI if it is
+// missing. One sentence differs from the other tools in app/ on purpose: this
+// tool does not save answers, so it says so. ---
 const NOTICE_STORAGE_PREFIX = "mediation-";
 function EducationalNotice() {
   const clearSavedData = () => {
@@ -344,7 +347,7 @@ function EducationalNotice() {
   };
   return (
     <div role="note" data-educational-notice style={{ margin: "0 0 14px", padding: "8px 12px", background: "#f1f5f9", borderLeft: "4px solid #475569", borderRadius: 6, fontSize: 12, color: "#334155", lineHeight: 1.5 }}>
-      <strong>Educational information only.</strong> Not legal advice; using this tool creates no attorney-client or other professional relationship. What you enter is saved only in this browser on this device. In danger now? Call 911. Crisis support: call or text 988. National Domestic Violence Hotline: 1-800-799-7233.{" "}
+      <strong>Educational information only.</strong> Not legal advice; using this tool creates no attorney-client or other professional relationship. This tool does not save your answers: closing or reloading the page clears them. In danger now? Call 911. Crisis support: call or text 988. National Domestic Violence Hotline: 1-800-799-7233.{" "}
       <button type="button" onClick={clearSavedData} style={{ marginLeft: 4, padding: "1px 8px", fontSize: 12, border: "1px solid #94a3b8", borderRadius: 4, background: "#fff", color: "#334155", cursor: "pointer" }}>
         Clear saved data
       </button>

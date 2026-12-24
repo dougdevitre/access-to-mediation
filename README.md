@@ -56,7 +56,7 @@ Every resource in this repository is grounded in these standards, with the appli
 
 ## Interactive Tools
 
-All tools feature **localStorage persistence** (data survives page refresh), **file download/export**, **form validation**, and **ARIA accessibility attributes**. Print-friendly CSS included for professional output.
+All tools feature **file download/export**, **form validation**, and **ARIA accessibility attributes**. All but one also feature **localStorage persistence** (data survives page refresh). The exception is the Risk Assessment, which never saves answers: closing or reloading the page clears them. Print-friendly CSS included for professional output.
 
 ### Dashboards — Start Here
 
