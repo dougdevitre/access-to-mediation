@@ -46,6 +46,7 @@ All contributions must:
 - **Every field has a label.** Tie the `<label>` to its field with `htmlFor` and `id`, or give the field an `aria-label`.
 - **A button's `aria-label` contains the words shown on the button.**
 - **Grids of three or more columns fold on a phone.** Use `repeat(auto-fit, minmax(...))`.
+- **Small buttons keep a 24px tap target.** A button with 4px of padding or less above and below its words needs `minHeight: 24`.
 
 These tests read the source. They do not replace a check in a browser with a keyboard and a screen reader.
 
