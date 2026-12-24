@@ -366,7 +366,7 @@ export default function SessionTimer() {
 
             {showManualForm && (
               <div style={{ padding: 16, marginBottom: 16, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0" }}>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 8 }}>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(max(150px, 40%), 1fr))", gap: 8, marginBottom: 8 }}>
                   <div>
                     <label htmlFor={`${fieldId}-1`} style={labelStyle}>Date *</label>
                     <input id={`${fieldId}-1`} type="date" value={manualForm.date} onChange={(e) => setManualForm({ ...manualForm, date: e.target.value })} style={inputStyle} />

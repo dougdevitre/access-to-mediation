@@ -224,7 +224,7 @@ export default function CETracker() {
 
       {showForm && (
         <div style={{ padding: 16, marginBottom: 16, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0" }} role="form" aria-label={editingId ? "Edit training" : "Add new training"}>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 8 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(max(150px, 40%), 1fr))", gap: 8, marginBottom: 8 }}>
             <div>
               <label htmlFor={`${formId}-title`} style={{ display: "block", fontSize: 12, fontWeight: 600, color: "#475569", marginBottom: 2 }}>Title *</label>
               <input id={`${formId}-title`} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="Training title" style={{ width: "100%", padding: 8, border: `1px solid ${errors.title ? "#dc2626" : "#cbd5e1"}`, borderRadius: 6, fontSize: 13, boxSizing: "border-box" }} aria-required="true" aria-invalid={!!errors.title} />
