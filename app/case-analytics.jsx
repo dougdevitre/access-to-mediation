@@ -205,7 +205,7 @@ export default function CaseAnalytics() {
               <div style={{ fontSize: 11, color: "#854d0e" }}>Avg Sessions</div>
             </div>
             <div style={{ textAlign: "center", padding: 12, background: "#faf5ff", borderRadius: 8, border: "1px solid #d8b4fe" }}>
-              <div style={{ fontSize: 22, fontWeight: 700, color: "#7c3aed" }}>{fmt(totalFees)}</div>
+              <div style={{ fontSize: 22, fontWeight: 700, color: "#7c3aed", overflowWrap: "break-word" }}>{fmt(totalFees)}</div>
               <div style={{ fontSize: 11, color: "#5b21b6" }}>Revenue</div>
             </div>
           </div>
@@ -250,7 +250,7 @@ export default function CaseAnalytics() {
               <div style={{ fontSize: 11 }}>Children Served</div>
             </div>
             <div style={{ padding: 10, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0", textAlign: "center" }}>
-              <div style={{ fontSize: 18, fontWeight: 700, color: "#0f172a" }}>{totalHours.toFixed(1)}</div>
+              <div style={{ fontSize: 18, fontWeight: 700, color: "#0f172a", overflowWrap: "break-word" }}>{totalHours.toFixed(1)}</div>
               <div style={{ fontSize: 11 }}>Total Hours</div>
             </div>
           </div>

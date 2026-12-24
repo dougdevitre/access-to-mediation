@@ -28,6 +28,10 @@ function downloadFile(content, filename) {
 
 function fmt(n) { return "$" + Math.round(n).toLocaleString(); }
 
+// A tile that holds an amount. Two sit side by side when both amounts fit, and each takes its own
+// line when they do not, so a large amount never pushes the page sideways on a small screen.
+const amountTile = { flex: "1 1 40%", maxWidth: "100%", boxSizing: "border-box" };
+
 // Non-negative number from a form value; blank or invalid -> 0.
 const toAmount = (v) => { const n = parseFloat(v); return Number.isFinite(n) && n > 0 ? n : 0; };
 // Overnights clamped to 0..365. Blank -> 182 (about half); an entered 0 stays 0.
@@ -223,13 +227,13 @@ export default function ChildSupportCalc() {
             <h3 style={{ margin: 0, fontSize: 16, color: "#0f172a" }}>Estimated Child Support</h3>
             <button onClick={exportCalc} style={{ padding: "5px 12px", borderRadius: 6, border: "none", background: "#15803d", color: "#fff", cursor: "pointer", fontSize: 12 }}>Download</button>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 12 }}>
-            <div style={{ textAlign: "center", padding: 14, background: "#fff", borderRadius: 8, border: "1px solid #e2e8f0" }}>
-              <div style={{ fontSize: 28, fontWeight: 700, color: "#1d4ed8" }}>{fmt(monthlySupport)}</div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginBottom: 12 }}>
+            <div style={{ ...amountTile, textAlign: "center", padding: 14, background: "#fff", borderRadius: 8, border: "1px solid #e2e8f0" }}>
+              <div style={{ fontSize: 28, fontWeight: 700, color: "#1d4ed8", overflowWrap: "break-word" }}>{fmt(monthlySupport)}</div>
               <div style={{ fontSize: 12, color: "#1e40af" }}>Per Month</div>
             </div>
-            <div style={{ textAlign: "center", padding: 14, background: "#fff", borderRadius: 8, border: "1px solid #e2e8f0" }}>
-              <div style={{ fontSize: 28, fontWeight: 700, color: "#475569" }}>{fmt(annualSupport)}</div>
+            <div style={{ ...amountTile, textAlign: "center", padding: 14, background: "#fff", borderRadius: 8, border: "1px solid #e2e8f0" }}>
+              <div style={{ fontSize: 28, fontWeight: 700, color: "#475569", overflowWrap: "break-word" }}>{fmt(annualSupport)}</div>
               <div style={{ fontSize: 12, color: "#475569" }}>Per Year</div>
             </div>
           </div>

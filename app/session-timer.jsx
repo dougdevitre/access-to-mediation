@@ -456,11 +456,11 @@ export default function SessionTimer() {
                 <div style={{ fontSize: 12, color: "#1e40af" }}>Sessions</div>
               </div>
               <div style={{ textAlign: "center", padding: 16, background: "#f0fdf4", borderRadius: 8, border: "1px solid #bbf7d0" }}>
-                <div style={{ fontSize: 28, fontWeight: 700, color: "#166534" }}>{formatHours(totalMs)}</div>
+                <div style={{ fontSize: 28, fontWeight: 700, color: "#166534", overflowWrap: "break-word" }}>{formatHours(totalMs)}</div>
                 <div style={{ fontSize: 12, color: "#166534" }}>Total Hours</div>
               </div>
               <div style={{ textAlign: "center", padding: 16, background: "#f0fdf4", borderRadius: 8, border: "1px solid #bbf7d0" }}>
-                <div style={{ fontSize: 28, fontWeight: 700, color: "#166534" }}>{formatCost(totalCost)}</div>
+                <div style={{ fontSize: 28, fontWeight: 700, color: "#166534", overflowWrap: "break-word" }}>{formatCost(totalCost)}</div>
                 <div style={{ fontSize: 12, color: "#166534" }}>Total Cost</div>
               </div>
             </div>

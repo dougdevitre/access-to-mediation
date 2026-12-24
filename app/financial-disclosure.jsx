@@ -146,6 +146,10 @@ function fmt(n) {
   return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 }
 
+// A tile that holds an amount. Two sit side by side when both amounts fit, and each takes its own
+// line when they do not, so a large amount never pushes the page sideways on a small screen.
+const amountTile = { flex: "1 1 40%", maxWidth: "100%", boxSizing: "border-box" };
+
 function downloadFile(content, filename) {
   const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
   const url = URL.createObjectURL(blob);
@@ -255,19 +259,19 @@ export default function FinancialDisclosure() {
       {/* At-a-glance bar */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(max(110px, 22%), 1fr))", gap: 8, marginBottom: 16 }}>
         <div style={{ textAlign: "center", padding: 10, background: "#f0fdf4", borderRadius: 8, border: "1px solid #bbf7d0" }}>
-          <div style={{ fontSize: 16, fontWeight: 700, color: "#166534" }}>{fmt(totalIncome)}</div>
+          <div style={{ fontSize: 16, fontWeight: 700, color: "#166534", overflowWrap: "break-word" }}>{fmt(totalIncome)}</div>
           <div style={{ fontSize: 11, color: "#166534" }}>Monthly Income</div>
         </div>
         <div style={{ textAlign: "center", padding: 10, background: "#fef2f2", borderRadius: 8, border: "1px solid #fecaca" }}>
-          <div style={{ fontSize: 16, fontWeight: 700, color: "#b91c1c" }}>{fmt(totalExpenses)}</div>
+          <div style={{ fontSize: 16, fontWeight: 700, color: "#b91c1c", overflowWrap: "break-word" }}>{fmt(totalExpenses)}</div>
           <div style={{ fontSize: 11, color: "#991b1b" }}>Monthly Expenses</div>
         </div>
         <div style={{ textAlign: "center", padding: 10, background: totalAssets > 0 ? "#eff6ff" : "#f8fafc", borderRadius: 8, border: "1px solid #bfdbfe" }}>
-          <div style={{ fontSize: 16, fontWeight: 700, color: "#1d4ed8" }}>{fmt(totalAssets)}</div>
+          <div style={{ fontSize: 16, fontWeight: 700, color: "#1d4ed8", overflowWrap: "break-word" }}>{fmt(totalAssets)}</div>
           <div style={{ fontSize: 11, color: "#1e40af" }}>Assets</div>
         </div>
         <div style={{ textAlign: "center", padding: 10, background: "#fefce8", borderRadius: 8, border: "1px solid #fde68a" }}>
-          <div style={{ fontSize: 16, fontWeight: 700, color: "#854d0e" }}>{fmt(totalDebts)}</div>
+          <div style={{ fontSize: 16, fontWeight: 700, color: "#854d0e", overflowWrap: "break-word" }}>{fmt(totalDebts)}</div>
           <div style={{ fontSize: 11, color: "#854d0e" }}>Debts</div>
         </div>
       </div>
@@ -401,21 +405,21 @@ export default function FinancialDisclosure() {
             </div>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 16 }}>
-            <div style={{ padding: 16, background: "#f0fdf4", borderRadius: 8, border: "1px solid #bbf7d0" }}>
-              <div style={{ fontSize: 22, fontWeight: 700, color: "#166534" }}>{fmt(totalIncome)}</div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginBottom: 16 }}>
+            <div style={{ ...amountTile, padding: 16, background: "#f0fdf4", borderRadius: 8, border: "1px solid #bbf7d0" }}>
+              <div style={{ fontSize: 22, fontWeight: 700, color: "#166534", overflowWrap: "break-word" }}>{fmt(totalIncome)}</div>
               <div style={{ fontSize: 12, color: "#166534" }}>Monthly Income</div>
             </div>
-            <div style={{ padding: 16, background: "#fef2f2", borderRadius: 8, border: "1px solid #fecaca" }}>
-              <div style={{ fontSize: 22, fontWeight: 700, color: "#b91c1c" }}>{fmt(totalExpenses)}</div>
+            <div style={{ ...amountTile, padding: 16, background: "#fef2f2", borderRadius: 8, border: "1px solid #fecaca" }}>
+              <div style={{ fontSize: 22, fontWeight: 700, color: "#b91c1c", overflowWrap: "break-word" }}>{fmt(totalExpenses)}</div>
               <div style={{ fontSize: 12, color: "#991b1b" }}>Monthly Expenses</div>
             </div>
-            <div style={{ padding: 16, background: monthlyBalance >= 0 ? "#f0fdf4" : "#fef2f2", borderRadius: 8, border: "1px solid " + (monthlyBalance >= 0 ? "#bbf7d0" : "#fecaca") }}>
-              <div style={{ fontSize: 22, fontWeight: 700, color: monthlyBalance >= 0 ? "#166534" : "#b91c1c" }}>{fmt(monthlyBalance)}</div>
+            <div style={{ ...amountTile, padding: 16, background: monthlyBalance >= 0 ? "#f0fdf4" : "#fef2f2", borderRadius: 8, border: "1px solid " + (monthlyBalance >= 0 ? "#bbf7d0" : "#fecaca") }}>
+              <div style={{ fontSize: 22, fontWeight: 700, color: monthlyBalance >= 0 ? "#166534" : "#b91c1c", overflowWrap: "break-word" }}>{fmt(monthlyBalance)}</div>
               <div style={{ fontSize: 12, color: monthlyBalance >= 0 ? "#166534" : "#991b1b" }}>Monthly Balance {monthlyBalance >= 0 ? "(surplus)" : "(deficit)"}</div>
             </div>
-            <div style={{ padding: 16, background: netWorth >= 0 ? "#eff6ff" : "#fef2f2", borderRadius: 8, border: "1px solid " + (netWorth >= 0 ? "#bfdbfe" : "#fecaca") }}>
-              <div style={{ fontSize: 22, fontWeight: 700, color: netWorth >= 0 ? "#1d4ed8" : "#b91c1c" }}>{fmt(netWorth)}</div>
+            <div style={{ ...amountTile, padding: 16, background: netWorth >= 0 ? "#eff6ff" : "#fef2f2", borderRadius: 8, border: "1px solid " + (netWorth >= 0 ? "#bfdbfe" : "#fecaca") }}>
+              <div style={{ fontSize: 22, fontWeight: 700, color: netWorth >= 0 ? "#1d4ed8" : "#b91c1c", overflowWrap: "break-word" }}>{fmt(netWorth)}</div>
               <div style={{ fontSize: 12, color: netWorth >= 0 ? "#1e40af" : "#991b1b" }}>Net Worth {netWorth >= 0 ? "(positive)" : "(negative)"}</div>
             </div>
           </div>

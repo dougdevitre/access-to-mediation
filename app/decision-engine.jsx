@@ -246,10 +246,10 @@ export default function DecisionEngine() {
         {/* Result */}
         {result && (
           <div style={{ padding: 20, background: "#fff", borderRadius: 8, border: `2px solid ${levelColor[result.level]}`, marginBottom: 16 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
-              <div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "4px 8px" }}>
                 <span style={{ fontSize: 11, padding: "2px 8px", borderRadius: 4, background: `${levelColor[result.level]}15`, color: levelColor[result.level], fontWeight: 600, textTransform: "uppercase" }}>{result.level}</span>
-                <span style={{ fontSize: 18, fontWeight: 700, color: "#1e293b", marginLeft: 8 }}>{result.label}</span>
+                <span style={{ fontSize: 18, fontWeight: 700, color: "#1e293b" }}>{result.label}</span>
               </div>
               <button onClick={() => { exportDecision(dilemma, result); saveToHistory(dilemma, result); }} style={{ padding: "5px 12px", borderRadius: 6, border: "none", background: "#15803d", color: "#fff", cursor: "pointer", fontSize: 12 }}>Save & Download</button>
             </div>

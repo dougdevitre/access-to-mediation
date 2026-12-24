@@ -170,12 +170,12 @@ export default function CostEstimator() {
             </div>
             <div style={{ textAlign: "center" }}>
               <div style={{ fontSize: 13, color: "#475569" }}>Total Cost</div>
-              <div style={{ fontSize: 20, fontWeight: 700, color: "#166534" }}>{fmt(lowEst)} - {fmt(highEst)}</div>
+              <div style={{ fontSize: 20, fontWeight: 700, color: "#166534", overflowWrap: "break-word" }}>{fmt(lowEst)} - {fmt(highEst)}</div>
             </div>
           </div>
           <div style={{ textAlign: "center", padding: 12, background: "#fff", borderRadius: 8, border: "1px solid #e2e8f0" }}>
             <div style={{ fontSize: 13, color: "#475569" }}>Your estimated cost {splitMethod === "equal" ? "(per party)" : ""}</div>
-            <div style={{ fontSize: 28, fontWeight: 700, color: "#1e40af" }}>{fmt(lowPerParty)} - {fmt(highPerParty)}</div>
+            <div style={{ fontSize: 28, fontWeight: 700, color: "#1e40af", overflowWrap: "break-word" }}>{fmt(lowPerParty)} - {fmt(highPerParty)}</div>
           </div>
           <div style={{ marginTop: 12, fontSize: 12, color: "#166534" }}>
             Tip: Parties who arrive prepared with financial documents and clear priorities typically need fewer sessions. Use the Mediation Readiness and Financial Disclosure tools to prepare.
