@@ -308,4 +308,38 @@ describe("small screens", () => {
     }
     expect(fixed).toEqual([]);
   });
+
+  // An amount of money grows with what a person types. "$14,400" in large type is already
+  // wider than half of a 320px screen.
+  const isAmount = (text) => /\{(fmt|formatCost)\(/.test(text);
+
+  it("amounts of money are not locked into a two-column grid", () => {
+    // In a "1fr 1fr" grid a wide amount widens its column and pushes the page sideways.
+    // Tiles in a wrapping flex row sit side by side when they fit and stack when they do not.
+    const locked = [];
+    for (const { file, src } of tools) {
+      const lines = src.split("\n");
+      lines.forEach((text, i) => {
+        if (!/gridTemplateColumns:\s*"1fr 1fr"/.test(text)) return;
+        const indent = text.search(/\S/);
+        for (let j = i + 1; j < lines.length && (lines[j].trim() === "" || lines[j].search(/\S/) > indent); j++) {
+          if (isAmount(lines[j])) locked.push(`${file}:${j + 1}`);
+        }
+      });
+    }
+    expect(locked).toEqual([]);
+  });
+
+  it("an amount in large type can wrap inside its tile as a last resort", () => {
+    const rigid = [];
+    for (const { file, src } of tools) {
+      src.split("\n").forEach((text, i) => {
+        const m = /<(?:div|span) style=\{\{(.*?)\}\}>(.*)$/.exec(text);
+        if (!m || !isAmount(m[2])) return;
+        const size = Number(/fontSize:\s*(\d+)/.exec(m[1])?.[1] ?? 0);
+        if (size >= 20 && !/overflowWrap:\s*"(break-word|anywhere)"/.test(m[1])) rigid.push(`${file}:${i + 1}`);
+      });
+    }
+    expect(rigid).toEqual([]);
+  });
 });
