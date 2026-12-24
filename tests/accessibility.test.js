@@ -382,4 +382,40 @@ describe("small screens", () => {
     }
     expect(rigid).toEqual([]);
   });
+
+  it("a date or time field is not locked into a two-column grid", () => {
+    // A date field cannot shrink below about 130px. In a "1fr 1fr" grid on a phone it widens its own
+    // column and squeezes the other fields until what is typed in them cannot be read.
+    const locked = [];
+    for (const { file, src } of tools) {
+      const lines = src.split("\n");
+      lines.forEach((text, i) => {
+        if (!/gridTemplateColumns:\s*"1fr 1fr"/.test(text)) return;
+        const indent = text.search(/\S/);
+        for (let j = i + 1; j < lines.length && (lines[j].trim() === "" || lines[j].search(/\S/) > indent); j++) {
+          if (/type="(date|time|datetime-local)"/.test(lines[j])) locked.push(`${file}:${j + 1}`);
+        }
+      });
+    }
+    expect(locked).toEqual([]);
+  });
+
+  it("a row that holds a search box can wrap", () => {
+    // A button can join the row later, such as Download once a clause is saved.
+    const rigid = [];
+    let boxes = 0;
+    for (const { file, src } of tools) {
+      const lines = src.split("\n");
+      lines.forEach((text, i) => {
+        if (!/<input\b.*aria-label="Search /.test(text)) return;
+        boxes++;
+        const indent = text.search(/\S/);
+        let j = i - 1;
+        while (j > 0 && (lines[j].trim() === "" || lines[j].search(/\S/) >= indent)) j--;
+        if (/display:\s*"flex"/.test(lines[j]) && !/flexWrap:\s*"wrap"/.test(lines[j])) rigid.push(`${file}:${j + 1}`);
+      });
+    }
+    expect(boxes).toBeGreaterThan(0);
+    expect(rigid).toEqual([]);
+  });
 });

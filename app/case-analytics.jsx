@@ -136,7 +136,7 @@ export default function CaseAnalytics() {
       {/* Add/Edit Form */}
       {showForm && (
         <div style={cardStyle}>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 8 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(max(150px, 40%), 1fr))", gap: 8, marginBottom: 8 }}>
             <div>
               <label htmlFor="ca-label" style={{ display: "block", fontSize: 12, fontWeight: 600, color: "#475569", marginBottom: 2 }}>Case Label *</label>
               <input id="ca-label" value={form.label} onChange={(e) => setForm({ ...form, label: e.target.value })} placeholder="e.g., Smith v. Jones" style={inputStyle} />
@@ -214,8 +214,8 @@ export default function CaseAnalytics() {
             <div style={{ ...cardStyle, padding: 12 }}>
               <div style={{ fontSize: 12, fontWeight: 600, color: "#475569", marginBottom: 6 }}>Outcomes</div>
               {outcomeBreakdown.map((o) => (
-                <div key={o.label} style={{ display: "flex", justifyContent: "space-between", fontSize: 12, padding: "2px 0" }}>
-                  <span style={{ color: "#334155" }}>{o.label}</span>
+                <div key={o.label} style={{ display: "flex", justifyContent: "space-between", gap: 8, fontSize: 12, padding: "2px 0" }}>
+                  <span style={{ color: "#334155", minWidth: 0, overflowWrap: "break-word" }}>{o.label}</span>
                   <span style={{ fontWeight: 600, color: "#0f172a" }}>{o.count}</span>
                 </div>
               ))}
@@ -223,8 +223,8 @@ export default function CaseAnalytics() {
             <div style={{ ...cardStyle, padding: 12 }}>
               <div style={{ fontSize: 12, fontWeight: 600, color: "#475569", marginBottom: 6 }}>Case Types</div>
               {typeBreakdown.map((t) => (
-                <div key={t.label} style={{ display: "flex", justifyContent: "space-between", fontSize: 12, padding: "2px 0" }}>
-                  <span style={{ color: "#334155" }}>{t.label}</span>
+                <div key={t.label} style={{ display: "flex", justifyContent: "space-between", gap: 8, fontSize: 12, padding: "2px 0" }}>
+                  <span style={{ color: "#334155", minWidth: 0, overflowWrap: "break-word" }}>{t.label}</span>
                   <span style={{ fontWeight: 600, color: "#0f172a" }}>{t.count}</span>
                 </div>
               ))}
@@ -232,8 +232,8 @@ export default function CaseAnalytics() {
             <div style={{ ...cardStyle, padding: 12 }}>
               <div style={{ fontSize: 12, fontWeight: 600, color: "#475569", marginBottom: 6 }}>Referral Sources</div>
               {referralBreakdown.map((r) => (
-                <div key={r.label} style={{ display: "flex", justifyContent: "space-between", fontSize: 12, padding: "2px 0" }}>
-                  <span style={{ color: "#334155" }}>{r.label}</span>
+                <div key={r.label} style={{ display: "flex", justifyContent: "space-between", gap: 8, fontSize: 12, padding: "2px 0" }}>
+                  <span style={{ color: "#334155", minWidth: 0, overflowWrap: "break-word" }}>{r.label}</span>
                   <span style={{ fontWeight: 600, color: "#0f172a" }}>{r.count}</span>
                 </div>
               ))}

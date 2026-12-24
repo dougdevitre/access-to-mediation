@@ -129,7 +129,7 @@ export default function ConflictCheck() {
       <EducationalNotice />
       <p style={{ margin: "0 0 16px", fontSize: 14, color: "#475569" }}>Track past clients and detect conflicts of interest for new cases.</p>
 
-      <div style={{ display: "flex", gap: 6, marginBottom: 16 }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 16 }}>
         {["check", "database", "history"].map(t => (
           <button key={t} onClick={() => setTab(t)} aria-pressed={tab === t} style={tabBtn(tab === t)}>{t === "check" ? "Conflict Check" : t === "database" ? "Client Database" : "History"}</button>
         ))}
@@ -138,7 +138,7 @@ export default function ConflictCheck() {
       {tab === "check" && (
         <div style={card}>
           <h3 style={{ margin: "0 0 12px", fontSize: 16, color: "#0f172a" }}>New Case Conflict Check</h3>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(max(150px, 40%), 1fr))", gap: 10 }}>
             <div><label htmlFor={`${fieldId}-1`} style={labelStyle}>Party A Name *</label><input id={`${fieldId}-1`} value={checkForm.partyA} onChange={e => setCheckForm({ ...checkForm, partyA: e.target.value })} style={inputStyle} placeholder="Full name" /></div>
             <div><label htmlFor={`${fieldId}-2`} style={labelStyle}>Party B Name *</label><input id={`${fieldId}-2`} value={checkForm.partyB} onChange={e => setCheckForm({ ...checkForm, partyB: e.target.value })} style={inputStyle} placeholder="Full name" /></div>
             <div><label htmlFor={`${fieldId}-3`} style={labelStyle}>Attorney (Party A)</label><input id={`${fieldId}-3`} value={checkForm.attorneyA} onChange={e => setCheckForm({ ...checkForm, attorneyA: e.target.value })} style={inputStyle} placeholder="Optional" /></div>
@@ -186,7 +186,7 @@ export default function ConflictCheck() {
       {tab === "database" && (
         <div style={card}>
           <h3 style={{ margin: "0 0 12px", fontSize: 16, color: "#0f172a" }}>{editId ? "Edit Client" : "Add Client"}</h3>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(max(150px, 40%), 1fr))", gap: 10 }}>
             <div><label htmlFor={`${fieldId}-6`} style={labelStyle}>Full Name *</label><input id={`${fieldId}-6`} value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} style={inputStyle} placeholder="Full name" /></div>
             <div><label htmlFor={`${fieldId}-7`} style={labelStyle}>Aliases / Maiden Names</label><input id={`${fieldId}-7`} value={form.aliases} onChange={e => setForm({ ...form, aliases: e.target.value })} style={inputStyle} placeholder="Comma-separated" /></div>
             <div><label htmlFor={`${fieldId}-8`} style={labelStyle}>Case Number</label><input id={`${fieldId}-8`} value={form.caseNumber} onChange={e => setForm({ ...form, caseNumber: e.target.value })} style={inputStyle} placeholder="e.g. 2026-CV-001" /></div>
@@ -201,14 +201,14 @@ export default function ConflictCheck() {
           </div>
 
           <div style={{ marginTop: 20, borderTop: "1px solid #e2e8f0", paddingTop: 16 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
               <h4 style={{ margin: 0, fontSize: 14, color: "#0f172a" }}>Client Database ({clients.length})</h4>
-              <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search clients..." aria-label="Search clients" style={{ ...inputStyle, width: 200 }} />
+              <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search clients..." aria-label="Search clients" style={{ ...inputStyle, width: 200, maxWidth: "100%" }} />
             </div>
             {filtered.length === 0 && <div style={{ padding: 20, textAlign: "center", color: "#475569", fontSize: 14 }}>No clients found.</div>}
             {filtered.map(c => (
-              <div key={c.id} style={{ padding: 10, marginBottom: 6, background: "#f8fafc", borderRadius: 6, border: "1px solid #e2e8f0", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <div>
+              <div key={c.id} style={{ padding: 10, marginBottom: 6, background: "#f8fafc", borderRadius: 6, border: "1px solid #e2e8f0", display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center" }}>
+                <div style={{ flex: "1 1 150px", minWidth: 0, overflowWrap: "break-word" }}>
                   <div style={{ fontSize: 14, fontWeight: 600, color: "#1e293b" }}>{c.name}{c.aliases ? ` (${c.aliases})` : ""}</div>
                   <div style={{ fontSize: 12, color: "#475569" }}>{c.caseNumber || "No case #"} · {c.caseType || "N/A"} · {roleLabel(c.role)} · <span style={{ color: c.status === "active" ? "#166534" : "#475569" }}>{c.status}</span>{c.date ? ` · ${c.date}` : ""}</div>
                 </div>

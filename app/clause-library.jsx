@@ -122,8 +122,8 @@ export default function ClauseLibrary() {
       <EducationalNotice />
       <p style={{ margin: "0 0 16px", fontSize: 13, color: "#475569" }}>Pre-written clause templates for agreement drafting. Copy, customize, and build your agreement.</p>
 
-      <div style={{ display: "flex", gap: 8, marginBottom: 12 }}>
-        <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search clauses..." aria-label="Search clauses" style={{ flex: 1, padding: 8, border: "1px solid #cbd5e1", borderRadius: 6, fontSize: 13 }} />
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 12 }}>
+        <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search clauses..." aria-label="Search clauses" style={{ flex: "1 1 160px", minWidth: 0, boxSizing: "border-box", padding: 8, border: "1px solid #cbd5e1", borderRadius: 6, fontSize: 13 }} />
         <button onClick={() => setShowSaved(!showSaved)} aria-pressed={showSaved} style={{
           padding: "6px 14px", borderRadius: 6, fontSize: 12, cursor: "pointer",
           border: showSaved ? "2px solid #f59e0b" : "1px solid #cbd5e1",
