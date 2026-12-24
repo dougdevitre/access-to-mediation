@@ -36,6 +36,19 @@ All contributions must:
 
 ---
 
+## Accessibility Rules for the Tools
+
+`tests/accessibility.test.js` checks these on every pull request:
+
+- **Text is at least 4.5:1 against its background.** For grey text use `#475569` or darker. Use `#166534` for green, `#854d0e` for amber and `#b91c1c` for red. White text goes on `#15803d`, `#2563eb` or a darker fill.
+- **Do not fade text with `opacity`.** The one exception is a control that has the `disabled` attribute.
+- **Anything a person can click is a `<button>`, a link or a form field.** No `onClick` on a `<div>`, and no pointer cursor on something that does nothing.
+- **Every field has a label.** Tie the `<label>` to its field with `htmlFor` and `id`, or give the field an `aria-label`.
+- **A button's `aria-label` contains the words shown on the button.**
+- **Grids of three or more columns fold on a phone.** Use `repeat(auto-fit, minmax(...))`.
+
+These tests read the source. They do not replace a check in a browser with a keyboard and a screen reader.
+
 ## Priority Contribution Areas
 
 1. **State-specific jurisdiction guides** — how model standards interact with state mediation statutes (use `jurisdictions/TEMPLATE.md`)
