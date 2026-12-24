@@ -256,6 +256,26 @@ describe("names and labels", () => {
     expect(off).toEqual([]);
   });
 
+  it("a button whose look changes with a choice tells a screen reader its state", () => {
+    // A filter chip, a tab or an answer that only changes color when chosen is silent to a screen reader.
+    // It needs aria-pressed (or aria-checked, aria-selected, aria-expanded, aria-current). Exempt: a button
+    // whose words change with the state, and a button whose look only shows that it is disabled.
+    const silent = [];
+    for (const { file, src } of tools) {
+      for (const t of openingTags(src)) {
+        if (t.tag !== "button") continue;
+        const byHelper = /style=\{\s*[A-Za-z_]\w*\(/.test(t.attrs);
+        const byChoice = /\b(border|borderBottom|borderColor|background|color|fontWeight):[^,}\n]*\?/.test(t.attrs);
+        if (!byHelper && !byChoice) continue;
+        if (/aria-(pressed|checked|selected|expanded|current)=/.test(t.attrs) || /\bdisabled=/.test(t.attrs)) continue;
+        const words = src.slice(t.end + 1, src.indexOf("</button>", t.end));
+        if (/\?|&&/.test(words)) continue;
+        silent.push(`${file}:${t.line}`);
+      }
+    }
+    expect(silent).toEqual([]);
+  });
+
   it("every progress bar has a name", () => {
     const bare = [];
     for (const { file, src } of tools) {
