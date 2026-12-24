@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 
 const STORAGE_KEY = "mediation-decision-engine";
 
-const DILEMMAS = [
+export const DILEMMAS = [
   {
     id: "dv-proceed",
     title: "Should I proceed with mediation when DV indicators are present?",
@@ -44,7 +44,7 @@ const DILEMMAS = [
     triggers: ["Prior relationship with party", "Financial interest", "Personal bias discovered", "Connection to attorney or judge"],
     decisionTree: [
       { q: "Is the conflict something that would prevent you from being impartial?", yes: "action_withdraw", no: 1 },
-      { q: "Can you disclose the conflict fully and transparently to both parties?", yes: 1, no: "action_withdraw" },
+      { q: "Can you disclose the conflict fully and transparently to both parties?", yes: 2, no: "action_withdraw" },
       { q: "After full disclosure, do both parties provide informed, voluntary consent to continue?", yes: "action_continue_disclosed", no: "action_withdraw" },
     ],
     actions: {
@@ -115,6 +115,28 @@ function downloadFile(content, filename) {
   URL.revokeObjectURL(url);
 }
 
+// Follows a dilemma's questions using the answers given so far. Returns the answered questions in
+// order (path), the index of the question to ask next (-1 once the walk has ended) and the
+// recommendation reached (null until there is one).
+// An answer must lead to a later question or to a recommendation. If the data ever points an answer
+// back to the same or an earlier question, the walk ends there with no recommendation; without that
+// check it would loop forever and freeze the page. tests/decision-engine.test.js keeps the data valid.
+export function walkDecision(dilemma, answerOf) {
+  const path = [];
+  let stepIdx = 0;
+  while (stepIdx < dilemma.decisionTree.length) {
+    const step = dilemma.decisionTree[stepIdx];
+    const ans = answerOf(stepIdx);
+    if (!ans) return { path, next: stepIdx, result: null };
+    path.push({ q: step.q, ans });
+    const target = ans === "yes" ? step.yes : step.no;
+    if (typeof target === "string") return { path, next: -1, result: dilemma.actions[target] || null };
+    if (!(target > stepIdx)) break;
+    stepIdx = target;
+  }
+  return { path, next: -1, result: null };
+}
+
 export default function DecisionEngine() {
   const stored = loadFromStorage();
   const [activeDilemma, setActiveDilemma] = useState(null);
@@ -130,39 +152,9 @@ export default function DecisionEngine() {
   };
   const getAnswer = (dilemmaId, stepIdx) => answers[`${dilemmaId}-${stepIdx}`];
 
-  const getResult = (dilemma) => {
-    let stepIdx = 0;
-    while (stepIdx < dilemma.decisionTree.length) {
-      const step = dilemma.decisionTree[stepIdx];
-      const ans = getAnswer(dilemma.id, stepIdx);
-      if (!ans) return null;
-      if (ans === "yes") {
-        if (typeof step.yes === "string") return dilemma.actions[step.yes];
-        stepIdx = step.yes;
-      } else {
-        if (typeof step.no === "string") return dilemma.actions[step.no];
-        stepIdx = step.no;
-      }
-    }
-    return null;
-  };
-
-  const getCurrentStep = (dilemma) => {
-    let stepIdx = 0;
-    while (stepIdx < dilemma.decisionTree.length) {
-      const step = dilemma.decisionTree[stepIdx];
-      const ans = getAnswer(dilemma.id, stepIdx);
-      if (!ans) return stepIdx;
-      if (ans === "yes") {
-        if (typeof step.yes === "string") return -1;
-        stepIdx = step.yes;
-      } else {
-        if (typeof step.no === "string") return -1;
-        stepIdx = step.no;
-      }
-    }
-    return -1;
-  };
+  const walk = (dilemma) => walkDecision(dilemma, (stepIdx) => getAnswer(dilemma.id, stepIdx));
+  const getResult = (dilemma) => walk(dilemma).result;
+  const getCurrentStep = (dilemma) => walk(dilemma).next;
 
   const saveToHistory = (dilemma, result) => {
     const entry = { date: new Date().toISOString().slice(0, 10), dilemma: dilemma.title, result: result.label, level: result.level, notes: notes[dilemma.id] || "" };
@@ -182,16 +174,10 @@ export default function DecisionEngine() {
       `Dilemma: ${dilemma.title}`, `Category: ${dilemma.category}`,
       "", "DECISION PATH:",
     ];
-    let stepIdx = 0;
-    while (stepIdx < dilemma.decisionTree.length) {
-      const step = dilemma.decisionTree[stepIdx];
-      const ans = getAnswer(dilemma.id, stepIdx);
-      if (!ans) break;
-      lines.push(`  Q: ${step.q}`);
+    walk(dilemma).path.forEach(({ q, ans }) => {
+      lines.push(`  Q: ${q}`);
       lines.push(`  A: ${ans.toUpperCase()}`);
-      if (ans === "yes") { if (typeof step.yes === "string") break; stepIdx = step.yes; }
-      else { if (typeof step.no === "string") break; stepIdx = step.no; }
-    }
+    });
     lines.push("", "RECOMMENDATION:", `  ${result.label} (${result.level})`, `  ${result.text}`, "", `  Standard: ${result.standard}`);
     lines.push("", "REFERENCES:");
     result.refs.forEach((r) => lines.push(`  - ${r}`));
