@@ -3,10 +3,87 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
     <title>Access to Mediation – Tools</title>
+    <link rel="stylesheet" href="./safety/safety.css" />
   </head>
   <body>
+    <!--
+      Safety parts of the page: Quick exit, the crisis line, the danger-first
+      question and the safety help. They are plain HTML, so they show even when
+      JavaScript is off. safety/safety.js wires them up. Keep the crisis sentence
+      word for word: tests/safety.test.js checks it.
+    -->
+    <a class="at-skip" href="#safety" data-skip-main>Skip to main content</a>
+    <a class="at-skip at-skip-exit" href="./leave.html" rel="nofollow noreferrer" data-quick-exit>Quick exit: leave this site now</a>
+
+    <p class="at-crisis-line">In danger now? Call <a href="tel:911">911</a>. For crisis support, call or text <a href="tel:988">988</a>.</p>
+
+    <div class="at-exit-row" data-safety-bar data-clear-prefix="mediation-">
+      <a class="at-link" href="#safety" data-open-safety>Safety help</a>
+      <div class="at-exit">
+        <span class="at-exit-dots" data-exit-dots aria-hidden="true"><i></i><i></i><i></i></span>
+        <a class="at-exit-button" href="./leave.html" rel="nofollow noreferrer" data-quick-exit>
+          Quick exit
+          <small>Leaves this site. Deletes saved data.</small>
+        </a>
+      </div>
+      <p class="at-visually-hidden" role="status" data-exit-status></p>
+    </div>
+
+    <section class="at-panel" id="safety" data-safety-panel data-app="#root" aria-labelledby="at-gate-title">
+      <h1 id="at-gate-title">Is anyone in danger right now?</h1>
+      <p class="at-actions">
+        <a class="at-button at-button-urgent" href="#help-now" data-gate-yes>Yes. Show me help now.</a>
+        <a class="at-button" href="#root" data-gate-no>No. Continue to the tools.</a>
+      </p>
+
+      <div id="help-now" data-help-now>
+        <h2>Help now</h2>
+        <ul>
+          <li>If you or someone else is in danger, call <a href="tel:911">911</a>.</li>
+          <li>For crisis support, call or text <a href="tel:988">988</a>.</li>
+          <li>National Domestic Violence Hotline: call <a href="tel:+18007997233">1-800-799-7233</a> or text START to 88788. It is free and open 24 hours a day.</li>
+          <li>If it is not safe to talk, you can text.</li>
+        </ul>
+        <p class="at-actions">
+          <a class="at-button" href="#root" data-gate-no>Continue to the tools</a>
+        </p>
+      </div>
+
+      <div data-about-exit>
+        <h2>Quick exit</h2>
+        <p>The Quick exit button is at the top of every screen. It opens a weather website in place of this one. You can also press the Shift key 3 times.</p>
+        <p>Quick exit deletes what these tools saved in this browser. It does not ask first. If you keep practice records here, download them before you use it.</p>
+        <p>Quick exit does not erase your browsing history. <a href="#clear-history" data-show-history>How to clear your history</a></p>
+      </div>
+
+      <div id="clear-history" data-clear-history>
+        <h2>How to clear your history</h2>
+        <p>Quick exit does not erase your history. Someone who looks at this device may still see that you visited this site.</p>
+
+        <h3>Remove only this site</h3>
+        <p>Clearing all of your history at once can be noticed. It can also sign you out of other websites. It is often safer to remove only the pages you want to keep private.</p>
+        <ol>
+          <li>Open your browser's history. In most browsers, open the menu and choose History. The menu is three dots or three lines, near the top or bottom of the screen. In Safari on an iPhone, open a new tab and tap the clock icon. On an older iPhone, tap the book icon first.</li>
+          <li>Find the pages from this site.</li>
+          <li>Remove each one. Look for Delete, Remove, a trash can or an X next to the page. On a phone, you may need to tap Edit or Select first, swipe the page to the side, or press and hold it. On a computer, you may need to tick a box or right-click the page.</li>
+        </ol>
+        <p>Your browser's own help has the exact steps. Search its help for "delete history".</p>
+
+        <h3>Next time, use a private window</h3>
+        <p>A private window does not keep a list of the pages you visit after you close it. Chrome calls it Incognito. Edge calls it InPrivate. Safari and Firefox call it Private. Samsung Internet calls it Secret mode.</p>
+
+        <h3>If someone may be watching this device</h3>
+        <p>Some software can record what you do on a phone or computer. Clearing your history does not stop it. If you can, use a device the other person cannot reach, like a computer at a public library or a trusted friend's phone.</p>
+      </div>
+    </section>
+
     <div id="root"></div>
+    <noscript>
+      <p class="at-noscript">These tools need JavaScript. Turn it on in your browser, then reload the page.</p>
+    </noscript>
+    <script type="module" src="./safety/safety.js"></script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

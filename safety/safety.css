@@ -1,0 +1,363 @@
+/*
+ * Access To: shared safety styles.
+ * The crisis line, Quick exit, the danger-first question and the safety help panel.
+ * Kept identical in access-to-mediation and access-to-services.
+ * Every class starts with "at-", so nothing here changes the app's own look.
+ * Nothing here loads from another site.
+ */
+
+.at-crisis-line,
+.at-exit-row,
+.at-panel,
+.at-skip {
+  box-sizing: border-box;
+  color: #1e293b;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.at-exit-row *,
+.at-panel * {
+  box-sizing: border-box;
+}
+
+/*
+ * The Quick exit row stays at the top of the screen. This keeps a control, a heading or a
+ * link target that the browser scrolls to from landing underneath it. It changes no colors
+ * and no layout, and an app's own rule for the same thing wins over it.
+ *
+ * It is set on the things that are scrolled to, not as scroll-padding on the page. With
+ * scroll-padding, moving focus into the row itself made the browser jump up the page.
+ */
+:where(a, button, input, select, textarea, summary, [tabindex], [contenteditable], :target) {
+  scroll-margin-top: 6rem;
+}
+
+.at-exit-row a {
+  scroll-margin-top: 0;
+}
+
+/* --- Crisis line: 911 and 988 in the page itself --- */
+
+.at-crisis-line {
+  margin: 0;
+  padding: 10px 12px;
+  background: #b91c1c;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.at-crisis-line a {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* --- Quick exit row: stays at the top while the page scrolls. --- */
+/* It must be a direct child of <body>, or it scrolls away with its parent. */
+
+.at-exit-row {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  display: grid;
+  /*
+   * The button takes the room it needs first, so its words stay together. The link has the
+   * rest of the row, and takes two lines when a phone is too narrow for both.
+   */
+  grid-template-columns: minmax(min-content, 1fr) auto;
+  align-items: center;
+  column-gap: 12px;
+  padding: 6px 12px;
+  border-bottom: 1px solid #94a3b8;
+  background: #ffffff;
+}
+
+.at-link {
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  min-height: 44px;
+  color: #1d4ed8;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.at-exit {
+  display: flex;
+  justify-self: end;
+  align-items: center;
+  gap: 8px;
+}
+
+.at-exit-button {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 4px 14px;
+  border: 2px solid #0f172a;
+  border-radius: 6px;
+  background: #0f172a;
+  color: #ffffff;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+}
+
+.at-exit-button small {
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+@media (max-width: 400px) {
+  .at-exit-row {
+    padding: 6px 8px;
+  }
+
+  .at-exit-button {
+    padding: 4px 10px;
+  }
+}
+
+/* Three dots that fill as Shift is pressed. They take no room until the first press. */
+.at-exit-dots {
+  display: none;
+  gap: 4px;
+}
+
+.at-exit-dots.is-active {
+  display: inline-flex;
+}
+
+.at-exit-dots > * {
+  width: 10px;
+  height: 10px;
+  border: 2px solid #0f172a;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.at-exit-dots > .is-on {
+  background: #0f172a;
+}
+
+/*
+ * The two links the Tab key reaches first: "Skip to main content", then Quick exit.
+ * That order follows the UK government's "Exit this page" pattern, so a person who
+ * presses Tab and Enter out of habit skips to the content and does not leave the site.
+ * Each link shows only while it has focus.
+ */
+.at-skip {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  z-index: 1000;
+  max-width: calc(100% - 16px);
+  padding: 10px 14px;
+  border: 2px solid #0f172a;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.at-skip:not(:focus) {
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  border: 0;
+  white-space: nowrap;
+}
+
+/* --- Danger first, and the safety help panel --- */
+
+.at-panel {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px 12px 24px;
+}
+
+.at-panel h1 {
+  margin: 8px 0 14px;
+  font-size: 1.625rem;
+  line-height: 1.25;
+}
+
+.at-panel h2 {
+  margin: 24px 0 8px;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.at-panel h3 {
+  margin: 18px 0 6px;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+}
+
+.at-panel p,
+.at-panel ul,
+.at-panel ol {
+  margin: 0 0 12px;
+}
+
+.at-panel ul,
+.at-panel ol {
+  padding-left: 1.4em;
+}
+
+.at-panel li {
+  margin-bottom: 6px;
+}
+
+.at-panel a {
+  color: #1d4ed8;
+  text-underline-offset: 3px;
+}
+
+/* A second language inside a heading or a button sits on its own line. */
+.at-also {
+  display: block;
+  font-weight: 400;
+}
+
+.at-panel h1 .at-also {
+  margin-top: 4px;
+  font-size: 1.375rem;
+}
+
+.at-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 16px;
+}
+
+.at-panel .at-button {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 48px;
+  padding: 8px 16px;
+  border: 2px solid #1e293b;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.at-panel .at-button-urgent {
+  border-color: #b91c1c;
+  background: #b91c1c;
+  color: #ffffff;
+}
+
+.at-note {
+  color: #475569;
+  font-size: 0.9375rem;
+}
+
+/* Shown only when JavaScript is off. */
+.at-noscript {
+  max-width: 720px;
+  margin: 16px auto;
+  padding: 0 12px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* --- Shared pieces --- */
+
+.at-crisis-line a:focus-visible,
+.at-exit-row a:focus-visible,
+.at-panel a:focus-visible,
+.at-skip:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+.at-crisis-line a:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* A part of the page that focus was moved to. It is not a control, so it needs no ring. */
+.at-focus-target:focus {
+  outline: none;
+}
+
+/*
+ * A part the script has folded away. The class backs up the "hidden" attribute,
+ * for an app whose own styles set "display" on its root.
+ */
+.at-hidden,
+.at-crisis-line[hidden],
+.at-exit-row [hidden],
+.at-panel [hidden],
+.at-panel[hidden] {
+  display: none !important;
+}
+
+.at-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  border: 0;
+  white-space: nowrap;
+}
+
+/* Labels that follow the language chosen in the app. */
+html[lang^="en"] .at-lang-es,
+html[lang^="es"] .at-lang-en {
+  display: none;
+}
+
+/* The cover Quick exit puts over the page while the next site loads. */
+.at-leaving {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  background-color: #ffffff;
+}
+
+html.at-is-leaving,
+html.at-is-leaving body {
+  overflow: hidden;
+}
+
+@media (forced-colors: active) {
+  .at-leaving {
+    background-color: Canvas;
+  }
+
+  .at-exit-dots > .is-on {
+    background: CanvasText;
+  }
+}
+
+@media print {
+  .at-exit-row,
+  .at-crisis-line,
+  .at-panel,
+  .at-skip,
+  .at-noscript {
+    display: none !important;
+  }
+}
