@@ -170,7 +170,7 @@ export function scoreRisk(responses) {
   const vals = Object.values(responses);
   return {
     domainScores, totalScore, totalMaxScore, overallPct, riskLevel, redFlagsPresent, floorReason,
-    riskColor: { low: "#16a34a", moderate: "#ca8a04", high: "#dc2626", critical: "#7f1d1d" }[riskLevel],
+    riskColor: { low: "#166534", moderate: "#854d0e", high: "#b91c1c", critical: "#7f1d1d" }[riskLevel],
     riskLabel: { low: "Low Risk", moderate: "Moderate Risk", high: "High Risk", critical: "Critical Risk" }[riskLevel],
     yesCount: vals.filter((v) => v === "yes").length,
     sometimesCount: vals.filter((v) => v === "sometimes").length,
@@ -236,11 +236,11 @@ export default function RiskAssessment() {
   if (showResults) {
     return (
       <div style={{ fontFamily: "system-ui, sans-serif", maxWidth: 700, margin: "0 auto", padding: 16 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
           <h2 style={{ margin: 0, fontSize: 20, color: "#1e293b" }}>Risk Assessment Results</h2>
           <div style={{ display: "flex", gap: 8 }}>
             <button onClick={() => setShowResults(false)} style={{ padding: "6px 14px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 13 }}>Back</button>
-            <button onClick={exportAssessment} style={{ padding: "6px 14px", borderRadius: 6, border: "none", background: "#16a34a", color: "#fff", cursor: "pointer", fontSize: 13 }}>Download</button>
+            <button onClick={exportAssessment} style={{ padding: "6px 14px", borderRadius: 6, border: "none", background: "#15803d", color: "#fff", cursor: "pointer", fontSize: 13 }}>Download</button>
           </div>
         </div>
         <EducationalNotice />
@@ -248,7 +248,7 @@ export default function RiskAssessment() {
         <div style={{ textAlign: "center", padding: 24, background: riskLevel === "low" ? "#f0fdf4" : riskLevel === "moderate" ? "#fefce8" : "#fef2f2", borderRadius: 12, border: `2px solid ${riskColor}`, marginBottom: 16 }}>
           <div style={{ fontSize: 36, fontWeight: 700, color: riskColor }}>{riskLabel}</div>
           <div style={{ fontSize: 16, color: riskColor, marginTop: 4 }}>Score: {overallPct}%</div>
-          <div style={{ fontSize: 13, color: "#64748b", marginTop: 4 }}>{yesCount} indicators present, {sometimesCount} sometimes</div>
+          <div style={{ fontSize: 13, color: "#475569", marginTop: 4 }}>{yesCount} indicators present, {sometimesCount} sometimes</div>
           {floorReason && <div style={{ fontSize: 13, color: riskColor, marginTop: 8, fontWeight: 600 }}>{floorReason}</div>}
         </div>
 
@@ -259,7 +259,7 @@ export default function RiskAssessment() {
             <div style={{ flex: 1, height: 8, background: "#e2e8f0", borderRadius: 4, overflow: "hidden" }}>
               <div style={{ height: "100%", width: `${d.pct}%`, background: d.pct >= 50 ? "#dc2626" : d.pct >= 25 ? "#ca8a04" : "#16a34a", borderRadius: 4 }} />
             </div>
-            <span style={{ fontSize: 13, fontWeight: 600, color: d.pct >= 50 ? "#dc2626" : d.pct >= 25 ? "#ca8a04" : "#16a34a", width: 40, textAlign: "right" }}>{d.pct}%</span>
+            <span style={{ fontSize: 13, fontWeight: 600, color: d.pct >= 50 ? "#b91c1c" : d.pct >= 25 ? "#854d0e" : "#166534", width: 40, textAlign: "right" }}>{d.pct}%</span>
           </div>
         ))}
 
@@ -285,13 +285,13 @@ export default function RiskAssessment() {
     <div style={{ fontFamily: "system-ui, sans-serif", maxWidth: 700, margin: "0 auto", padding: 16 }}>
       <h2 style={{ margin: "0 0 4px", fontSize: 20, color: "#1e293b" }}>Domestic Abuse Risk Assessment</h2>
       <EducationalNotice />
-      <p style={{ margin: "0 0 4px", fontSize: 13, color: "#64748b" }}>Confidential screening tool per 2025 Standard V. Complete during individual pre-mediation sessions.</p>
-      <p style={{ margin: "0 0 16px", fontSize: 12, color: "#dc2626", fontWeight: 600 }}>CONFIDENTIAL — Do not share with the other party.</p>
+      <p style={{ margin: "0 0 4px", fontSize: 13, color: "#475569" }}>Confidential screening tool per 2025 Standard V. Complete during individual pre-mediation sessions.</p>
+      <p style={{ margin: "0 0 16px", fontSize: 12, color: "#b91c1c", fontWeight: 600 }}>CONFIDENTIAL — Do not share with the other party.</p>
 
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
         <span style={{ fontSize: 13, color: "#475569" }}>{answered}/{totalIndicators} answered</span>
         <div style={{ display: "flex", gap: 8 }}>
-          {answered > 0 && <button onClick={clearAll} style={{ padding: "5px 12px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 12, color: "#64748b" }}>Clear All</button>}
+          {answered > 0 && <button onClick={clearAll} style={{ padding: "5px 12px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 12, color: "#475569" }}>Clear All</button>}
           <button onClick={() => setShowResults(true)} disabled={answered === 0} style={{ padding: "5px 14px", borderRadius: 6, border: "none", background: answered > 0 ? "#2563eb" : "#94a3b8", color: "#fff", cursor: answered > 0 ? "pointer" : "default", fontSize: 12 }}>View Results</button>
         </div>
       </div>
@@ -308,12 +308,12 @@ export default function RiskAssessment() {
                 <div key={ind.id} style={{ padding: "8px 0", borderBottom: "1px solid #f1f5f9" }}>
                   <div style={{ fontSize: 13, color: "#1e293b", marginBottom: 6 }}>{ind.label}</div>
                   <div style={{ display: "flex", gap: 6 }} role="radiogroup" aria-label={ind.label}>
-                    {[["yes", "Yes", "#dc2626"], ["sometimes", "Sometimes", "#ca8a04"], ["no", "No", "#16a34a"]].map(([val, label, color]) => (
+                    {[["yes", "Yes", "#b91c1c"], ["sometimes", "Sometimes", "#854d0e"], ["no", "No", "#166534"]].map(([val, label, color]) => (
                       <button key={val} onClick={() => setResponse(ind.id, val)} role="radio" aria-checked={r === val} style={{
                         padding: "3px 12px", borderRadius: 4, fontSize: 12, cursor: "pointer",
                         border: r === val ? `2px solid ${color}` : "1px solid #cbd5e1",
                         background: r === val ? `${color}15` : "#fff",
-                        color: r === val ? color : "#64748b", fontWeight: r === val ? 600 : 400,
+                        color: r === val ? color : "#475569", fontWeight: r === val ? 600 : 400,
                       }}>{label}</button>
                     ))}
                   </div>

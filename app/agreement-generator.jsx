@@ -183,7 +183,7 @@ export default function AgreementGenerator() {
       <div style={{ fontFamily: "system-ui, sans-serif", maxWidth: 700, margin: "0 auto", padding: 16 }}>
         <h2 style={{ margin: "0 0 4px", fontSize: 20, color: "#1e293b" }}>Agreement Generator</h2>
         <EducationalNotice />
-        <p style={{ margin: "0 0 16px", fontSize: 13, color: "#64748b" }}>Build a complete draft agreement from selected clauses. Variables auto-fill throughout.</p>
+        <p style={{ margin: "0 0 16px", fontSize: 13, color: "#475569" }}>Build a complete draft agreement from selected clauses. Variables auto-fill throughout.</p>
 
         <div style={cardStyle}>
           <h3 style={{ margin: "0 0 12px", fontSize: 15, color: "#0f172a" }}>Case Information</h3>
@@ -204,16 +204,16 @@ export default function AgreementGenerator() {
         <div style={cardStyle}>
           <h3 style={{ margin: "0 0 8px", fontSize: 15, color: "#0f172a" }}>What does this agreement cover?</h3>
           {SECTIONS.map((s) => (
-            <label key={s.id} htmlFor={`sec-${s.id}`} style={{ display: "flex", alignItems: "center", gap: 8, padding: "4px 0", cursor: s.required ? "default" : "pointer", opacity: s.required ? 0.7 : 1 }}>
+            <label key={s.id} htmlFor={`sec-${s.id}`} style={{ display: "flex", alignItems: "center", gap: 8, padding: "4px 0", cursor: s.required ? "default" : "pointer" }}>
               <input id={`sec-${s.id}`} type="checkbox" checked={activeSections.has(s.id)} onChange={() => !s.required && toggleSection(s.id)} disabled={s.required} style={{ accentColor: "#2563eb" }} />
-              <span style={{ fontSize: 14, color: "#1e293b" }}>{s.label} {s.required && <span style={{ fontSize: 11, color: "#94a3b8" }}>(always included)</span>}</span>
+              <span style={{ fontSize: 14, color: "#1e293b" }}>{s.label} {s.required && <span style={{ fontSize: 11, color: "#475569" }}>(always included)</span>}</span>
             </label>
           ))}
         </div>
 
         <div style={{ display: "flex", gap: 8 }}>
           <button onClick={() => setStep(1)} style={{ padding: "8px 20px", borderRadius: 6, border: "none", background: "#2563eb", color: "#fff", cursor: "pointer", fontSize: 13 }}>Next: Select Clauses</button>
-          <button onClick={clearAll} style={{ padding: "8px 20px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 13, color: "#64748b" }}>Clear All</button>
+          <button onClick={clearAll} style={{ padding: "8px 20px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 13, color: "#475569" }}>Clear All</button>
         </div>
       </div>
     );
@@ -233,7 +233,7 @@ export default function AgreementGenerator() {
       <div style={{ fontFamily: "system-ui, sans-serif", maxWidth: 700, margin: "0 auto", padding: 16 }}>
         <h2 style={{ margin: "0 0 4px", fontSize: 20, color: "#1e293b" }}>Select Clauses & Fill Details</h2>
         <EducationalNotice />
-        <p style={{ margin: "0 0 16px", fontSize: 13, color: "#64748b" }}>Check the clauses to include. Fill in bracketed values as you go.</p>
+        <p style={{ margin: "0 0 16px", fontSize: 13, color: "#475569" }}>Check the clauses to include. Fill in bracketed values as you go.</p>
 
         {allOptions.map((group) => (
           <div key={group.section} style={{ marginBottom: 16 }}>
@@ -248,14 +248,14 @@ export default function AgreementGenerator() {
                     <input id={`clause-${opt.id}`} type="checkbox" checked={selected} onChange={() => toggleClause(opt.id)} style={{ marginTop: 3, accentColor: "#2563eb" }} />
                     <div style={{ flex: 1 }}>
                       <div style={{ fontSize: 14, fontWeight: 600, color: "#1e293b" }}>{opt.label}</div>
-                      <div style={{ fontSize: 12, color: "#64748b", marginTop: 4, lineHeight: 1.5 }}>{preview}</div>
+                      <div style={{ fontSize: 12, color: "#475569", marginTop: 4, lineHeight: 1.5 }}>{preview}</div>
                     </div>
                   </label>
                   {selected && blanks.length > 0 && (
                     <div style={{ marginTop: 8, paddingTop: 8, borderTop: "1px solid #e2e8f0", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
                       {blanks.map((key) => (
                         <div key={key}>
-                          <label htmlFor={`var-${key}`} style={{ display: "block", fontSize: 11, fontWeight: 600, color: "#64748b", marginBottom: 1 }}>{key.replace(/_/g, " ")}</label>
+                          <label htmlFor={`var-${key}`} style={{ display: "block", fontSize: 11, fontWeight: 600, color: "#475569", marginBottom: 1 }}>{key.replace(/_/g, " ")}</label>
                           <input id={`var-${key}`} value={vars[key] || ""} onChange={(e) => setVar(key, e.target.value)} placeholder={key} style={{ ...inputStyle, fontSize: 12 }} />
                         </div>
                       ))}
@@ -283,16 +283,16 @@ export default function AgreementGenerator() {
   const agreement = generateAgreement();
   return (
     <div style={{ fontFamily: "system-ui, sans-serif", maxWidth: 700, margin: "0 auto", padding: 16 }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
         <h2 style={{ margin: 0, fontSize: 20, color: "#1e293b" }}>Draft Agreement Preview</h2>
         <div style={{ display: "flex", gap: 8 }}>
           <button onClick={() => setStep(1)} style={{ padding: "6px 14px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 13 }}>Edit</button>
           <button onClick={() => { navigator.clipboard.writeText(agreement); }} style={{ padding: "6px 14px", borderRadius: 6, border: "none", background: "#2563eb", color: "#fff", cursor: "pointer", fontSize: 13 }}>Copy</button>
-          <button onClick={handleDownload} style={{ padding: "6px 14px", borderRadius: 6, border: "none", background: "#16a34a", color: "#fff", cursor: "pointer", fontSize: 13 }}>Download</button>
+          <button onClick={handleDownload} style={{ padding: "6px 14px", borderRadius: 6, border: "none", background: "#15803d", color: "#fff", cursor: "pointer", fontSize: 13 }}>Download</button>
         </div>
       </div>
       <EducationalNotice />
-      <pre style={{ padding: 16, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0", fontSize: 13, color: "#334155", lineHeight: 1.6, whiteSpace: "pre-wrap", fontFamily: "inherit", overflow: "auto" }}>{agreement}</pre>
+      <pre tabIndex={0} role="region" aria-label="Draft agreement text" style={{ padding: 16, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0", fontSize: 13, color: "#334155", lineHeight: 1.6, whiteSpace: "pre-wrap", overflowWrap: "anywhere", fontFamily: "inherit", overflow: "auto" }}>{agreement}</pre>
       <div style={{ marginTop: 12, padding: 10, background: "#fef3c7", borderRadius: 8, fontSize: 12, color: "#92400e" }}>
         This is a draft generated for mediation purposes. Items shown as [BRACKETS] still need values. Each party should have this agreement reviewed by independent legal counsel before signing.
       </div>

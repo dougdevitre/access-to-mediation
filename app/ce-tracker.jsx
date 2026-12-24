@@ -177,15 +177,15 @@ export default function CETracker() {
     <div style={{ fontFamily: "system-ui, sans-serif", maxWidth: 700, margin: "0 auto", padding: 16 }}>
       <h2 style={{ margin: "0 0 4px", fontSize: 20, color: "#1e293b" }}>Continuing Education Tracker</h2>
       <EducationalNotice />
-      <p style={{ margin: "0 0 16px", fontSize: 13, color: "#64748b" }}>Track training hours against 2025 AFCC/ABA Model Standards requirements</p>
+      <p style={{ margin: "0 0 16px", fontSize: 13, color: "#475569" }}>Track training hours against 2025 AFCC/ABA Model Standards requirements</p>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12, marginBottom: 20 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(max(130px, 30%), 1fr))", gap: 12, marginBottom: 20 }}>
         <div style={{ textAlign: "center", padding: 16, background: "#f0fdf4", borderRadius: 8, border: "1px solid #bbf7d0" }} role="status" aria-label={`${totalHours} total CE hours`}>
-          <div style={{ fontSize: 28, fontWeight: 700, color: "#16a34a" }}>{totalHours}</div>
+          <div style={{ fontSize: 28, fontWeight: 700, color: "#166534" }}>{totalHours}</div>
           <div style={{ fontSize: 12, color: "#166534" }}>Total CE Hours</div>
         </div>
         <div style={{ textAlign: "center", padding: 16, background: missingRequired.length === 0 ? "#f0fdf4" : "#fef2f2", borderRadius: 8, border: `1px solid ${missingRequired.length === 0 ? "#bbf7d0" : "#fecaca"}` }} role="status" aria-label={`${coveredRequired.length} of ${requiredTopics.length} required topics covered`}>
-          <div style={{ fontSize: 28, fontWeight: 700, color: missingRequired.length === 0 ? "#16a34a" : "#dc2626" }}>{coveredRequired.length}/{requiredTopics.length}</div>
+          <div style={{ fontSize: 28, fontWeight: 700, color: missingRequired.length === 0 ? "#166534" : "#b91c1c" }}>{coveredRequired.length}/{requiredTopics.length}</div>
           <div style={{ fontSize: 12, color: missingRequired.length === 0 ? "#166534" : "#991b1b" }}>Required Topics {missingRequired.length === 0 ? "(Complete)" : "(Incomplete)"}</div>
         </div>
         <div style={{ textAlign: "center", padding: 16, background: "#eff6ff", borderRadius: 8, border: "1px solid #bfdbfe" }} role="status" aria-label={`${coveredTopics.size} of ${REQUIRED_TOPICS.length} total topics covered`}>
@@ -198,20 +198,20 @@ export default function CETracker() {
         <div style={{ padding: 12, marginBottom: 16, background: "#fef2f2", borderRadius: 8, borderLeft: "4px solid #dc2626" }} role="alert">
           <div style={{ fontSize: 14, fontWeight: 600, color: "#991b1b", marginBottom: 4 }}>Missing Required Training</div>
           {missingRequired.map((t) => (
-            <div key={t.id} style={{ fontSize: 13, color: "#7f1d1d", padding: "2px 0" }}>- {t.label} <span style={{ color: "#9ca3af" }}>({t.standard})</span></div>
+            <div key={t.id} style={{ fontSize: 13, color: "#7f1d1d", padding: "2px 0" }}>- {t.label} <span style={{ color: "#475569" }}>({t.standard})</span></div>
           ))}
         </div>
       )}
 
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
         <h3 style={{ margin: 0, fontSize: 16, color: "#0f172a" }}>Training Log ({trainings.length} entries)</h3>
         <div style={{ display: "flex", gap: 8 }}>
           {trainings.length > 0 && (
             <>
-              <button onClick={clearAll} style={{ padding: "6px 14px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 13, color: "#64748b" }} aria-label="Clear all training entries">
+              <button onClick={clearAll} style={{ padding: "6px 14px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 13, color: "#475569" }} aria-label="Clear all training entries">
                 Clear All
               </button>
-              <button onClick={handleExport} style={{ padding: "6px 14px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 13, color: "#475569" }} aria-label="Download training log as text file">
+              <button onClick={handleExport} style={{ padding: "6px 14px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 13, color: "#475569" }} aria-label="Download log as a text file">
                 Download Log
               </button>
             </>
@@ -228,7 +228,7 @@ export default function CETracker() {
             <div>
               <label htmlFor={`${formId}-title`} style={{ display: "block", fontSize: 12, fontWeight: 600, color: "#475569", marginBottom: 2 }}>Title *</label>
               <input id={`${formId}-title`} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="Training title" style={{ width: "100%", padding: 8, border: `1px solid ${errors.title ? "#dc2626" : "#cbd5e1"}`, borderRadius: 6, fontSize: 13, boxSizing: "border-box" }} aria-required="true" aria-invalid={!!errors.title} />
-              {errors.title && <div style={{ fontSize: 11, color: "#dc2626", marginTop: 2 }} role="alert">{errors.title}</div>}
+              {errors.title && <div style={{ fontSize: 11, color: "#b91c1c", marginTop: 2 }} role="alert">{errors.title}</div>}
             </div>
             <div>
               <label htmlFor={`${formId}-provider`} style={{ display: "block", fontSize: 12, fontWeight: 600, color: "#475569", marginBottom: 2 }}>Provider</label>
@@ -237,58 +237,58 @@ export default function CETracker() {
             <div>
               <label htmlFor={`${formId}-date`} style={{ display: "block", fontSize: 12, fontWeight: 600, color: "#475569", marginBottom: 2 }}>Date</label>
               <input id={`${formId}-date`} type="date" value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} max={new Date().toISOString().slice(0, 10)} style={{ width: "100%", padding: 8, border: `1px solid ${errors.date ? "#dc2626" : "#cbd5e1"}`, borderRadius: 6, fontSize: 13, boxSizing: "border-box" }} aria-invalid={!!errors.date} />
-              {errors.date && <div style={{ fontSize: 11, color: "#dc2626", marginTop: 2 }} role="alert">{errors.date}</div>}
+              {errors.date && <div style={{ fontSize: 11, color: "#b91c1c", marginTop: 2 }} role="alert">{errors.date}</div>}
             </div>
             <div>
               <label htmlFor={`${formId}-hours`} style={{ display: "block", fontSize: 12, fontWeight: 600, color: "#475569", marginBottom: 2 }}>Hours *</label>
               <input id={`${formId}-hours`} type="number" step="0.5" min="0.5" max="40" value={form.hours} onChange={(e) => setForm({ ...form, hours: e.target.value })} placeholder="CE hours" style={{ width: "100%", padding: 8, border: `1px solid ${errors.hours ? "#dc2626" : "#cbd5e1"}`, borderRadius: 6, fontSize: 13, boxSizing: "border-box" }} aria-required="true" aria-invalid={!!errors.hours} />
-              {errors.hours && <div style={{ fontSize: 11, color: "#dc2626", marginTop: 2 }} role="alert">{errors.hours}</div>}
+              {errors.hours && <div style={{ fontSize: 11, color: "#b91c1c", marginTop: 2 }} role="alert">{errors.hours}</div>}
             </div>
           </div>
           <fieldset style={{ border: "none", padding: 0, margin: "0 0 12px" }}>
-            <legend style={{ fontSize: 13, fontWeight: 600, color: "#0f172a", marginBottom: 6 }}>Topics covered * {errors.topics && <span style={{ fontWeight: 400, color: "#dc2626" }}>({errors.topics})</span>}</legend>
+            <legend style={{ fontSize: 13, fontWeight: 600, color: "#0f172a", marginBottom: 6 }}>Topics covered * {errors.topics && <span style={{ fontWeight: 400, color: "#b91c1c" }}>({errors.topics})</span>}</legend>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
               {REQUIRED_TOPICS.map((t) => (
                 <button key={t.id} onClick={() => toggleTopic(t.id)} type="button" role="checkbox" aria-checked={form.topics.includes(t.id)} style={{
                   padding: "3px 10px", borderRadius: 12, fontSize: 11, cursor: "pointer",
                   border: form.topics.includes(t.id) ? "1px solid #2563eb" : "1px solid #cbd5e1",
                   background: form.topics.includes(t.id) ? "#dbeafe" : "#fff",
-                  color: form.topics.includes(t.id) ? "#1e40af" : "#64748b",
+                  color: form.topics.includes(t.id) ? "#1e40af" : "#475569",
                   fontWeight: t.required ? 600 : 400,
                 }}>
                   {t.required ? "* " : ""}{t.label}
                 </button>
               ))}
             </div>
-            <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 4 }}>* = required by 2025 standards</div>
+            <div style={{ fontSize: 11, color: "#475569", marginTop: 4 }}>* = required by 2025 standards</div>
           </fieldset>
-          <button onClick={addTraining} style={{ padding: "8px 20px", borderRadius: 6, border: "none", background: "#16a34a", color: "#fff", cursor: "pointer", fontSize: 13 }}>
+          <button onClick={addTraining} style={{ padding: "8px 20px", borderRadius: 6, border: "none", background: "#15803d", color: "#fff", cursor: "pointer", fontSize: 13 }}>
             {editingId ? "Update Training" : "Save Training"}
           </button>
         </div>
       )}
 
       {trainings.length === 0 && !showForm && (
-        <div style={{ padding: 24, textAlign: "center", color: "#94a3b8", fontSize: 14 }}>No trainings logged yet. Click "+ Add Training" to start tracking.</div>
+        <div style={{ padding: 24, textAlign: "center", color: "#475569", fontSize: 14 }}>No trainings logged yet. Click "+ Add Training" to start tracking.</div>
       )}
 
       {trainings.map((t) => (
         <div key={t.id} style={{ padding: 12, marginBottom: 8, background: "#fff", borderRadius: 8, border: "1px solid #e2e8f0", display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
           <div>
             <div style={{ fontSize: 14, fontWeight: 600, color: "#1e293b" }}>{t.title}</div>
-            <div style={{ fontSize: 12, color: "#64748b" }}>{t.provider}{t.date ? ` · ${t.date}` : ""} · {t.hours} hrs</div>
+            <div style={{ fontSize: 12, color: "#475569" }}>{t.provider}{t.date ? ` · ${t.date}` : ""} · {t.hours} hrs</div>
             {t.topics.length > 0 && (
               <div style={{ display: "flex", flexWrap: "wrap", gap: 3, marginTop: 4 }}>
                 {t.topics.map((topicId) => {
                   const topic = REQUIRED_TOPICS.find((rt) => rt.id === topicId);
-                  return topic ? <span key={topicId} style={{ fontSize: 10, padding: "1px 6px", borderRadius: 8, background: topic.required ? "#dbeafe" : "#f1f5f9", color: topic.required ? "#1e40af" : "#64748b" }}>{topic.label}</span> : null;
+                  return topic ? <span key={topicId} style={{ fontSize: 10, padding: "1px 6px", borderRadius: 8, background: topic.required ? "#dbeafe" : "#f1f5f9", color: topic.required ? "#1e40af" : "#475569" }}>{topic.label}</span> : null;
                 })}
               </div>
             )}
           </div>
           <div style={{ display: "flex", gap: 4, flexShrink: 0 }}>
-            <button onClick={() => editTraining(t)} style={{ background: "none", border: "none", color: "#64748b", cursor: "pointer", fontSize: 13, padding: "2px 6px" }} aria-label={`Edit ${t.title}`} title="Edit">Edit</button>
-            <button onClick={() => removeTraining(t.id)} style={{ background: "none", border: "none", color: "#94a3b8", cursor: "pointer", fontSize: 16, padding: "2px 6px" }} aria-label={`Remove ${t.title}`} title="Remove">x</button>
+            <button onClick={() => editTraining(t)} style={{ background: "none", border: "none", color: "#475569", cursor: "pointer", fontSize: 13, padding: "2px 6px" }} aria-label={`Edit ${t.title}`} title="Edit">Edit</button>
+            <button onClick={() => removeTraining(t.id)} style={{ background: "none", border: "none", color: "#475569", cursor: "pointer", fontSize: 16, padding: "2px 6px" }} aria-label={`Remove ${t.title}`} title="Remove">x</button>
           </div>
         </div>
       ))}

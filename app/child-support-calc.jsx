@@ -157,14 +157,14 @@ export default function ChildSupportCalc() {
     <div style={{ fontFamily: "system-ui, sans-serif", maxWidth: 700, margin: "0 auto", padding: 16 }}>
       <h2 style={{ margin: "0 0 4px", fontSize: 20, color: "#1e293b" }}>Child Support Estimator</h2>
       <EducationalNotice />
-      <p style={{ margin: "0 0 16px", fontSize: 13, color: "#64748b" }}>Rough estimate based on state guidelines. For discussion purposes — not a legal calculation.</p>
+      <p style={{ margin: "0 0 16px", fontSize: 13, color: "#475569" }}>Rough estimate based on state guidelines. For discussion purposes — not a legal calculation.</p>
 
       <div style={cardStyle}>
         <label htmlFor="cs-state" style={{ display: "block", fontSize: 12, fontWeight: 600, color: "#475569", marginBottom: 4 }}>State / Model</label>
         <select id="cs-state" value={state} onChange={(e) => setState(e.target.value)} style={{ ...inputStyle, marginBottom: 8 }}>
           {STATES.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
         </select>
-        <div style={{ fontSize: 12, color: "#64748b" }}>{stateInfo.desc}</div>
+        <div style={{ fontSize: 12, color: "#475569" }}>{stateInfo.desc}</div>
       </div>
 
       <div style={cardStyle}>
@@ -211,7 +211,7 @@ export default function ChildSupportCalc() {
             <input id="cs-cc" type="number" value={childcare} onChange={(e) => setChildcare(e.target.value)} placeholder="0" style={inputStyle} />
           </div>
         </div>
-        <div style={{ marginTop: 8, fontSize: 12, color: "#64748b" }}>
+        <div style={{ marginTop: 8, fontSize: 12, color: "#475569" }}>
           Time split: {parentAName} {Math.round(timeshareA * 100)}% ({oA} nights) · {parentBName} {Math.round(timeshareB * 100)}% ({oB} nights)
         </div>
       </div>
@@ -219,9 +219,9 @@ export default function ChildSupportCalc() {
       {/* Results */}
       {combined > 0 && (
         <div style={{ padding: 20, background: "#f0fdf4", borderRadius: 8, border: "1px solid #bbf7d0", marginBottom: 16 }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
             <h3 style={{ margin: 0, fontSize: 16, color: "#0f172a" }}>Estimated Child Support</h3>
-            <button onClick={exportCalc} style={{ padding: "5px 12px", borderRadius: 6, border: "none", background: "#16a34a", color: "#fff", cursor: "pointer", fontSize: 12 }}>Download</button>
+            <button onClick={exportCalc} style={{ padding: "5px 12px", borderRadius: 6, border: "none", background: "#15803d", color: "#fff", cursor: "pointer", fontSize: 12 }}>Download</button>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 12 }}>
             <div style={{ textAlign: "center", padding: 14, background: "#fff", borderRadius: 8, border: "1px solid #e2e8f0" }}>
@@ -230,7 +230,7 @@ export default function ChildSupportCalc() {
             </div>
             <div style={{ textAlign: "center", padding: 14, background: "#fff", borderRadius: 8, border: "1px solid #e2e8f0" }}>
               <div style={{ fontSize: 28, fontWeight: 700, color: "#475569" }}>{fmt(annualSupport)}</div>
-              <div style={{ fontSize: 12, color: "#64748b" }}>Per Year</div>
+              <div style={{ fontSize: 12, color: "#475569" }}>Per Year</div>
             </div>
           </div>
           <div style={{ fontSize: 14, color: "#334155", textAlign: "center" }}>
@@ -239,7 +239,7 @@ export default function ChildSupportCalc() {
           <div style={{ marginTop: 8, fontSize: 12, color: "#92400e", textAlign: "center" }}>
             {state === "tx" ? TX_NET_NOTE : SIMPLIFIED_NOTE}
           </div>
-          <div style={{ marginTop: 8, fontSize: 12, color: "#64748b", textAlign: "center" }}>
+          <div style={{ marginTop: 8, fontSize: 12, color: "#475569", textAlign: "center" }}>
             Income share: {parentAName} {Math.round(shareA * 100)}% · {parentBName} {Math.round(shareB * 100)}%
           </div>
         </div>

@@ -3,11 +3,11 @@ import { useState, useEffect, useMemo } from "react";
 const STORAGE_KEY = "mediation-training-sim";
 
 const CATEGORIES = [
-  { id: "Safety", color: "#dc2626", bg: "#fef2f2", border: "#fecaca" },
+  { id: "Safety", color: "#b91c1c", bg: "#fef2f2", border: "#fecaca" },
   { id: "Ethics", color: "#7c3aed", bg: "#f5f3ff", border: "#ddd6fe" },
   { id: "Process", color: "#2563eb", bg: "#eff6ff", border: "#bfdbfe" },
-  { id: "Children", color: "#0d9488", bg: "#f0fdfa", border: "#99f6e4" },
-  { id: "Financial", color: "#ca8a04", bg: "#fefce8", border: "#fef08a" },
+  { id: "Children", color: "#0f766e", bg: "#f0fdfa", border: "#99f6e4" },
+  { id: "Financial", color: "#854d0e", bg: "#fefce8", border: "#fef08a" },
 ];
 
 const SCENARIOS = [
@@ -205,7 +205,7 @@ export default function TrainingSimulator() {
 
   const resetAll = () => { setAnswers({}); setActiveScenario(null); };
 
-  const gradeColor = (grade) => grade === "correct" ? "#16a34a" : grade === "partial" ? "#ca8a04" : "#dc2626";
+  const gradeColor = (grade) => grade === "correct" ? "#166534" : grade === "partial" ? "#854d0e" : "#b91c1c";
   const gradeBg = (grade) => grade === "correct" ? "#f0fdf4" : grade === "partial" ? "#fefce8" : "#fef2f2";
   const gradeLabel = (grade) => grade === "correct" ? "Correct" : grade === "partial" ? "Partially Correct" : "Incorrect";
 
@@ -215,20 +215,20 @@ export default function TrainingSimulator() {
     <div style={{ fontFamily: "system-ui, sans-serif", maxWidth: 700, margin: "0 auto", padding: 16 }}>
       <h2 style={{ margin: "0 0 4px", fontSize: 20, color: "#1e293b" }}>Mediator Training Simulator</h2>
       <EducationalNotice />
-      <p style={{ margin: "0 0 16px", fontSize: 13, color: "#64748b" }}>Interactive scenario-based training aligned with 2025 AFCC/ABA Model Standards</p>
+      <p style={{ margin: "0 0 16px", fontSize: 13, color: "#475569" }}>Interactive scenario-based training aligned with 2025 AFCC/ABA Model Standards</p>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12, marginBottom: 20 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(max(130px, 30%), 1fr))", gap: 12, marginBottom: 20 }}>
         <div style={{ textAlign: "center", padding: 16, background: "#eff6ff", borderRadius: 8, border: "1px solid #bfdbfe" }} role="status">
           <div style={{ fontSize: 28, fontWeight: 700, color: "#1d4ed8" }}>{completedCount}/{SCENARIOS.length}</div>
           <div style={{ fontSize: 12, color: "#1e40af" }}>Completed</div>
         </div>
         <div style={{ textAlign: "center", padding: 16, background: "#f0fdf4", borderRadius: 8, border: "1px solid #bbf7d0" }} role="status">
-          <div style={{ fontSize: 28, fontWeight: 700, color: "#16a34a" }}>{correctCount}</div>
+          <div style={{ fontSize: 28, fontWeight: 700, color: "#166534" }}>{correctCount}</div>
           <div style={{ fontSize: 12, color: "#166534" }}>Correct Answers</div>
         </div>
         <div style={{ textAlign: "center", padding: 16, background: score >= 70 ? "#f0fdf4" : score >= 40 ? "#fefce8" : "#fef2f2", borderRadius: 8, border: `1px solid ${score >= 70 ? "#bbf7d0" : score >= 40 ? "#fef08a" : "#fecaca"}` }} role="status">
-          <div style={{ fontSize: 28, fontWeight: 700, color: score >= 70 ? "#16a34a" : score >= 40 ? "#ca8a04" : "#dc2626" }}>{completedCount > 0 ? `${score}%` : "--"}</div>
-          <div style={{ fontSize: 12, color: "#64748b" }}>Score</div>
+          <div style={{ fontSize: 28, fontWeight: 700, color: score >= 70 ? "#166534" : score >= 40 ? "#854d0e" : "#b91c1c" }}>{completedCount > 0 ? `${score}%` : "--"}</div>
+          <div style={{ fontSize: 12, color: "#475569" }}>Score</div>
         </div>
       </div>
 
@@ -239,12 +239,12 @@ export default function TrainingSimulator() {
               padding: "4px 10px", borderRadius: 12, fontSize: 11, cursor: "pointer",
               border: filterCategory === cat ? "1px solid #2563eb" : "1px solid #cbd5e1",
               background: filterCategory === cat ? "#dbeafe" : "#fff",
-              color: filterCategory === cat ? "#1d4ed8" : "#64748b", fontWeight: filterCategory === cat ? 600 : 400,
+              color: filterCategory === cat ? "#1d4ed8" : "#475569", fontWeight: filterCategory === cat ? 600 : 400,
             }}>{cat}</button>
           ))}
         </div>
         {completedCount > 0 && (
-          <button onClick={resetAll} style={{ padding: "4px 12px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 12, color: "#64748b" }}>Reset All</button>
+          <button onClick={resetAll} style={{ padding: "4px 12px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 12, color: "#475569" }}>Reset All</button>
         )}
       </div>
 
@@ -262,7 +262,7 @@ export default function TrainingSimulator() {
                 <span style={{ padding: "2px 8px", borderRadius: 10, fontSize: 10, fontWeight: 600, background: cm.bg, color: cm.color, border: `1px solid ${cm.border}`, whiteSpace: "nowrap" }}>{s.category}</span>
                 <span style={{ fontSize: 13, color: "#1e293b", flex: 1 }}>{s.situation.slice(0, 80)}...</span>
                 {answered && <span style={{ fontSize: 11, fontWeight: 600, color: gradeColor(grade) }}>{gradeLabel(grade)}</span>}
-                {!answered && <span style={{ fontSize: 11, color: "#94a3b8" }}>Not attempted</span>}
+                {!answered && <span style={{ fontSize: 11, color: "#475569" }}>Not attempted</span>}
               </button>
             );
           })}
@@ -276,12 +276,12 @@ export default function TrainingSimulator() {
           const cm = catMeta(s.category);
           return (
             <div>
-              <button onClick={() => setActiveScenario(null)} style={{ padding: "4px 12px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 12, color: "#64748b", marginBottom: 12 }}>Back to scenarios</button>
+              <button onClick={() => setActiveScenario(null)} style={{ padding: "4px 12px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 12, color: "#475569", marginBottom: 12 }}>Back to scenarios</button>
 
               <div style={{ padding: 16, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0", marginBottom: 16 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
                   <span style={{ padding: "2px 8px", borderRadius: 10, fontSize: 10, fontWeight: 600, background: cm.bg, color: cm.color, border: `1px solid ${cm.border}` }}>{s.category}</span>
-                  <span style={{ fontSize: 12, color: "#94a3b8" }}>Scenario {s.id} of {SCENARIOS.length}</span>
+                  <span style={{ fontSize: 12, color: "#475569" }}>Scenario {s.id} of {SCENARIOS.length}</span>
                 </div>
                 <p style={{ margin: 0, fontSize: 14, color: "#1e293b", lineHeight: 1.6 }}>{s.situation}</p>
               </div>
@@ -303,7 +303,7 @@ export default function TrainingSimulator() {
                     }}>
                       <span>{opt.text}</span>
                       {showGrade && isSelected && <span style={{ display: "block", marginTop: 4, fontSize: 11, fontWeight: 600, color: gradeColor(opt.grade) }}>{gradeLabel(opt.grade)}</span>}
-                      {showGrade && opt.grade === "correct" && !isSelected && <span style={{ display: "block", marginTop: 4, fontSize: 11, fontWeight: 600, color: "#16a34a" }}>Correct answer</span>}
+                      {showGrade && opt.grade === "correct" && !isSelected && <span style={{ display: "block", marginTop: 4, fontSize: 11, fontWeight: 600, color: "#166534" }}>Correct answer</span>}
                     </button>
                   );
                 })}
@@ -316,7 +316,7 @@ export default function TrainingSimulator() {
                     <p style={{ margin: 0, fontSize: 13, color: "#334155", lineHeight: 1.5 }}>{s.explanation}</p>
                   </div>
                   <div style={{ padding: 14, background: "#fef2f2", borderRadius: 8, border: "1px solid #fecaca" }}>
-                    <div style={{ fontSize: 13, fontWeight: 600, color: "#dc2626", marginBottom: 6 }}>What NOT To Do</div>
+                    <div style={{ fontSize: 13, fontWeight: 600, color: "#b91c1c", marginBottom: 6 }}>What NOT To Do</div>
                     <p style={{ margin: 0, fontSize: 13, color: "#7f1d1d", lineHeight: 1.5 }}>{s.whatNotToDo}</p>
                   </div>
                   <div style={{ display: "flex", gap: 8 }}>

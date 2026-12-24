@@ -188,7 +188,7 @@ export default function MediationPrep() {
     <div style={{ fontFamily: "system-ui, sans-serif", maxWidth: 700, margin: "0 auto", padding: 16 }}>
       <h2 style={{ margin: "0 0 4px", fontSize: 20, color: "#1e293b" }}>Prepare for Your Mediation</h2>
       <EducationalNotice />
-      <p style={{ margin: "0 0 16px", fontSize: 13, color: "#64748b" }}>This tool helps you get ready so you can make the most of your mediation time.</p>
+      <p style={{ margin: "0 0 16px", fontSize: 13, color: "#475569" }}>This tool helps you get ready so you can make the most of your mediation time.</p>
 
       {/* Step indicator */}
       <div style={{ display: "flex", gap: 4, marginBottom: 20, flexWrap: "wrap" }}>
@@ -199,7 +199,7 @@ export default function MediationPrep() {
               padding: "4px 12px", borderRadius: 12, fontSize: 12, cursor: "pointer",
               border: step === i ? "2px solid #2563eb" : "1px solid #e2e8f0",
               background: step === i ? "#dbeafe" : "#fff",
-              color: step === i ? "#1e40af" : "#64748b",
+              color: step === i ? "#1e40af" : "#475569",
               fontWeight: step === i ? 600 : 400,
             }}>{s.label}</button>
           );
@@ -249,7 +249,7 @@ export default function MediationPrep() {
         <div>
           <div style={cardStyle}>
             <h3 style={{ margin: "0 0 4px", fontSize: 16, color: "#0f172a" }}>What issues do you need to resolve?</h3>
-            <p style={{ margin: "0 0 12px", fontSize: 13, color: "#64748b" }}>Check everything that applies. This helps you and your mediator focus on what matters.</p>
+            <p style={{ margin: "0 0 12px", fontSize: 13, color: "#475569" }}>Check everything that applies. This helps you and your mediator focus on what matters.</p>
             {["Children", "Financial", "Other"].map((cat) => (
               <div key={cat} style={{ marginBottom: 12 }}>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "#475569", marginBottom: 6 }}>{cat}</div>
@@ -280,21 +280,21 @@ export default function MediationPrep() {
         <div>
           <div style={cardStyle}>
             <h3 style={{ margin: "0 0 4px", fontSize: 16, color: "#0f172a" }}>How important is each issue to you?</h3>
-            <p style={{ margin: "0 0 12px", fontSize: 13, color: "#64748b" }}>Knowing your priorities helps you focus on what matters most and find compromises on less critical items.</p>
+            <p style={{ margin: "0 0 12px", fontSize: 13, color: "#475569" }}>Knowing your priorities helps you focus on what matters most and find compromises on less critical items.</p>
             {ISSUES.filter((i) => selectedIssues.has(i.id)).map((issue) => (
               <div key={issue.id} style={{ padding: "8px 0", borderBottom: "1px solid #f1f5f9" }}>
                 <div style={{ fontSize: 14, fontWeight: 500, color: "#1e293b", marginBottom: 4 }}>{issue.label}</div>
                 <div style={{ display: "flex", gap: 6 }} role="radiogroup" aria-label={"Priority for " + issue.label}>
                   {[
-                    ["must-have", "Must-Have", "#dc2626"],
-                    ["important", "Important", "#ca8a04"],
-                    ["flexible", "Flexible", "#16a34a"],
+                    ["must-have", "Must-Have", "#b91c1c"],
+                    ["important", "Important", "#854d0e"],
+                    ["flexible", "Flexible", "#166534"],
                   ].map(([val, label, color]) => (
                     <button key={val} onClick={() => setPriority(issue.id, val)} role="radio" aria-checked={priorities[issue.id] === val} style={{
                       padding: "3px 12px", borderRadius: 4, fontSize: 12, cursor: "pointer",
                       border: priorities[issue.id] === val ? "2px solid " + color : "1px solid #cbd5e1",
                       background: priorities[issue.id] === val ? color + "15" : "#fff",
-                      color: priorities[issue.id] === val ? color : "#64748b",
+                      color: priorities[issue.id] === val ? color : "#475569",
                       fontWeight: priorities[issue.id] === val ? 600 : 400,
                     }}>{label}</button>
                   ))}
@@ -317,7 +317,7 @@ export default function MediationPrep() {
         <div>
           <div style={cardStyle}>
             <h3 style={{ margin: "0 0 4px", fontSize: 16, color: "#0f172a" }}>Think About Your Children's Needs</h3>
-            <p style={{ margin: "0 0 12px", fontSize: 13, color: "#64748b" }}>Reflecting on these questions before mediation helps you advocate for your children's best interests.</p>
+            <p style={{ margin: "0 0 12px", fontSize: 13, color: "#475569" }}>Reflecting on these questions before mediation helps you advocate for your children's best interests.</p>
             {CHILDREN_QUESTIONS.map((q) => (
               <div key={q.id} style={{ marginBottom: 12 }}>
                 <label htmlFor={"child-" + q.id} style={{ display: "block", fontSize: 14, fontWeight: 500, color: "#1e293b", marginBottom: 4 }}>{q.label}</label>
@@ -340,8 +340,8 @@ export default function MediationPrep() {
         <div>
           <div style={cardStyle}>
             <h3 style={{ margin: "0 0 4px", fontSize: 16, color: "#0f172a" }}>Documents to Gather</h3>
-            <p style={{ margin: "0 0 12px", fontSize: 13, color: "#64748b" }}>Based on your issues, here's what to bring. Check off items as you gather them. Missing documents are the #1 reason sessions run long.</p>
-            {relevantDocs.length === 0 && <p style={{ color: "#94a3b8", fontSize: 14 }}>Go back and select your issues to see relevant documents.</p>}
+            <p style={{ margin: "0 0 12px", fontSize: 13, color: "#475569" }}>Based on your issues, here's what to bring. Check off items as you gather them. Missing documents are the #1 reason sessions run long.</p>
+            {relevantDocs.length === 0 && <p style={{ color: "#475569", fontSize: 14 }}>Go back and select your issues to see relevant documents.</p>}
             {["Legal", "Income", "Assets", "Debts", "Insurance", "Business", "Budget", "Children"].filter((cat) => relevantDocs.some((d) => d.category === cat)).map((cat) => {
               const docs = relevantDocs.filter((d) => d.category === cat);
               return (
@@ -375,7 +375,7 @@ export default function MediationPrep() {
         <div>
           <div style={cardStyle}>
             <h3 style={{ margin: "0 0 4px", fontSize: 16, color: "#0f172a" }}>Questions for Your Mediator</h3>
-            <p style={{ margin: "0 0 12px", fontSize: 13, color: "#64748b" }}>Write down anything you want to ask or clarify before or during mediation. No question is too small.</p>
+            <p style={{ margin: "0 0 12px", fontSize: 13, color: "#475569" }}>Write down anything you want to ask or clarify before or during mediation. No question is too small.</p>
             <textarea value={questions} onChange={(e) => setQuestions(e.target.value)} placeholder={"Examples:\n- How long will mediation take?\n- Can I bring my attorney?\n- What if we can't agree on something?\n- How is the parenting schedule enforced?\n- What happens after we reach an agreement?"} aria-label="Your questions for the mediator" style={{ width: "100%", padding: 12, border: "1px solid #cbd5e1", borderRadius: 6, fontSize: 14, resize: "vertical", minHeight: 150, fontFamily: "inherit", boxSizing: "border-box", lineHeight: 1.6 }} />
           </div>
           <div style={{ display: "flex", justifyContent: "space-between" }}>
@@ -388,10 +388,10 @@ export default function MediationPrep() {
       {/* Step 6: Summary */}
       {step === 6 && (
         <div>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
             <h3 style={{ margin: 0, fontSize: 18, color: "#0f172a" }}>Your Preparation Summary</h3>
             <div style={{ display: "flex", gap: 8 }}>
-              <button onClick={exportPrep} style={{ ...btnPrimary, background: "#16a34a" }} aria-label="Download preparation summary">Download</button>
+              <button onClick={exportPrep} style={{ ...btnPrimary, background: "#15803d" }} aria-label="Download preparation summary">Download</button>
               <button onClick={clearAll} style={{ ...btnSecondary, fontSize: 12 }}>Start Over</button>
             </div>
           </div>
@@ -400,7 +400,7 @@ export default function MediationPrep() {
             <h4 style={{ margin: "0 0 8px", fontSize: 15, color: "#0f172a" }}>Issues & Priorities</h4>
             {ISSUES.filter((i) => selectedIssues.has(i.id)).map((i) => {
               const p = priorities[i.id];
-              const pColor = p === "must-have" ? "#dc2626" : p === "important" ? "#ca8a04" : p === "flexible" ? "#16a34a" : "#94a3b8";
+              const pColor = p === "must-have" ? "#b91c1c" : p === "important" ? "#854d0e" : p === "flexible" ? "#166534" : "#475569";
               return (
                 <div key={i.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "4px 0", fontSize: 14 }}>
                   <span style={{ color: "#1e293b" }}>{i.label}</span>
@@ -408,7 +408,7 @@ export default function MediationPrep() {
                 </div>
               );
             })}
-            {selectedIssues.size === 0 && <p style={{ color: "#94a3b8", fontSize: 13 }}>No issues selected.</p>}
+            {selectedIssues.size === 0 && <p style={{ color: "#475569", fontSize: 13 }}>No issues selected.</p>}
           </div>
 
           {hasChildIssues && Object.values(childrenNotes).some((v) => v) && (
@@ -416,7 +416,7 @@ export default function MediationPrep() {
               <h4 style={{ margin: "0 0 8px", fontSize: 15, color: "#0f172a" }}>Children's Needs Notes</h4>
               {CHILDREN_QUESTIONS.filter((q) => childrenNotes[q.id]).map((q) => (
                 <div key={q.id} style={{ marginBottom: 8 }}>
-                  <div style={{ fontSize: 12, color: "#64748b" }}>{q.label}</div>
+                  <div style={{ fontSize: 12, color: "#475569" }}>{q.label}</div>
                   <div style={{ fontSize: 14, color: "#1e293b" }}>{childrenNotes[q.id]}</div>
                 </div>
               ))}
@@ -426,7 +426,7 @@ export default function MediationPrep() {
           <div style={cardStyle}>
             <h4 style={{ margin: "0 0 8px", fontSize: 15, color: "#0f172a" }}>Document Checklist ({checkedDocs.size}/{relevantDocs.length} gathered)</h4>
             {relevantDocs.map((d) => (
-              <div key={d.id} style={{ fontSize: 13, padding: "2px 0", color: checkedDocs.has(d.id) ? "#166534" : "#dc2626" }}>
+              <div key={d.id} style={{ fontSize: 13, padding: "2px 0", color: checkedDocs.has(d.id) ? "#166534" : "#b91c1c" }}>
                 {checkedDocs.has(d.id) ? "[x]" : "[ ]"} {d.label}
               </div>
             ))}

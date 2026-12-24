@@ -238,7 +238,7 @@ export default function FinancialDisclosure() {
     <div style={{ fontFamily: "system-ui, sans-serif", maxWidth: 700, margin: "0 auto", padding: 16 }}>
       <h2 style={{ margin: "0 0 4px", fontSize: 20, color: "#1e293b" }}>Financial Disclosure Worksheet</h2>
       <EducationalNotice />
-      <p style={{ margin: "0 0 16px", fontSize: 13, color: "#64748b" }}>Organize your finances before mediation. Complete disclosure saves sessions and money.</p>
+      <p style={{ margin: "0 0 16px", fontSize: 13, color: "#475569" }}>Organize your finances before mediation. Complete disclosure saves sessions and money.</p>
 
       <div style={{ display: "flex", gap: 4, marginBottom: 20, flexWrap: "wrap" }}>
         {SECTIONS.map((s, i) => (
@@ -246,20 +246,20 @@ export default function FinancialDisclosure() {
             padding: "4px 12px", borderRadius: 12, fontSize: 12, cursor: "pointer",
             border: section === i ? "2px solid #2563eb" : "1px solid #e2e8f0",
             background: section === i ? "#dbeafe" : "#fff",
-            color: section === i ? "#1e40af" : "#64748b",
+            color: section === i ? "#1e40af" : "#475569",
             fontWeight: section === i ? 600 : 400,
           }}>{s.label}</button>
         ))}
       </div>
 
       {/* At-a-glance bar */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 8, marginBottom: 16 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(max(110px, 22%), 1fr))", gap: 8, marginBottom: 16 }}>
         <div style={{ textAlign: "center", padding: 10, background: "#f0fdf4", borderRadius: 8, border: "1px solid #bbf7d0" }}>
-          <div style={{ fontSize: 16, fontWeight: 700, color: "#16a34a" }}>{fmt(totalIncome)}</div>
+          <div style={{ fontSize: 16, fontWeight: 700, color: "#166534" }}>{fmt(totalIncome)}</div>
           <div style={{ fontSize: 11, color: "#166534" }}>Monthly Income</div>
         </div>
         <div style={{ textAlign: "center", padding: 10, background: "#fef2f2", borderRadius: 8, border: "1px solid #fecaca" }}>
-          <div style={{ fontSize: 16, fontWeight: 700, color: "#dc2626" }}>{fmt(totalExpenses)}</div>
+          <div style={{ fontSize: 16, fontWeight: 700, color: "#b91c1c" }}>{fmt(totalExpenses)}</div>
           <div style={{ fontSize: 11, color: "#991b1b" }}>Monthly Expenses</div>
         </div>
         <div style={{ textAlign: "center", padding: 10, background: totalAssets > 0 ? "#eff6ff" : "#f8fafc", borderRadius: 8, border: "1px solid #bfdbfe" }}>
@@ -267,7 +267,7 @@ export default function FinancialDisclosure() {
           <div style={{ fontSize: 11, color: "#1e40af" }}>Assets</div>
         </div>
         <div style={{ textAlign: "center", padding: 10, background: "#fefce8", borderRadius: 8, border: "1px solid #fde68a" }}>
-          <div style={{ fontSize: 16, fontWeight: 700, color: "#ca8a04" }}>{fmt(totalDebts)}</div>
+          <div style={{ fontSize: 16, fontWeight: 700, color: "#854d0e" }}>{fmt(totalDebts)}</div>
           <div style={{ fontSize: 11, color: "#854d0e" }}>Debts</div>
         </div>
       </div>
@@ -277,7 +277,7 @@ export default function FinancialDisclosure() {
         <div>
           <div style={cardStyle}>
             <h3 style={{ margin: "0 0 12px", fontSize: 16, color: "#0f172a" }}>Monthly Income</h3>
-            <p style={{ margin: "0 0 12px", fontSize: 13, color: "#64748b" }}>Enter gross (before-tax) monthly amounts. Use average for irregular income.</p>
+            <p style={{ margin: "0 0 12px", fontSize: 13, color: "#475569" }}>Enter gross (before-tax) monthly amounts. Use average for irregular income.</p>
             {INCOME_FIELDS.map((f) => (
               <div key={f.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "6px 0", borderBottom: "1px solid #f1f5f9" }}>
                 <label htmlFor={"inc-" + f.id} style={{ fontSize: 14, color: "#1e293b" }}>{f.label}</label>
@@ -317,7 +317,7 @@ export default function FinancialDisclosure() {
           })}
           <div style={{ display: "flex", justifyContent: "space-between", padding: 12, background: monthlyBalance >= 0 ? "#f0fdf4" : "#fef2f2", borderRadius: 8, marginBottom: 16, fontWeight: 700 }}>
             <span style={{ color: "#0f172a" }}>Monthly Balance (Income - Expenses)</span>
-            <span style={{ color: monthlyBalance >= 0 ? "#16a34a" : "#dc2626" }}>{fmt(monthlyBalance)} {monthlyBalance >= 0 ? "(surplus)" : "(deficit)"}</span>
+            <span style={{ color: monthlyBalance >= 0 ? "#166534" : "#b91c1c" }}>{fmt(monthlyBalance)} {monthlyBalance >= 0 ? "(surplus)" : "(deficit)"}</span>
           </div>
           <div style={{ display: "flex", justifyContent: "space-between" }}>
             <button onClick={() => setSection(0)} style={btnSecondary}>Back</button>
@@ -331,12 +331,12 @@ export default function FinancialDisclosure() {
         <div>
           <div style={cardStyle}>
             <h3 style={{ margin: "0 0 4px", fontSize: 16, color: "#0f172a" }}>Assets</h3>
-            <p style={{ margin: "0 0 12px", fontSize: 13, color: "#64748b" }}>Enter current estimated values. Include both marital and separate property — your mediator can help sort out what's what.</p>
+            <p style={{ margin: "0 0 12px", fontSize: 13, color: "#475569" }}>Enter current estimated values. Include both marital and separate property — your mediator can help sort out what's what.</p>
             {["Real Estate", "Bank Accounts", "Retirement", "Investments", "Personal Property", "Business", "Other"].filter((cat) => ASSET_CATEGORIES.some((a) => a.category === cat)).map((cat) => {
               const items = ASSET_CATEGORIES.filter((a) => a.category === cat);
               return (
                 <div key={cat} style={{ marginBottom: 12 }}>
-                  <div style={{ fontSize: 12, fontWeight: 600, color: "#64748b", marginBottom: 4 }}>{cat}</div>
+                  <div style={{ fontSize: 12, fontWeight: 600, color: "#475569", marginBottom: 4 }}>{cat}</div>
                   {items.map((a) => (
                     <div key={a.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "5px 0", borderBottom: "1px solid #f1f5f9" }}>
                       <label htmlFor={"asset-" + a.id} style={{ fontSize: 14, color: "#1e293b" }}>{a.label}</label>
@@ -363,12 +363,12 @@ export default function FinancialDisclosure() {
         <div>
           <div style={cardStyle}>
             <h3 style={{ margin: "0 0 4px", fontSize: 16, color: "#0f172a" }}>Debts & Liabilities</h3>
-            <p style={{ margin: "0 0 12px", fontSize: 13, color: "#64748b" }}>Enter current balances owed.</p>
+            <p style={{ margin: "0 0 12px", fontSize: 13, color: "#475569" }}>Enter current balances owed.</p>
             {["Secured", "Unsecured"].map((cat) => {
               const items = DEBT_ITEMS.filter((d) => d.category === cat);
               return (
                 <div key={cat} style={{ marginBottom: 12 }}>
-                  <div style={{ fontSize: 12, fontWeight: 600, color: "#64748b", marginBottom: 4 }}>{cat} Debt</div>
+                  <div style={{ fontSize: 12, fontWeight: 600, color: "#475569", marginBottom: 4 }}>{cat} Debt</div>
                   {items.map((d) => (
                     <div key={d.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "5px 0", borderBottom: "1px solid #f1f5f9" }}>
                       <label htmlFor={"debt-" + d.id} style={{ fontSize: 14, color: "#1e293b" }}>{d.label}</label>
@@ -393,29 +393,29 @@ export default function FinancialDisclosure() {
       {/* Section 4: Summary */}
       {section === 4 && (
         <div>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
             <h3 style={{ margin: 0, fontSize: 18, color: "#0f172a" }}>Financial Summary</h3>
             <div style={{ display: "flex", gap: 8 }}>
-              <button onClick={exportReport} style={{ ...btnPrimary, background: "#16a34a" }} aria-label="Download financial summary">Download</button>
+              <button onClick={exportReport} style={{ ...btnPrimary, background: "#15803d" }} aria-label="Download financial summary">Download</button>
               <button onClick={clearAll} style={{ ...btnSecondary, fontSize: 12 }}>Start Over</button>
             </div>
           </div>
 
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 16 }}>
             <div style={{ padding: 16, background: "#f0fdf4", borderRadius: 8, border: "1px solid #bbf7d0" }}>
-              <div style={{ fontSize: 22, fontWeight: 700, color: "#16a34a" }}>{fmt(totalIncome)}</div>
+              <div style={{ fontSize: 22, fontWeight: 700, color: "#166534" }}>{fmt(totalIncome)}</div>
               <div style={{ fontSize: 12, color: "#166534" }}>Monthly Income</div>
             </div>
             <div style={{ padding: 16, background: "#fef2f2", borderRadius: 8, border: "1px solid #fecaca" }}>
-              <div style={{ fontSize: 22, fontWeight: 700, color: "#dc2626" }}>{fmt(totalExpenses)}</div>
+              <div style={{ fontSize: 22, fontWeight: 700, color: "#b91c1c" }}>{fmt(totalExpenses)}</div>
               <div style={{ fontSize: 12, color: "#991b1b" }}>Monthly Expenses</div>
             </div>
             <div style={{ padding: 16, background: monthlyBalance >= 0 ? "#f0fdf4" : "#fef2f2", borderRadius: 8, border: "1px solid " + (monthlyBalance >= 0 ? "#bbf7d0" : "#fecaca") }}>
-              <div style={{ fontSize: 22, fontWeight: 700, color: monthlyBalance >= 0 ? "#16a34a" : "#dc2626" }}>{fmt(monthlyBalance)}</div>
+              <div style={{ fontSize: 22, fontWeight: 700, color: monthlyBalance >= 0 ? "#166534" : "#b91c1c" }}>{fmt(monthlyBalance)}</div>
               <div style={{ fontSize: 12, color: monthlyBalance >= 0 ? "#166534" : "#991b1b" }}>Monthly Balance {monthlyBalance >= 0 ? "(surplus)" : "(deficit)"}</div>
             </div>
             <div style={{ padding: 16, background: netWorth >= 0 ? "#eff6ff" : "#fef2f2", borderRadius: 8, border: "1px solid " + (netWorth >= 0 ? "#bfdbfe" : "#fecaca") }}>
-              <div style={{ fontSize: 22, fontWeight: 700, color: netWorth >= 0 ? "#1d4ed8" : "#dc2626" }}>{fmt(netWorth)}</div>
+              <div style={{ fontSize: 22, fontWeight: 700, color: netWorth >= 0 ? "#1d4ed8" : "#b91c1c" }}>{fmt(netWorth)}</div>
               <div style={{ fontSize: 12, color: netWorth >= 0 ? "#1e40af" : "#991b1b" }}>Net Worth {netWorth >= 0 ? "(positive)" : "(negative)"}</div>
             </div>
           </div>

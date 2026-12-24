@@ -220,7 +220,7 @@ export default function ComplianceDashboard() {
     return { answered, total: section.items.length };
   };
 
-  const scoreColor = (s) => (s >= 90 ? "#16a34a" : s >= 70 ? "#ca8a04" : "#dc2626");
+  const scoreColor = (s) => (s >= 90 ? "#166534" : s >= 70 ? "#854d0e" : "#b91c1c");
   const scoreLabel = (s) => (s >= 90 ? "Strong" : s >= 70 ? "Needs attention" : "Action required");
 
   const getGaps = () => {
@@ -286,27 +286,27 @@ export default function ComplianceDashboard() {
     const partialGaps = gaps.filter((g) => g.status === "partial");
     return (
       <div style={{ fontFamily: "system-ui, sans-serif", maxWidth: 700, margin: "0 auto", padding: 16 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
           <h2 style={{ margin: 0, fontSize: 20, color: "#1e293b" }}>Compliance Results</h2>
           <div style={{ display: "flex", gap: 8 }}>
             <button onClick={() => setShowResults(false)} style={{ padding: "6px 14px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 13 }}>Back to Audit</button>
-            <button onClick={exportReport} style={{ padding: "6px 14px", borderRadius: 6, border: "none", background: "#16a34a", color: "#fff", cursor: "pointer", fontSize: 13 }} aria-label="Download compliance report">
+            <button onClick={exportReport} style={{ padding: "6px 14px", borderRadius: 6, border: "none", background: "#15803d", color: "#fff", cursor: "pointer", fontSize: 13 }}>
               Download Report
             </button>
           </div>
         </div>
         <EducationalNotice />
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 12, marginBottom: 20 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(max(110px, 22%), 1fr))", gap: 12, marginBottom: 20 }}>
           <div style={{ textAlign: "center", padding: 16, background: "#f0fdf4", borderRadius: 8, border: "1px solid #bbf7d0" }} role="status">
             <div style={{ fontSize: 32, fontWeight: 700, color: scoreColor(score) }}>{score}%</div>
             <div style={{ fontSize: 12, color: scoreColor(score), fontWeight: 600 }}>{scoreLabel(score)}</div>
           </div>
           <div style={{ textAlign: "center", padding: 16, background: "#fef2f2", borderRadius: 8, border: "1px solid #fecaca" }} role="status">
-            <div style={{ fontSize: 32, fontWeight: 700, color: "#dc2626" }}>{noGaps.length}</div>
+            <div style={{ fontSize: 32, fontWeight: 700, color: "#b91c1c" }}>{noGaps.length}</div>
             <div style={{ fontSize: 12, color: "#991b1b" }}>Non-compliant</div>
           </div>
           <div style={{ textAlign: "center", padding: 16, background: "#fefce8", borderRadius: 8, border: "1px solid #fde68a" }} role="status">
-            <div style={{ fontSize: 32, fontWeight: 700, color: "#ca8a04" }}>{partialGaps.length}</div>
+            <div style={{ fontSize: 32, fontWeight: 700, color: "#854d0e" }}>{partialGaps.length}</div>
             <div style={{ fontSize: 12, color: "#854d0e" }}>Partial</div>
           </div>
           <div style={{ textAlign: "center", padding: 16, background: "#eff6ff", borderRadius: 8, border: "1px solid #bfdbfe" }} role="status">
@@ -322,9 +322,9 @@ export default function ComplianceDashboard() {
             <div key={sIdx} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "8px 12px", marginBottom: 4, background: "#f8fafc", borderRadius: 6 }}>
               <span style={{ fontSize: 14 }}>
                 {section.title}{" "}
-                <span style={{ fontSize: 11, color: "#94a3b8" }}>({section.level} · {prog.answered}/{prog.total})</span>
+                <span style={{ fontSize: 11, color: "#475569" }}>({section.level} · {prog.answered}/{prog.total})</span>
               </span>
-              <span style={{ fontSize: 14, fontWeight: 600, color: s !== null ? scoreColor(s) : "#94a3b8" }}>
+              <span style={{ fontSize: 14, fontWeight: 600, color: s !== null ? scoreColor(s) : "#475569" }}>
                 {s !== null ? `${s}% — ${scoreLabel(s)}` : "Not assessed"}
               </span>
             </div>
@@ -332,22 +332,22 @@ export default function ComplianceDashboard() {
         })}
         {noGaps.length > 0 && (
           <>
-            <h3 style={{ fontSize: 16, color: "#dc2626", marginTop: 20, marginBottom: 8 }}>Non-Compliant — Immediate Action Required</h3>
+            <h3 style={{ fontSize: 16, color: "#b91c1c", marginTop: 20, marginBottom: 8 }}>Non-Compliant — Immediate Action Required</h3>
             {noGaps.map((g) => (
               <div key={`no-${g.section}-${g.item.slice(0, 30)}`} style={{ padding: 12, marginBottom: 8, background: "#fef2f2", borderRadius: 8, borderLeft: "4px solid #dc2626" }}>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "#0f172a" }}>{g.item}</div>
-                <div style={{ fontSize: 12, color: "#64748b", marginTop: 2 }}>{g.section} · {g.standard} · {g.level}</div>
+                <div style={{ fontSize: 12, color: "#475569", marginTop: 2 }}>{g.section} · {g.standard} · {g.level}</div>
               </div>
             ))}
           </>
         )}
         {partialGaps.length > 0 && (
           <>
-            <h3 style={{ fontSize: 16, color: "#ca8a04", marginTop: 20, marginBottom: 8 }}>Partially Compliant — Improvement Needed</h3>
+            <h3 style={{ fontSize: 16, color: "#854d0e", marginTop: 20, marginBottom: 8 }}>Partially Compliant — Improvement Needed</h3>
             {partialGaps.map((g) => (
               <div key={`partial-${g.section}-${g.item.slice(0, 30)}`} style={{ padding: 12, marginBottom: 8, background: "#fffbeb", borderRadius: 8, borderLeft: "4px solid #ca8a04" }}>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "#0f172a" }}>{g.item}</div>
-                <div style={{ fontSize: 12, color: "#64748b", marginTop: 2 }}>{g.section} · {g.standard} · {g.level}</div>
+                <div style={{ fontSize: 12, color: "#475569", marginTop: 2 }}>{g.section} · {g.standard} · {g.level}</div>
               </div>
             ))}
           </>
@@ -369,7 +369,7 @@ export default function ComplianceDashboard() {
       <div style={{ marginBottom: 16 }}>
         <h2 style={{ margin: "0 0 4px", fontSize: 20, color: "#1e293b" }}>Ethics & Compliance Self-Audit</h2>
         <EducationalNotice />
-        <p style={{ margin: 0, fontSize: 13, color: "#64748b" }}>Based on 2025 AFCC/ABA Model Standards, 2005 ABA/AAA/ACR Model Standards of Conduct, & NCTDR/ICODR ODR Standards</p>
+        <p style={{ margin: 0, fontSize: 13, color: "#475569" }}>Based on 2025 AFCC/ABA Model Standards, 2005 ABA/AAA/ACR Model Standards of Conduct, & NCTDR/ICODR ODR Standards</p>
       </div>
 
       {/* Progress bar */}
@@ -378,7 +378,7 @@ export default function ComplianceDashboard() {
           <span style={{ fontSize: 13, color: "#475569" }}>Progress: {answeredItems}/{totalItems} items ({progressPct}%)</span>
           <div style={{ display: "flex", gap: 8 }}>
             {answeredItems > 0 && (
-              <button onClick={clearAll} style={{ padding: "4px 10px", borderRadius: 4, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 11, color: "#64748b" }} aria-label="Clear all responses">
+              <button onClick={clearAll} style={{ padding: "4px 10px", borderRadius: 4, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 11, color: "#475569" }} aria-label="Clear all responses">
                 Clear all
               </button>
             )}
@@ -390,7 +390,7 @@ export default function ComplianceDashboard() {
       </div>
 
       <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 12 }}>
-        <button onClick={() => setShowResults(true)} disabled={answeredItems === 0} style={{ padding: "6px 14px", borderRadius: 6, border: "none", background: answeredItems > 0 ? "#2563eb" : "#94a3b8", color: "#fff", cursor: answeredItems > 0 ? "pointer" : "default", fontSize: 13 }} aria-label="View compliance results">
+        <button onClick={() => setShowResults(true)} disabled={answeredItems === 0} style={{ padding: "6px 14px", borderRadius: 6, border: "none", background: answeredItems > 0 ? "#2563eb" : "#94a3b8", color: "#fff", cursor: answeredItems > 0 ? "pointer" : "default", fontSize: 13 }}>
           View Results
         </button>
       </div>
@@ -402,9 +402,9 @@ export default function ComplianceDashboard() {
             <div style={{ padding: "10px 14px", background: "#f8fafc", borderBottom: "1px solid #e2e8f0", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <div>
                 <div style={{ fontSize: 15, fontWeight: 600, color: "#0f172a" }}>{section.title}</div>
-                <div style={{ fontSize: 12, color: "#64748b" }}>{section.standard} · Level: {section.level}</div>
+                <div style={{ fontSize: 12, color: "#475569" }}>{section.standard} · Level: {section.level}</div>
               </div>
-              <span style={{ fontSize: 12, color: prog.answered === prog.total ? "#16a34a" : "#94a3b8", fontWeight: prog.answered === prog.total ? 600 : 400 }}>
+              <span style={{ fontSize: 12, color: prog.answered === prog.total ? "#166534" : "#475569", fontWeight: prog.answered === prog.total ? 600 : 400 }}>
                 {prog.answered}/{prog.total}
               </span>
             </div>
@@ -416,15 +416,15 @@ export default function ComplianceDashboard() {
                     <div style={{ fontSize: 14, color: "#1e293b", marginBottom: 6 }}>{item}</div>
                     <div style={{ display: "flex", gap: 6 }} role="radiogroup" aria-label={`Compliance for: ${item}`}>
                       {[
-                        ["yes", "Yes — Compliant", "#16a34a"],
-                        ["partial", "Partial", "#ca8a04"],
-                        ["no", "No — Non-compliant", "#dc2626"],
+                        ["yes", "Yes — Compliant", "#166534"],
+                        ["partial", "Partial", "#854d0e"],
+                        ["no", "No — Non-compliant", "#b91c1c"],
                       ].map(([val, label, color]) => (
                         <button key={val} onClick={() => setResponse(sIdx, iIdx, val)} role="radio" aria-checked={r === val} aria-label={label} style={{
                           padding: "4px 12px", borderRadius: 4, fontSize: 12, cursor: "pointer",
                           border: r === val ? `2px solid ${color}` : "1px solid #cbd5e1",
                           background: r === val ? `${color}15` : "#fff",
-                          color: r === val ? color : "#64748b", fontWeight: r === val ? 600 : 400,
+                          color: r === val ? color : "#475569", fontWeight: r === val ? 600 : 400,
                         }}>{val === "yes" ? "Yes" : val === "partial" ? "Partial" : "No"}</button>
                       ))}
                     </div>

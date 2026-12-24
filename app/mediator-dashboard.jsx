@@ -94,15 +94,15 @@ export default function MediatorDashboard() {
         <button onClick={() => setActivePhase(null)} style={{ padding: "6px 14px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 13, marginBottom: 16 }}>Back to Dashboard</button>
         <h2 style={{ margin: "0 0 4px", fontSize: 20, color: "#1e293b" }}>{phase.label}</h2>
         <EducationalNotice />
-        <p style={{ margin: "0 0 16px", fontSize: 13, color: "#64748b" }}>{phase.desc}</p>
+        <p style={{ margin: "0 0 16px", fontSize: 13, color: "#475569" }}>{phase.desc}</p>
 
         <h3 style={{ fontSize: 15, color: "#0f172a", marginBottom: 8 }}>Tools</h3>
         <div style={{ display: "grid", gap: 8, marginBottom: 20 }}>
           {phase.tools.map((t) => (
-            <div key={t.app} style={{ ...cardStyle, cursor: "pointer", borderLeft: "4px solid #2563eb" }}>
+            <div key={t.app} style={{ ...cardStyle, borderLeft: "4px solid #2563eb" }}>
               <div style={{ fontSize: 14, fontWeight: 600, color: "#1e293b" }}>{t.name}</div>
-              <div style={{ fontSize: 12, color: "#64748b" }}>{t.desc}</div>
-              <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 4 }}>app/{t.app}.jsx</div>
+              <div style={{ fontSize: 12, color: "#475569" }}>{t.desc}</div>
+              <div style={{ fontSize: 11, color: "#475569", marginTop: 4 }}>app/{t.app}.jsx</div>
             </div>
           ))}
         </div>
@@ -145,10 +145,10 @@ export default function MediatorDashboard() {
     <div style={{ fontFamily: "system-ui, sans-serif", maxWidth: 700, margin: "0 auto", padding: 16 }}>
       <h2 style={{ margin: "0 0 4px", fontSize: 20, color: "#1e293b" }}>Mediator Dashboard</h2>
       <EducationalNotice />
-      <p style={{ margin: "0 0 16px", fontSize: 13, color: "#64748b" }}>Your practice hub — tools, templates, and references organized by workflow phase.</p>
+      <p style={{ margin: "0 0 16px", fontSize: 13, color: "#475569" }}>Your practice hub — tools, templates, and references organized by workflow phase.</p>
 
       {/* Quick Actions */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 8, marginBottom: 20 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(max(110px, 22%), 1fr))", gap: 8, marginBottom: 20 }}>
         {QUICK_ACTIONS.map((a) => (
           <button key={a.label} onClick={() => setActivePhase(a.phase)} style={{
             padding: "14px 8px", borderRadius: 8, border: "1px solid #e2e8f0", background: "#fff", cursor: "pointer", textAlign: "center",
@@ -160,8 +160,8 @@ export default function MediatorDashboard() {
       </div>
 
       {/* New Case */}
-      <div style={{ ...cardStyle, marginBottom: 16, display: "flex", gap: 8, alignItems: "center" }}>
-        <input value={caseLabel} onChange={(e) => setCaseLabel(e.target.value)} placeholder="Case label (e.g., Smith v. Smith)" onKeyDown={(e) => e.key === "Enter" && addRecentCase()} aria-label="New case label" style={{ flex: 1, padding: 8, border: "1px solid #cbd5e1", borderRadius: 6, fontSize: 13 }} />
+      <div style={{ ...cardStyle, marginBottom: 16, display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
+        <input value={caseLabel} onChange={(e) => setCaseLabel(e.target.value)} placeholder="Case label (e.g., Smith v. Smith)" onKeyDown={(e) => e.key === "Enter" && addRecentCase()} aria-label="New case label" style={{ flex: "1 1 160px", minWidth: 0, padding: 8, border: "1px solid #cbd5e1", borderRadius: 6, fontSize: 13 }} />
         <button onClick={addRecentCase} disabled={!caseLabel.trim()} style={{ padding: "8px 16px", borderRadius: 6, border: "none", background: caseLabel.trim() ? "#2563eb" : "#94a3b8", color: "#fff", cursor: caseLabel.trim() ? "pointer" : "default", fontSize: 13, whiteSpace: "nowrap" }}>New Case</button>
       </div>
 
@@ -173,11 +173,11 @@ export default function MediatorDashboard() {
             <div key={`${c.label}-${c.date}-${i}`} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "8px 12px", marginBottom: 4, background: "#fff", borderRadius: 6, border: "1px solid #e2e8f0" }}>
               <div>
                 <span style={{ fontSize: 14, fontWeight: 500, color: "#1e293b" }}>{c.label}</span>
-                <span style={{ fontSize: 12, color: "#94a3b8", marginLeft: 8 }}>{c.date}</span>
+                <span style={{ fontSize: 12, color: "#475569", marginLeft: 8 }}>{c.date}</span>
               </div>
               <div style={{ display: "flex", gap: 4 }}>
                 <button onClick={() => setActivePhase(c.phase)} style={{ padding: "3px 10px", borderRadius: 4, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 11, color: "#475569" }}>Open</button>
-                <button onClick={() => removeCase(i)} style={{ background: "none", border: "none", color: "#94a3b8", cursor: "pointer", fontSize: 14 }} aria-label={`Remove ${c.label}`}>x</button>
+                <button onClick={() => removeCase(i)} style={{ background: "none", border: "none", color: "#475569", cursor: "pointer", fontSize: 14 }} aria-label={`Remove ${c.label}`}>x</button>
               </div>
             </div>
           ))}
@@ -194,16 +194,16 @@ export default function MediatorDashboard() {
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <div>
               <div style={{ fontSize: 15, fontWeight: 600, color: "#1e293b" }}>{phase.label}</div>
-              <div style={{ fontSize: 12, color: "#64748b", marginTop: 2 }}>{phase.desc}</div>
+              <div style={{ fontSize: 12, color: "#475569", marginTop: 2 }}>{phase.desc}</div>
             </div>
-            <div style={{ fontSize: 12, color: "#94a3b8" }}>{phase.tools.length} tools · {phase.templates.length} templates</div>
+            <div style={{ fontSize: 12, color: "#475569" }}>{phase.tools.length} tools · {phase.templates.length} templates</div>
           </div>
         </button>
       ))}
 
       <div style={{ marginTop: 16, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
         <div style={{ padding: 12, background: "#f0fdf4", borderRadius: 8, border: "1px solid #bbf7d0", textAlign: "center" }}>
-          <div style={{ fontSize: 24, fontWeight: 700, color: "#16a34a" }}>11</div>
+          <div style={{ fontSize: 24, fontWeight: 700, color: "#166534" }}>11</div>
           <div style={{ fontSize: 12, color: "#166534" }}>Interactive Tools</div>
         </div>
         <div style={{ padding: 12, background: "#eff6ff", borderRadius: 8, border: "1px solid #bfdbfe", textAlign: "center" }}>
@@ -211,7 +211,7 @@ export default function MediatorDashboard() {
           <div style={{ fontSize: 12, color: "#1e40af" }}>Practice Templates</div>
         </div>
         <div style={{ padding: 12, background: "#fefce8", borderRadius: 8, border: "1px solid #fde68a", textAlign: "center" }}>
-          <div style={{ fontSize: 24, fontWeight: 700, color: "#ca8a04" }}>25</div>
+          <div style={{ fontSize: 24, fontWeight: 700, color: "#854d0e" }}>25</div>
           <div style={{ fontSize: 12, color: "#854d0e" }}>Practice Scenarios</div>
         </div>
         <div style={{ padding: 12, background: "#faf5ff", borderRadius: 8, border: "1px solid #d8b4fe", textAlign: "center" }}>

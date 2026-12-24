@@ -32,7 +32,7 @@ function Gallery() {
   return (
     <div style={{ fontFamily: "system-ui, sans-serif" }}>
       <header style={{ padding: "10px 16px", borderBottom: "1px solid #e2e8f0", display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-        <strong style={{ color: "#1e3a5f" }}>Access to Mediation</strong>
+        <h1 style={{ margin: 0, fontSize: "inherit", color: "#1e3a5f" }}>Access to Mediation</h1>
         <label htmlFor="tool-picker" style={{ fontSize: 13, color: "#475569" }}>Tool</label>
         <select id="tool-picker" value={tool.id} onChange={(e) => choose(e.target.value)} style={{ padding: 6, borderRadius: 6 }}>
           {TOOLS.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
