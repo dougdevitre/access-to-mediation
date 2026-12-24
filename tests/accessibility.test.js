@@ -315,6 +315,26 @@ describe("small screens", () => {
     expect(small).toEqual([]);
   });
 
+  it("a checkbox with no label to tap is 24px itself", () => {
+    // A checkbox inside or tied to a <label> is tapped through the label. One that is named by
+    // aria-label alone has only its own box, so the box has to meet the 24px minimum.
+    const small = [];
+    for (const { file, src } of tools) {
+      const ids = new Set([...src.matchAll(/\bhtmlFor=(\{[^}]*\}\}?|"[^"]*")/g)].map((m) => m[1]));
+      for (const t of openingTags(src)) {
+        if (t.tag !== "input" || !/type="(checkbox|radio)"/.test(t.attrs)) continue;
+        const id = /\bid=(\{[^}]*\}\}?|"[^"]*")/.exec(t.attrs)?.[1];
+        const before = src.slice(0, src.split("\n").slice(0, t.line).join("\n").length);
+        const wrapped = before.lastIndexOf("<label") > before.lastIndexOf("</label>");
+        if (wrapped || (id && ids.has(id))) continue;
+        const width = Number(/\bwidth:\s*(\d+)/.exec(t.attrs)?.[1] ?? 0);
+        const height = Number(/\bheight:\s*(\d+)/.exec(t.attrs)?.[1] ?? 0);
+        if (width < 24 || height < 24) small.push(`${file}:${t.line}`);
+      }
+    }
+    expect(small).toEqual([]);
+  });
+
   it("grids of three or more columns fold instead of pushing the page sideways", () => {
     const fixed = [];
     for (const { file, src } of tools) {

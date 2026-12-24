@@ -47,7 +47,7 @@ All contributions must:
 - **A button's `aria-label` contains the words shown on the button.**
 - **A button that shows a choice says so.** A tab, a filter or an answer that changes color when chosen also needs `aria-pressed`, so a screen reader can tell which one is chosen.
 - **Grids of three or more columns fold on a phone.** Use `repeat(auto-fit, minmax(...))`.
-- **Small buttons keep a 24px tap target.** A button with 4px of padding or less above and below its words needs `minHeight: 24`.
+- **Small buttons keep a 24px tap target.** A button with 4px of padding or less above and below its words needs `minHeight: 24`. A checkbox that is not inside a `<label>` needs `width: 24, height: 24`.
 - **Amounts of money fold on a phone.** Do not put them in a `"1fr 1fr"` grid. Put the tiles in a wrapping flex row, and give an amount in large type `overflowWrap: "break-word"`. See `amountTile` in `app/child-support-calc.jsx`.
 
 These tests read the source. They do not replace a check in a browser with a keyboard and a screen reader.
