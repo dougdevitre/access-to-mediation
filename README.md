@@ -58,6 +58,8 @@ Every resource in this repository is grounded in these standards, with the appli
 
 All tools feature **localStorage persistence** (data survives page refresh), **file download/export**, **form validation**, and **ARIA accessibility attributes**. Print-friendly CSS included for professional output.
 
+**Safety on the tools page.** The page shows 911 and 988 at the top and opens with one question: "Is anyone in danger right now?" A **Quick exit** button stays at the top of every screen. It opens a weather website in place of the tools and deletes what the tools saved in this browser, without asking. Pressing the Shift key 3 times does the same. Quick exit does not erase browser history, and the page explains how to do that. The code is in `safety/`. See [PRIVACY.md](PRIVACY.md).
+
 ### Dashboards — Start Here
 
 | Tool | File | Key Features |
@@ -247,7 +249,7 @@ State-specific guides mapping model standards to local law:
 ```bash
 npm ci
 npm run dev      # gallery of all tools at http://localhost:5173
-npm test         # unit tests (risk scoring, child support estimator)
+npm test         # unit tests (risk scoring, child support estimator, Quick exit)
 npm run build    # compiles every tool in app/ into dist/
 npm run ci       # notice check + tests + build (what CI runs)
 ```
@@ -303,6 +305,9 @@ access-to-mediation/
 │   ├── cost-estimator.jsx            # Party: mediation cost estimator
 │   ├── compliance-tracker.jsx        # Party: post-mediation agreement tracker
 │   └── print-styles.css              # Print-friendly stylesheet
+│
+├── safety/                           # Quick exit, danger-first question, safety help (plain JS + CSS)
+├── public/leave.html                 # Where Quick exit goes when JavaScript is off
 │
 ├── docs/                             # GitHub Pages site + Word/PowerPoint
 │   ├── index.html                    # Full interactive app (live demo)

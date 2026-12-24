@@ -13,7 +13,14 @@ This page describes what the tools in `app/` do with what you type. It is educat
 
 - Every tool has a **Clear saved data** button in its notice. It deletes every `mediation-` entry in this browser on this device after you confirm.
 - Some tools also have their own **Clear All** button, which clears only that tool.
+- **Quick exit** deletes every `mediation-` entry in this browser on this device **without asking**. See the next section.
 - Clearing your browser's site data for the page removes everything as well.
+
+## Quick exit
+
+- The **Quick exit** button is at the top of every screen on the tools page. It opens a weather website in place of the tools. Pressing the Shift key 3 times does the same.
+- **It deletes what the tools saved, without asking.** It is for a person who needs to leave fast. If you keep practice records in these tools, download them first.
+- **It does not erase browser history**, and it cannot hide the page from software that watches the device. The page's Safety help explains how to remove the site from your history, and when to use a private window or another device.
 
 ## Things to keep in mind
 
