@@ -193,15 +193,15 @@ export default function CaseAnalytics() {
         <>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(max(110px, 22%), 1fr))", gap: 8, marginBottom: 16 }}>
             <div style={{ textAlign: "center", padding: 12, background: "#f0fdf4", borderRadius: 8, border: "1px solid #bbf7d0" }}>
-              <div style={{ fontSize: 22, fontWeight: 700, color: "#166534" }}>{agreementRate}%</div>
+              <div style={{ fontSize: 22, fontWeight: 700, color: "#166534", overflowWrap: "break-word" }}>{agreementRate}%</div>
               <div style={{ fontSize: 11, color: "#166534" }}>Agreement Rate</div>
             </div>
             <div style={{ textAlign: "center", padding: 12, background: "#eff6ff", borderRadius: 8, border: "1px solid #bfdbfe" }}>
-              <div style={{ fontSize: 22, fontWeight: 700, color: "#1d4ed8" }}>{totalCases}</div>
+              <div style={{ fontSize: 22, fontWeight: 700, color: "#1d4ed8", overflowWrap: "break-word" }}>{totalCases}</div>
               <div style={{ fontSize: 11, color: "#1e40af" }}>Cases</div>
             </div>
             <div style={{ textAlign: "center", padding: 12, background: "#fefce8", borderRadius: 8, border: "1px solid #fde68a" }}>
-              <div style={{ fontSize: 22, fontWeight: 700, color: "#854d0e" }}>{avgSessions}</div>
+              <div style={{ fontSize: 22, fontWeight: 700, color: "#854d0e", overflowWrap: "break-word" }}>{avgSessions}</div>
               <div style={{ fontSize: 11, color: "#854d0e" }}>Avg Sessions</div>
             </div>
             <div style={{ textAlign: "center", padding: 12, background: "#faf5ff", borderRadius: 8, border: "1px solid #d8b4fe" }}>

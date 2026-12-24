@@ -117,7 +117,7 @@ export default function PartyWelcome() {
           return (
             <div key={i} style={{ display: "flex", gap: 12, padding: "12px 0", borderBottom: "1px solid #f1f5f9", alignItems: "flex-start" }}>
               <div style={{ display: "flex", alignItems: "center", flexShrink: 0, paddingTop: 2 }}>
-                <input type="checkbox" checked={done} onChange={() => toggleComplete(path.id, i)} style={{ width: 20, height: 20, accentColor: "#16a34a", cursor: "pointer" }} aria-label={`Mark "${step.label}" as complete`} />
+                <input type="checkbox" checked={done} onChange={() => toggleComplete(path.id, i)} style={{ width: 24, height: 24, accentColor: "#16a34a", cursor: "pointer" }} aria-label={`Mark "${step.label}" as complete`} />
               </div>
               <div style={{ flex: 1 }}>
                 <div style={{ fontSize: 14, fontWeight: 600, color: done ? "#166534" : "#1e293b", textDecoration: done ? "line-through" : "none" }}>

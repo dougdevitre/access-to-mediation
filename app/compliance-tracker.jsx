@@ -172,7 +172,7 @@ export default function ComplianceTracker() {
         const isOverdue = item.status === "pending" && item.dueDate && new Date(item.dueDate) < new Date();
         return (
           <div key={item.id} style={{ padding: 10, marginBottom: 6, background: item.status === "done" ? "#f0fdf4" : isOverdue ? "#fef2f2" : "#fff", borderRadius: 8, border: "1px solid " + (item.status === "done" ? "#bbf7d0" : isOverdue ? "#fecaca" : "#e2e8f0"), display: "flex", alignItems: "center", gap: 10 }}>
-            <input type="checkbox" checked={item.status === "done"} onChange={() => toggleStatus(item.id)} style={{ accentColor: "#16a34a", width: 18, height: 18, cursor: "pointer", flexShrink: 0 }} aria-label={`Mark "${item.title}" as ${item.status === "done" ? "pending" : "done"}`} />
+            <input type="checkbox" checked={item.status === "done"} onChange={() => toggleStatus(item.id)} style={{ accentColor: "#16a34a", width: 24, height: 24, cursor: "pointer", flexShrink: 0 }} aria-label={`Mark "${item.title}" as ${item.status === "done" ? "pending" : "done"}`} />
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontSize: 14, fontWeight: 500, color: item.status === "done" ? "#166534" : "#1e293b", textDecoration: item.status === "done" ? "line-through" : "none" }}>{item.title}</div>
               <div style={{ fontSize: 11, color: "#475569", display: "flex", gap: 8, flexWrap: "wrap" }}>
