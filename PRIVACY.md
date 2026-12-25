@@ -7,6 +7,7 @@ This page describes what the tools in `app/` do with what you type. It is educat
 - **Only to your own browser.** Each tool except the Domestic Abuse Risk Assessment saves its form state in the browser's `localStorage` on the device you are using, under a key that starts with `mediation-` (for example `mediation-parenting-plan`).
 - **The Domestic Abuse Risk Assessment saves nothing.** Its answers and notes stay in the open page only. Closing or reloading the page clears them. If an earlier version of the tool saved answers in this browser, they are deleted, without being shown, the next time the tool opens. Use its export button when you need a record.
 - **Nothing is sent to a server.** The tools make no network requests, use no analytics and set no cookies.
+- **The hosting company keeps visit records.** Vercel hosts the public copy at [mediation.dougdevitre.org](https://mediation.dougdevitre.org). Its records can include your internet (IP) address, the time, and which tool you opened, because each tool loads its own file. They do not include what you type. See [Vercel's privacy notice](https://vercel.com/legal/privacy-notice).
 - **Nothing you type goes into the page address.** The tool gallery puts only the tool's name in the URL (for example `#child-support-calc`).
 - **Downloads are files you save yourself.** "Download" buttons create a text file on your device. Where it goes after that is up to you.
 
