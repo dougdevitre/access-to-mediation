@@ -24,11 +24,11 @@
 
 Family mediators navigate some of the most consequential decisions in people's lives — custody arrangements, safety assessments, parenting plans that shape children's futures. Yet most mediators work without standardized practice tools. They rely on memory, experience, and handwritten notes to ensure compliance with evolving ethical standards.
 
-**Access to Mediation changes that.** It provides a complete, standards-compliant practice toolkit — reference guides, screening checklists, interactive tools, practice templates, and decision-flow diagrams — all mapped to the two authoritative frameworks that govern family mediation in the United States:
+**Access to Mediation changes that.** It provides a practice toolkit based on published standards — reference guides, screening checklists, interactive tools, practice templates, and decision-flow diagrams — all mapped to the two authoritative frameworks that govern family mediation in the United States:
 
 1. **2025 Model Standards for Family and Divorce Mediation** (AFCC/ABA/ACR/APFM — approved May 2025)
 2. **2005 Model Standards of Conduct for Mediators** (ABA/AAA/ACR — approved August–September 2005)
-3. **NCTDR/ICODR Online Dispute Resolution Standards** (approved April 2022; adopted as ISO 32122, March 2025) — with companion **AI Guidance for Third Parties** (2026)
+3. **NCTDR/ICODR Online Dispute Resolution Standards** (approved 2022; its principles also appear in ISO 32122:2025, which covers e-commerce disputes) — with companion **AI Guidance for Third Parties** (2026)
 
 Every resource in this repository is grounded in these standards, with the applicable standard cited, the level of obligation identified (SHALL vs. SHOULD), and practical implementation guidance provided.
 
@@ -128,13 +128,13 @@ All templates include **standards citations** in the header, consistent formatti
 | Agreement to Mediate | `templates/agreement-to-mediate.md` | 2025-III, 2005-I |
 | Conflict-of-Interest Disclosure | `templates/conflict-of-interest-disclosure.md` | 2025-VII, 2005-II/III |
 | Parenting Plan Worksheet | `templates/parenting-plan-worksheet.md` | 2025-I/V(D)/X |
-| Mediation Summary (court-neutral) | `templates/mediation-summary.md` | 2025-XII, 2005-VI |
-| Settlement Agreement | `templates/mediation-settlement-agreement.md` | 2025-I/II/XII |
+| Mediation Summary (court-neutral) | `templates/mediation-summary.md` | 2025-XI, 2005-VI |
+| Settlement Agreement | `templates/mediation-settlement-agreement.md` | 2025-I/II |
 | Session Notes | `templates/session-notes.md` | 2025-I–XII, 2005-VI |
 | Safety Plan (DV/High-Conflict) | `templates/safety-plan.md` | 2025-V |
-| Post-Mediation Checklist | `templates/post-mediation-checklist.md` | 2025-VIII/XII/XIII, 2005-V/VIII |
-| Termination Notice | `templates/termination-notice.md` | 2025-XII, 2005-I |
-| Mediator Training Log | `templates/mediator-training-log.md` | 2025-XI, 2005-IV |
+| Post-Mediation Checklist | `templates/post-mediation-checklist.md` | 2025-VIII/XI/XIII, 2005-V/VIII |
+| Termination Notice | `templates/termination-notice.md` | 2025-XI, 2005-I |
+| Mediator Training Log | `templates/mediator-training-log.md` | 2025-XII, 2005-IV |
 | Technology Consent Form | `templates/technology-consent.md` | 2025-IX, NCTDR/ICODR |
 | AI Use Disclosure & Assessment | `templates/ai-use-disclosure.md` | NCTDR/ICODR 2022, AI Guidance 2026 |
 | Fee Disclosure Statement | `templates/fee-disclosure.md` | 2025-XIII, 2005-VIII |
@@ -198,8 +198,8 @@ Every resource is mapped to the applicable standard with the correct obligation 
 | Confidentiality | VIII | V | 11 | agreement-to-mediate |
 | Technology / ODR | IX | IV | 06 | technology-consent |
 | Voice of the Child | X | — | 08 | parenting-plan-worksheet |
-| Qualifications & Training | XI | IV | 15 | training-log |
-| Suspension & Termination | XII | — | 13 | termination-notice, post-mediation |
+| Suspension & Termination | XI | — | 13 | termination-notice, post-mediation |
+| Qualifications & Training | XII | IV | 15 | training-log |
 | Fees | XIII | VIII | 14 | fee-disclosure |
 | Advertising | XIV | VII | 16 | — |
 | Advancement of Practice | — | IX | 17 | — |
@@ -246,11 +246,11 @@ State-specific guides mapping model standards to local law:
 
 | State | Statutes | Confidentiality | Mandatory Reporting | DV & Mediation | Mediator Qualifications |
 |-------|----------|-----------------|---------------------|----------------|------------------------|
-| [California](jurisdictions/california/jurisdiction.md) | Fam. Code 3160-3186 | Evid. Code 1115-1128 | Penal Code 11164+ | Fam. Code 3181 | Rules of Court 5.210 |
-| [Florida](jurisdictions/florida/jurisdiction.md) | F.S. Ch. 44, 61.183 | F.S. 44.405 | F.S. 39.201 (universal) | F.S. 44.102(2)(c) | Supreme Court certified |
-| [Missouri](jurisdictions/missouri/jurisdiction.md) | RSMo 452.372 | RSMo 435.014 (UMA) | RSMo 210.115 | RSMo 452.372(3) | Local court rules |
-| [New York](jurisdictions/new-york/jurisdiction.md) | DRL 253(c) | Program-dependent | SSL 413-420 | FCA Art. 8 | Part 146 (CDRCP) |
-| [Texas](jurisdictions/texas/jurisdiction.md) | Fam. Code 153.0071 | CPRC 154.053 | Fam. Code 261.101 | Fam. Code 153.0071(f) | TMCA standards |
+| [California](jurisdictions/california/jurisdiction.md) | Fam. Code 3170, 3183 | Fam. Code 3177 (court); Evid. Code 1115+ (private) | Penal Code 11165.7, 11166 | Fam. Code 3181; Rule 5.215 | Rule 5.210 |
+| [Florida](jurisdictions/florida/jurisdiction.md) | F.S. 44.102, 61.183; Rule 12.740 | F.S. 44.405 | F.S. 39.201 (any person) | F.S. 44.102(2)(c); Rule 12.740 | Rule 10.100 |
+| [Missouri](jurisdictions/missouri/jurisdiction.md) | Rule 88; RSMo 452.372 | RSMo 435.014; Rule 88.08 | RSMo 210.115 | RSMo 452.372; Rule 88.07 | Rule 88.05, local rules |
+| [New York](jurisdictions/new-york/jurisdiction.md) | 22 NYCRR Part 160 | Part 160.3; Jud. Law 849-b | SSL 413-420 | Part 160.2 | 22 NYCRR Part 146 |
+| [Texas](jurisdictions/texas/jurisdiction.md) | Fam. Code 153.0071 | CPRC 154.073 | Fam. Code 261.101 (any person) | Fam. Code 153.0071(f) | CPRC 154.052 |
 
 **Want to add your state?** Use the [contributor template](jurisdictions/TEMPLATE.md) and submit a pull request.
 
@@ -399,7 +399,7 @@ We welcome contributions from mediators, attorneys, researchers, and technologis
 
 - **2025 Model Standards for Family and Divorce Mediation**: [AFCC](https://www.afccnet.org) | [ACR](https://acrnet.org) | [Mediate.com](https://mediate.com/model-standards-for-family-and-divorce-mediation-2025-update/)
 - **2005 Model Standards of Conduct for Mediators**: [ACR](https://acrnet.org/page/ModelS) | [ICDR/AAA](https://icdr.org) | [Mediate.com](https://mediate.com/model-standards-of-conduct/)
-- **NCTDR/ICODR Online Dispute Resolution Standards (2022)**: [ICODR](https://icodr.org/standards/) | [NCTDR](https://odr.info/standards/) — Adopted as ISO 32122 (March 2025)
+- **NCTDR/ICODR Online Dispute Resolution Standards (2022)**: [ICODR](https://icodr.org/standards/) | [NCTDR](https://odr.info/standards/) — Principles also appear in ISO 32122:2025 (e-commerce)
 - **NCTDR/ICODR AI Guidance for Third Parties (2026)**: Guidance for applying ODR Standards to AI use in dispute resolution
 
 ---

@@ -22,7 +22,7 @@ Mediation is a voluntary process in which an impartial mediator facilitates comm
 
 ## 2. Self-Determination
 
-Each party has the right to make their own decisions about whether to participate in mediation, how the process is structured, and whether to agree to any proposals. Each party may withdraw from mediation at any time and for any reason.
+Each party has the right to make their own decisions about whether to participate in mediation, how the process is structured, and whether to agree to any proposals. Each party may withdraw from mediation at any time and for any reason. [If mediation is court-ordered, check your court rules and edit this sentence. For example, Missouri Supreme Court Rule 88.07 allows a party to end it only after two hours.]
 
 ## 3. Impartiality
 

@@ -2,7 +2,7 @@
 
 > **Per NCTDR/ICODR ODR Standards (2022) and AI Guidance (2026)**: Practitioners must disclose AI use, obtain informed consent, and ensure compliance with all nine ODR standards when using artificial intelligence in dispute resolution.
 >
-> **See also**: 2025 Standard IX (Technology); ISO 32122
+> **See also**: 2025 Standard IX (Technology)
 
 ---
 

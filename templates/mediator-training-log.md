@@ -1,6 +1,6 @@
 # Mediator Training & Continuing Education Log
 
-> Track your professional development to comply with 2025 Family Standard XI (Mediator Qualifications & Ongoing Education) and 2005 General Standard IV (Competence).
+> Track your professional development to comply with 2025 Family Standard XII (Mediator Qualifications & Ongoing Education) and 2005 General Standard IV (Competence).
 
 ---
 

@@ -1,6 +1,6 @@
 # 15 — Mediator Qualifications & Ongoing Education
 
-> Standards: 2025 Family Standard XI (Mediator Qualifications); 2005 General Standard IV (Competence)
+> Standards: 2025 Family Standard XII (Training and Professional Competence); 2005 General Standard IV (Competence)
 
 ## Purpose
 
@@ -19,7 +19,7 @@ A mediator shall mediate only when the mediator has the necessary competence to 
 - Cultural competence
 - Ability to recognize the limits of one's own competence
 
-### 2025 Family Standard XI — Qualifications & Ongoing Education
+### 2025 Family Standard XII — Training and Professional Competence
 
 A family mediator **shall** be qualified by education and training to undertake the mediation. Key requirements:
 - **Initial training**: Comprehensive mediation training covering family mediation-specific topics

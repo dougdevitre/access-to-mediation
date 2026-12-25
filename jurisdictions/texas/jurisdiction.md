@@ -1,186 +1,92 @@
 # Texas Jurisdiction Module
 
-> How the 2025 AFCC/ABA Model Standards interact with Texas law. This is educational information, not legal advice. Verify all citations against current statutes — laws change.
+> How the 2025 AFCC/ABA Model Standards interact with Texas law. This is educational information, not legal advice. Laws and court rules change. Confirm every point with the current official text, your court's local rules and a Texas attorney.
+
+**Last checked:** December 25, 2026. Not yet reviewed by a Texas attorney. See [How this page was checked](#how-this-page-was-checked).
 
 ---
 
-## Texas Mediation Statutes
+## Mediation in Cases About Children
 
-### Texas Civil Practice & Remedies Code Chapter 154 — Alternative Dispute Resolution Procedures
+### [Family Code 153.0071](https://statutes.capitol.texas.gov/Docs/FA/htm/FA.153.htm#153.0071)
 
-Chapter 154 is the primary ADR statute in Texas, authorizing courts across all civil case types to refer disputes to mediation. Key provisions:
+- **Referral (c)**: the court may refer the case to mediation on the parties' written agreement or on its own motion.
+- **Binding agreement (d)**: a mediated settlement agreement is binding if it:
+  1. States prominently, in bold, capital or underlined letters, that it **cannot be revoked**
+  2. Is signed by each party
+  3. Is signed by each party's attorney who is present at the signing
+- **Judgment (e)**: a party is entitled to judgment on an agreement that meets those rules.
+- **Limited exception (e-1)**: the court may decline to enter judgment only if the agreement is not in the child's best interest **and** either a party was a victim of family violence that impaired their decision-making, or the agreement would give certain dangerous people access to the child.
 
-- **Section 154.002** — It is the policy of the State of Texas to encourage the peaceable resolution of disputes through voluntary settlement procedures
-- **Section 154.021** — A court may, on its own motion or the motion of a party, refer a pending dispute to an ADR procedure, including mediation
-- **Section 154.022** — If a court refers a dispute for ADR, the court must set a reasonable time for the parties to complete the procedure
-- **Section 154.023** — The court may appoint an impartial third party to facilitate the ADR procedure; parties may also select their own mediator by agreement
-- **Section 154.024** — The court may set reasonable fees for court-appointed mediators and allocate costs among the parties
-
-### Texas Family Code 153.0071 — Alternative Dispute Resolution in SAPCR Cases
-
-This statute specifically governs mediation in Suits Affecting the Parent-Child Relationship (SAPCR). Key provisions:
-
-- **Section 153.0071(a)** — On written agreement of the parties, the court may refer a SAPCR suit to mediation
-- **Section 153.0071(b)** — A mediated settlement agreement is binding on the parties if it is signed by each party and the party's attorney (if any), and it meets statutory requirements
-- **Section 153.0071(c)** — A party is entitled to judgment on a mediated settlement agreement unless the court finds that the agreement was procured by fraud, duress, coercion, or other dishonest means, or that the agreement is not in the best interest of the child
-- **Section 153.0071(e)** — If the parties reach a mediated settlement agreement, the court shall render an order in accordance with the agreement unless the court finds the agreement is not in the child's best interest
-- **Section 153.0071(e-1)** — A party may file a written objection to a mediated settlement agreement no later than the 10th day after the date of signing on grounds that it is not in the child's best interest
-
-### Texas Family Code Chapter 153 — Conservatorship, Possession, and Access
-
-Chapter 153 governs child custody (conservatorship) in Texas. Mediators working in Texas family cases should be familiar with:
-
-- **Section 153.002** — The best interest of the child shall always be the primary consideration of the court
-- **Section 153.131** — Presumption that appointment of parents as joint managing conservators is in the child's best interest
-- **Section 153.134** — Court shall consider evidence of family violence in determining whether to appoint parties as joint managing conservators
+> **Warn parties before they sign.** In Texas, an agreement like this usually cannot be undone, even the next day. Each person should have a lawyer review it first.
 
 ---
 
 ## Confidentiality in Texas
 
-### Texas Civil Practice & Remedies Code 154.053 — Confidentiality of Mediation Communications
+### [Civil Practice & Remedies Code 154.073](https://statutes.capitol.texas.gov/Docs/CP/htm/CP.154.htm#154.073)
 
-Texas provides strong statutory protections for mediation communications:
-
-- **Section 154.053(a)** — Unless the parties agree otherwise, all matters, including the conduct and demeanor of the parties and their counsel during the settlement process, are confidential and may never be disclosed to anyone, including the court
-- **Section 154.053(b)** — Unless the parties agree otherwise, all records, reports, and other documents received by a third-party facilitator during the ADR procedure are confidential
-- **Section 154.053(c)** — The participants or the third party facilitating an ADR procedure may not be required to testify in any proceedings relating to or arising out of the matter in dispute
-- **Section 154.073** — The mediator shall not communicate the parties' positions to the court and may only report whether an agreement was reached
-
-### Exceptions to Confidentiality
-
-Texas recognizes limited exceptions to mediation confidentiality:
-
-- **Signed written agreements**: A mediated settlement agreement signed by the parties and their attorneys may be enforceable and disclosed to the court
-- **Threats of harm**: Communications involving threats of bodily harm or threats to commit a crime may be disclosed
-- **Mandatory reporting obligations**: Confidentiality does not override a mediator's duty to report suspected child abuse or neglect
-- **Case law development**: Texas courts have addressed confidentiality in cases such as *Avery v. Avery*, 394 S.W.3d 240 (Tex. App.—Dallas 2012), examining the enforceability of mediated settlement agreements and the scope of confidentiality protections
+- Communications about the dispute made during the process are confidential and may not be used as evidence.
+- Records made during the process are confidential. Participants and the mediator may not be required to testify about confidential matters.
+- Material that is admissible or discoverable on its own does not become protected because it was used in mediation.
+- **It does not change the duty to report abuse or neglect.**
+- If this section conflicts with another legal duty to disclose, the court may review the matter privately and decide.
 
 ---
 
-## Mandatory Reporting in Texas
+## Reporting Child Abuse and Neglect
 
-### Texas Family Code Chapter 261 — Investigation of Report of Child Abuse or Neglect
-
-Texas has one of the broadest mandatory reporting statutes in the country. Key provisions for mediators:
-
-**Who must report (Section 261.101)**: Any person who has cause to believe that a child's physical or mental health or welfare has been adversely affected by abuse or neglect has a duty to report. Texas law does not limit mandatory reporting to specific professional categories — it applies to **all persons**.
-
-**Professionals with enhanced obligations**: Licensed professionals including attorneys, therapists, social workers, counselors, teachers, nurses, physicians, and clergy who have contact with children face enhanced reporting duties and potential criminal liability for failure to report.
-
-**Important for mediators**: Because Texas imposes a universal reporting obligation, all mediators — regardless of professional licensure — are mandatory reporters under Texas law. This is broader than many states.
-
-**What to report**: Known or suspected abuse or neglect of a child, as defined in Section 261.001. This includes physical abuse, sexual abuse, emotional abuse, neglect, and abandonment.
-
-**Where to report**:
-- **Texas Abuse Hotline**: 1-800-252-5400 (24 hours, 7 days a week)
-- **Online reporting**: txabusehotline.org
-- Reports go to the Texas Department of Family and Protective Services (DFPS)
-
-**When to report (Section 261.101(b))**: A report must be made no later than the 48th hour after the person first suspects child abuse or neglect.
-
-**Immunity (Section 261.106)**: A person acting in good faith who reports child abuse or neglect is immune from civil and criminal liability.
-
-**Penalty for failure to report (Section 261.109)**: Failure to report is a Class A misdemeanor. If the person intended to conceal the abuse or neglect, it is a state jail felony.
-
-> **Practice note**: Because Texas has a universal mandatory reporting obligation, mediators do not need to determine whether they are "mandatory reporters" — they are. The 2025 Model Standards' guidance on mandatory reporting is fully consistent with Texas law on this point.
+- **Who must report**: [Family Code 261.101](https://statutes.capitol.texas.gov/Docs/FA/htm/FA.261.htm#261.101) says **any person** with reasonable cause to believe a child has been harmed by abuse or neglect. **That includes every mediator.** It applies even to privileged communications, including attorneys'.
+- **When**: immediately.
+- **Licensed or certified professionals** with direct contact with children: no later than **24 hours** after first having reasonable cause. **This was 48 hours until 2025** (Senate Bill 571). They may not hand the report off to someone else.
+- **Where**: Texas Abuse Hotline, 1-800-252-5400 or [txabusehotline.org](https://www.txabusehotline.org). In an emergency, call 911.
+- **Failure to report**: a class A misdemeanor, or a state jail felony in some cases (261.109).
+- **Immunity**: a person who reports in good faith is immune from civil and criminal liability, with limits (261.106).
 
 ---
 
 ## Domestic Violence and Mediation in Texas
 
-### Texas Family Code 153.0071(f) — Discretion to Decline Mediation Referral
+**Family Code 153.0071(f)**: before the final mediation order, a party may object to referral because of family violence against that party or the child.
 
-Texas law gives courts discretion to decline to refer a case to mediation where family violence is present:
+- After an objection, the case may not be sent to mediation unless a party asks for a hearing and the court finds that the evidence does not support the objection.
+- If the case is sent, the court must order steps to protect safety. These must include **no face-to-face contact** and **separate rooms**.
 
-- The court may decline to refer a suit to mediation if there is a history of family violence by a party or the party's agent against the other party, a child who is the subject of the suit, or another party to the suit
-- The court retains discretion to refer the case to mediation even where family violence exists, if appropriate safeguards can be implemented
-
-### Texas Family Code Chapter 71 — Family Violence Definitions
-
-Mediators should be familiar with how Texas defines family violence:
-
-- **Section 71.004** — "Family violence" means an act by a member of a family or household against another member that is intended to result in physical harm, bodily injury, assault, or sexual assault, or that is a threat that reasonably places the member in fear of imminent physical harm, bodily injury, assault, or sexual assault
-- **Section 71.0021** — "Dating violence" is included within protective order eligibility
-- **Section 71.003** — "Family" includes individuals related by consanguinity or affinity, former spouses, parents of the same child, and persons who previously lived in the same household
-
-### Protective Orders — Texas Family Code Title 4
-
-- **Chapter 83** — Temporary Ex Parte Protective Orders
-- **Chapter 85** — Permanent Protective Orders
-- Mediators must verify whether active protective orders exist and ensure that mediation does not violate any order provisions, including no-contact requirements
-
-### Screening and Safety Planning
-
-Consistent with the 2025 Model Standards, Texas mediators should:
-
-- Screen all parties for domestic violence before and throughout mediation
-- Offer shuttle or virtual mediation options to avoid direct contact between parties
-- Terminate mediation if safety cannot be maintained
-- Be familiar with community resources for domestic violence survivors
+Ask each party privately about any protective order, and read it.
 
 ---
 
 ## Mediator Qualifications in Texas
 
-### Texas Mediator Credentialing Association (TMCA)
+### [Civil Practice & Remedies Code 154.052](https://statutes.capitol.texas.gov/Docs/CP/htm/CP.154.htm#154.052): Court appointments
 
-Texas has one of the most developed mediator credentialing systems in the United States. While the state does not impose a statutory licensure requirement, the TMCA sets widely adopted standards:
+- At least 40 classroom hours of dispute resolution training
+- For disputes about the parent-child relationship, **24 more hours** in family dynamics, child development and family law, including **at least 4 hours on family violence dynamics**
+- The court may appoint someone without this training if it relies on other legal or professional training or experience
 
-**Basic Mediation Training**:
-- 40-hour basic mediation training required for most court-connected mediation rosters
-- Training must cover mediation theory, ethics, communication skills, negotiation, and role-playing exercises
-- Training providers should be approved or recognized by the TMCA or by the court
+Courts may set more rules for their own lists. Private credentials are voluntary.
 
-**Family Mediation**:
-- Additional training in family mediation is strongly recommended for mediators handling SAPCR and divorce cases
-- Topics include child development, family dynamics, domestic violence screening, and the impact of separation and divorce on children
+### Also expected by the 2025 Model Standards
 
-**TMCA Credentialing Levels**:
-- **Credentialed Mediator**: 40 hours of training plus supervised mediation experience
-- **Advanced Credentialed Mediator**: Additional hours and demonstrated experience
-- Compliance with TMCA ethical standards is required at all levels
-
-### Court-Specific Requirements
-
-- Individual Texas courts may impose additional or different qualification requirements for mediators on their referral lists
-- Some courts require mediators to carry professional liability insurance
-- Mediators should verify requirements with the specific court where they practice
-
-### Recommended Minimum Training (per 2025 Standards)
-
-- 40+ hours of basic mediation training
-- Specific training in domestic abuse screening and dynamics
-- Specific training in child maltreatment recognition and mandatory reporting
-- Family law substantive knowledge, including Texas conservatorship and possession law
-- Continuing education annually
+- Specific training in domestic abuse and coercive control before mediating (Standard V(C))
+- Training and expertise in child maltreatment before mediating a case that involves it (Standard VI(A))
+- Ongoing education and peer consultation (Standard XII)
 
 ---
 
-## Texas-Specific Resources
+## Texas Resources
 
-- **Texas Mediator Credentialing Association (TMCA)**: txmca.org — Credentialing, training standards, and mediator directory
-- **State Bar of Texas ADR Section**: Resources for attorney-mediators and ADR professionals
-- **Texas Access to Justice Commission**: Promotes equal access to justice for low-income Texans
-- **Texas Council on Family Violence**: 1-800-525-1978 — Statewide domestic violence hotline and resources
-- **Texas Abuse Hotline**: 1-800-252-5400 — Report suspected child abuse or neglect (24/7)
-- **Texas Department of Family and Protective Services (DFPS)**: Investigates reports of abuse and neglect
-- **Texas RioGrande Legal Aid**: Legal services for low-income residents in South and West Texas
-- **Lone Star Legal Aid**: Legal services for low-income residents in East and Southeast Texas
-- **Texas Association of Mediators**: Professional development and networking for mediators statewide
+- **Texas Abuse Hotline**: 1-800-252-5400
+- **National Domestic Violence Hotline**: 1-800-799-7233
+- **[Texas Law Help](https://texaslawhelp.org)**: free legal information
 
 ---
 
-## Template: Contributing a State Jurisdiction Module
+## How this page was checked
 
-Other contributors can use this file as a template. Each state module should cover:
+| Source | How it was read |
+|---|---|
+| Family Code 153.0071, 261.101, 261.106, 261.109; Civil Practice & Remedies Code 154.052, 154.073 | Published copies on Public.Law and FindLaw, and state agency pages. The official site could not be read by the tool used. The links above go to it. Compare the text before you rely on it. |
+| 24-hour deadline | FindLaw's current text and a Texas Education Agency notice |
 
-1. State mediation statutes (citations and summaries)
-2. Confidentiality and privilege rules
-3. Mandatory reporting requirements for mediators
-4. Domestic violence and mediation restrictions
-5. Mediator qualification requirements (if any)
-6. Court-connected mediation program rules
-7. State-specific resources (hotlines, legal aid, professional organizations)
-
-File naming convention: `jurisdictions/[state-abbreviation]/jurisdiction.md`
+Corrected: the reporting deadline, the section numbers and rules for mediated settlement agreements, the family violence objection, and the confidentiality section (154.073, not 154.053).

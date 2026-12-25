@@ -1,6 +1,6 @@
 # 06 — Technology & ODR Compliance
 
-> Standards: 2025 Family Standard IX (Technology); 2005 General Standard IV (Competence); NCTDR/ICODR ODR Standards (2022); NCTDR/ICODR AI Guidance (2026); ISO 32122
+> Standards: 2025 Family Standard IX (Technology); 2005 General Standard IV (Competence); NCTDR/ICODR ODR Standards (2022); NCTDR/ICODR AI Guidance (2026)
 
 ## Purpose
 
@@ -81,7 +81,7 @@ The 2025 standards — the first revision since 2000 — explicitly address tech
 
 ## NCTDR/ICODR ODR Standards Compliance
 
-The NCTDR/ICODR Online Dispute Resolution Standards (2022), adopted as ISO 32122, provide nine interdependent standards that apply to all technology-assisted dispute resolution, including AI use. The companion AI Guidance (2026) extends these standards specifically to artificial intelligence.
+The NCTDR/ICODR Online Dispute Resolution Standards (2022) provide nine interdependent standards that apply to all technology-assisted dispute resolution, including AI use. The companion AI Guidance (2026) extends these standards specifically to artificial intelligence.
 
 ### The Nine ODR Standards
 

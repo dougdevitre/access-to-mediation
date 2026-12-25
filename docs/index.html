@@ -9,14 +9,14 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Access to Mediation">
-<meta name="twitter:description" content="Open-source, standards-compliant practice tools for family mediators.">
+<meta name="twitter:description" content="Open-source practice tools for family mediators, based on published standards.">
 <title>Access to Mediation - Open Source Family Mediation Practice Tools</title>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Access to Mediation",
-  "description": "Open-source, standards-compliant practice assistant for family mediators",
+  "description": "Open-source practice assistant for family mediators, based on published standards",
   "applicationCategory": "LegalService",
   "operatingSystem": "Web Browser",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -192,7 +192,7 @@ footer a{color:#93bbfc;text-decoration:none}
 
 <div class="hero" id="hero-section">
   <h1>Access to Mediation</h1>
-  <p>Free, open-source practice tools for family mediators. Grounded in the 2025 AFCC/ABA Model Standards, 2005 ABA/AAA/ACR Model Standards of Conduct, and NCTDR/ICODR ODR Standards (ISO 32122).</p>
+  <p>Free, open-source practice tools for family mediators. Grounded in the 2025 AFCC/ABA Model Standards, 2005 ABA/AAA/ACR Model Standards of Conduct, and NCTDR/ICODR ODR Standards.</p>
   <div class="btn-row">
     <a href="https://github.com/dougdevitre/mediation">View on GitHub</a>
     <a href="https://github.com/dougdevitre/mediation/archive/refs/heads/main.zip">Download</a>
@@ -235,7 +235,7 @@ footer a{color:#93bbfc;text-decoration:none}
     <p style="margin-bottom:12px;font-size:.9rem">Every resource is mapped to the applicable Model Standard with the correct obligation level:</p>
     <span class="badge badge-shall">SHALL &mdash; No discretion to depart</span>
     <span class="badge badge-should">SHOULD &mdash; Depart only with strong reason</span>
-    <p style="margin-top:12px;font-size:.85rem;color:#475569">14 standards from the 2025 AFCC/ABA Family Standards + 9 from the 2005 ABA/AAA/ACR General Standards + 9 NCTDR/ICODR ODR Standards (ISO 32122) with AI Guidance = comprehensive coverage.</p>
+    <p style="margin-top:12px;font-size:.85rem;color:#475569">14 standards from the 2025 AFCC/ABA Family Standards + 9 from the 2005 ABA/AAA/ACR General Standards + 9 NCTDR/ICODR ODR Standards with AI Guidance.</p>
   </div>
 </div>
 
@@ -345,9 +345,9 @@ const AUDIT_SECTIONS = [
   {title:"Confidentiality",standard:"2025-VIII, 2005-V",level:"SHALL",items:["I explain confidentiality and its exceptions before mediation","I include confidentiality provisions in the Agreement to Mediate","I discuss caucus confidentiality before separate sessions","I implement data security measures for digital information","I know my jurisdiction's confidentiality and privilege rules"]},
   {title:"Technology & ODR",standard:"2025-IX",level:"SHOULD",items:["I assess parties' technology abilities before using ODR","I obtain informed consent for technology use","I maintain training on technology tools I use","I implement end-to-end encryption and data security","I regularly evaluate the tools I use for ethical/legal compliance"]},
   {title:"Voice of the Child",standard:"2025-X",level:"SHOULD",items:["I help parents consider children's perspectives and needs","I use developmentally appropriate methods for including children's voice","I apply safeguards when children are directly involved","I never place children in a position of choosing between parents"]},
-  {title:"Qualifications & Training",standard:"2025-XI, 2005-IV",level:"SHALL",items:["I am qualified by education and training for the cases I mediate","I maintain a training log with dates, topics, and hours","I engage in peer consultation regularly","I recognize and decline cases beyond my competence"]},
+  {title:"Qualifications & Training",standard:"2025-XII, 2005-IV",level:"SHALL",items:["I am qualified by education and training for the cases I mediate","I maintain a training log with dates, topics, and hours","I engage in peer consultation regularly","I recognize and decline cases beyond my competence"]},
   {title:"Fees & Advertising",standard:"2025-XIII/XIV, 2005-VII/VIII",level:"SHALL",items:["I disclose fee information before mediation begins","I never charge contingent or outcome-based fees","My advertising is truthful and does not guarantee outcomes","I accurately represent my qualifications in all marketing"]},
-  {title:"ODR Standards Compliance",standard:"NCTDR/ICODR 2022, ISO 32122",level:"SHALL",items:["My ODR platforms are accessible to parties with varying abilities and language needs","My ODR systems are auditable with human oversight of document origins and outcomes","I have the competence to use, explain, and evaluate technology and AI tools in my practice","I maintain clear confidentiality and data handling policies for all ODR and AI tools","I ensure no party gains a technological or informational advantage; I monitor for bias","My ODR platforms provide strong data security with breach notification protocols","I disclose the role and magnitude of technology's influence on options and outcomes"]},
+  {title:"ODR Standards Compliance",standard:"NCTDR/ICODR 2022",level:"SHALL",items:["My ODR platforms are accessible to parties with varying abilities and language needs","My ODR systems are auditable with human oversight of document origins and outcomes","I have the competence to use, explain, and evaluate technology and AI tools in my practice","I maintain clear confidentiality and data handling policies for all ODR and AI tools","I ensure no party gains a technological or informational advantage; I monitor for bias","My ODR platforms provide strong data security with breach notification protocols","I disclose the role and magnitude of technology's influence on options and outcomes"]},
   {title:"AI Use in Practice",standard:"NCTDR/ICODR AI Guidance 2026",level:"SHOULD",items:["I disclose to all parties how and when AI influences the mediation process","I obtain informed consent from all parties before using AI tools","I independently verify AI-generated information before it influences decisions","I maintain human oversight over all AI-based interventions throughout the process","I evaluate AI tools for known biases, accuracy, and reliability before adoption","I ensure AI data sets are relevant to the cultural and legal jurisdictions of my cases"]}
 ];
 
@@ -357,10 +357,10 @@ const CE_TOPICS = [
   {id:"dv_screening",label:"Domestic abuse screening techniques",required:true,standard:"2025-V(A)"},
   {id:"child_maltreatment",label:"Child maltreatment recognition & response",required:true,standard:"2025-VI(A)"},
   {id:"mandatory_reporting",label:"Mandatory reporting obligations",required:true,standard:"2025-VI(B)"},
-  {id:"technology_odr",label:"Technology & ODR competence",required:true,standard:"2025-IX(B)"},
-  {id:"data_security",label:"Data security & privacy in mediation",required:true,standard:"2025-IX(C)"},
-  {id:"child_dev",label:"Child development",required:false,standard:"2025-X"},
-  {id:"cultural",label:"Cultural competence & humility",required:false,standard:"2025-Intro"},
+  {id:"technology_odr",label:"Technology & ODR competence",required:true,standard:"2025-XII(A)"},
+  {id:"data_security",label:"Data security & privacy in mediation",required:true,standard:"2025-VIII(F)"},
+  {id:"child_dev",label:"Child development",required:false,standard:"2025-XII(A)"},
+  {id:"cultural",label:"Cultural competence & humility",required:false,standard:"2025-XII(A)"},
   {id:"high_conflict",label:"High-conflict family dynamics",required:false},
   {id:"substance",label:"Substance use & families",required:false},
   {id:"mental_health",label:"Mental health issues in mediation",required:false},
@@ -377,22 +377,22 @@ const SCENARIOS = [
   {id:2,title:"One party refuses financial disclosure",standards:"2025-II, 2025-I",protocol:"Explain informed decision-making requires information. Explore reasons in caucus. Suggest attorney consultation. If refusal continues, consider suspension. Screen for economic abuse.",donts:"Don't force disclosure. Don't take sides on what's 'sufficient.' Don't finalize agreement without material information."},
   {id:3,title:"Child refuses to see a parent",standards:"2025-X, 2025-V, 2025-VI",protocol:"Explore context without blame. Consider abuse, alienation, loyalty conflict, or developmental anxiety. Recommend child specialist assessment. Focus on child's experience, not winning/losing.",donts:"Don't determine if child is 'alienated' or 'coached.' Don't force a schedule. Don't interview the child without training."},
   {id:4,title:"Attorney dominates the process",standards:"2025-I, 2025-II, 2025-IV",protocol:"Check with party privately. Clarify attorney's role as advisor, not negotiator. Use structured turn-taking. Consider ground rules: parties speak first.",donts:"Don't confront the attorney aggressively. Don't exclude the attorney. Don't assume the party is fine without checking."},
-  {id:5,title:"Party appears intoxicated at session",standards:"2025-IV, 2025-XII, 2005-IV",protocol:"Don't accuse. Check in privately. Reschedule if impairment is apparent. Ensure safe transportation. Address substance use as a barrier before next session.",donts:"Don't diagnose or label. Don't continue if party can't participate meaningfully. Don't use observation against the party."},
+  {id:5,title:"Party appears intoxicated at session",standards:"2025-IV, 2025-XI, 2005-IV",protocol:"Don't accuse. Check in privately. Reschedule if impairment is apparent. Ensure safe transportation. Address substance use as a barrier before next session.",donts:"Don't diagnose or label. Don't continue if party can't participate meaningfully. Don't use observation against the party."},
   {id:6,title:"Party brings up child maltreatment allegations",standards:"2025-VI, 2025-VIII",protocol:"Acknowledge seriousness without judging validity. Move to separate sessions. Review mandatory reporting obligations. Provide referrals. Assess whether to suspend.",donts:"Don't investigate the allegation. Don't determine if abuse occurred. Don't promise confidentiality conflicting with reporting duties."},
   {id:7,title:"One party agrees to everything too quickly",standards:"2025-I, 2025-V, 2025-IV",protocol:"Explore in caucus. Ask if they feel safe and understand implications. Screen for coercive control. Slow the process. Recommend attorney review before signing.",donts:"Don't finalize if coercion is suspected. Don't ignore the pattern."},
-  {id:8,title:"Party threatens the other during session",standards:"2025-V, 2025-XII, 2025-VIII",protocol:"Intervene immediately. Separate parties. Assess severity. Call law enforcement if needed. Threats may be a confidentiality exception. Terminate if safety cannot be ensured.",donts:"Don't ignore veiled threats. Don't continue without safety assessment."},
+  {id:8,title:"Party threatens the other during session",standards:"2025-V, 2025-XI, 2025-VIII",protocol:"Intervene immediately. Separate parties. Assess severity. Call law enforcement if needed. Threats may be a confidentiality exception. Terminate if safety cannot be ensured.",donts:"Don't ignore veiled threats. Don't continue without safety assessment."},
   {id:9,title:"Mid-case conflict of interest discovered",standards:"2025-VII, 2005-III",protocol:"Disclose to both parties immediately. Assess if impartiality can be maintained. If yes, obtain written waivers. If no, withdraw regardless of party consent. Provide referrals.",donts:"Don't hide the conflict. Don't continue without disclosure. Don't let parties waive a conflict that undermines process integrity."},
   {id:10,title:"Party wants to record the session",standards:"2025-VIII, 2025-IX",protocol:"Review Agreement to Mediate confidentiality terms. Check jurisdiction rules. All parties and mediator must consent. Discuss chilling effect on candor. Address covert recording as violation.",donts:"Don't allow recording without all-party consent. Don't ignore covert recording."},
   {id:11,title:"Party pressures mediator for recommendation",standards:"2025-I, 2025-II, 2025-VII",protocol:"Acknowledge with empathy. Explain mediator facilitates, doesn't recommend. Distinguish from evaluative processes. Recommend consulting an attorney for likely outcomes.",donts:"Don't make outcome recommendations. Don't predict what a judge would do."},
   {id:12,title:"Cultural/religious values conflict with legal norms",standards:"2025-I, 2025-IV, Introduction",protocol:"Approach with cultural humility. Acknowledge importance of values. Ensure parties understand legal framework without imposing it. Explore coexistence. Consider cultural consultant.",donts:"Don't judge cultural practices. Don't let cultural practices mask coercive control."},
-  {id:13,title:"Party's mental health impairs participation",standards:"2025-IV, 2025-XII",protocol:"Don't diagnose. Assess capacity to participate. Consider shorter sessions, breaks, support persons. Suspend if party cannot understand process or make voluntary decisions.",donts:"Don't diagnose. Don't continue if meaningful participation is impossible."},
+  {id:13,title:"Party's mental health impairs participation",standards:"2025-IV, 2025-XI",protocol:"Don't diagnose. Assess capacity to participate. Consider shorter sessions, breaks, support persons. Suspend if party cannot understand process or make voluntary decisions.",donts:"Don't diagnose. Don't continue if meaningful participation is impossible."},
   {id:14,title:"Mediator is subpoenaed to testify",standards:"2025-VIII(E), 2005-V",protocol:"Inform both parties. Review jurisdiction's confidentiality and privilege statutes. Do not testify without court order. Consult own attorney. File motion to quash if appropriate.",donts:"Don't voluntarily testify. Don't produce documents without legal analysis."},
   {id:15,title:"Party wants child to choose which parent",standards:"2025-X, 2025-I",protocol:"Explain children should never choose between parents. Child's voice can be included through indirect methods. Suggest child specialist interview. Focus on child's needs, not 'choice.'",donts:"Don't put children in position of choosing. Don't treat child's stated preference as determinative."},
   {id:16,title:"One party has no attorney, the other does",standards:"2025-II(C), 2025-IV",protocol:"Consider power disparity. Options: pause for Party B to get counsel, bring support person, adjust process. Strongly recommend attorney consultation before signing.",donts:"Don't ignore the imbalance. Don't finalize without recommending counsel for unrepresented party."},
   {id:17,title:"Party discloses plan to relocate with children",standards:"2025-I, 2025-X",protocol:"Acknowledge significance. Explore reasons and implications. Ensure both parties understand legal requirements. Explore modified parenting plans. Recommend independent legal counsel.",donts:"Don't take sides on relocation. Don't ignore the child's perspective."},
   {id:18,title:"Settlement reached under apparent duress",standards:"2025-I, 2025-II",protocol:"Do NOT finalize. Offer cooling-off period. Check with each party in caucus. Recommend attorney review. If duress is apparent, do not allow agreement to proceed.",donts:"Don't rush to close. Don't ignore signs of emotional pressure or exhaustion."},
   {id:19,title:"Technology failure during online session",standards:"2025-IX",protocol:"Have backup communication plan established. Wait reasonable time, then try backup. Do not continue with only one party. Assess safety/confidentiality concerns. Consider alternatives for chronic failures.",donts:"Don't continue one-sided. Don't ignore recurring technology barriers."},
-  {id:20,title:"Party uses mediation to delay court proceedings",standards:"2025-XII, 2005-VI",protocol:"Observe patterns: cancellations, new issues, stalling. Address directly in caucus. Set timelines. If bad faith persists, terminate. Inform both parties of right to other processes.",donts:"Don't enable delay tactics. Don't continue indefinitely without progress."}
+  {id:20,title:"Party uses mediation to delay court proceedings",standards:"2025-XI, 2005-VI",protocol:"Observe patterns: cancellations, new issues, stalling. Address directly in caucus. Set timelines. If bad faith persists, terminate. Inform both parties of right to other processes.",donts:"Don't enable delay tactics. Don't continue indefinitely without progress."}
 ];
 
 const REF_GUIDES = [
@@ -414,7 +414,7 @@ const REF_GUIDES = [
   {num:"16",title:"Advertising & Marketing",desc:"Truthful advertising standards, qualification representation, and prohibited claims."},
   {num:"17",title:"Ethics & Compliance",desc:"Self-audit procedures, ethical obligations, and compliance monitoring frameworks."},
   {num:"18",title:"Agreement Plain Language",desc:"Plain-language guide explaining common mediation agreement terms for parties."},
-  {num:"19",title:"ODR Standards & AI Guidance",desc:"NCTDR/ICODR Online Dispute Resolution Standards (2022, ISO 32122) and AI Guidance for Third Parties (2026). Nine interdependent standards with AI-specific practice checklists."}
+  {num:"19",title:"ODR Standards & AI Guidance",desc:"NCTDR/ICODR Online Dispute Resolution Standards (2022) and AI Guidance for Third Parties (2026). Nine interdependent standards with AI-specific practice checklists."}
 ];
 
 // ==================== STATE ====================

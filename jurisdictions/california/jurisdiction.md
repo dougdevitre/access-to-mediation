@@ -1,178 +1,91 @@
 # California Jurisdiction Module
 
-> How the 2025 AFCC/ABA Model Standards interact with California law. This is educational information, not legal advice. Verify all citations against current statutes — laws change.
+> How the 2025 AFCC/ABA Model Standards interact with California law. This is educational information, not legal advice. Laws and court rules change. Confirm every point with the current official text, your court's local rules and a California attorney.
+
+**Last checked:** December 25, 2026. Not yet reviewed by a California attorney. See [How this page was checked](#how-this-page-was-checked).
 
 ---
 
-## California Mediation Statutes
+## Court-Connected Custody Mediation
 
-### Family Code 3170-3173 — Mandatory Custody Mediation
+- **[Family Code 3170](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=FAM&sectionNum=3170)**: when custody or visitation is contested in the pleadings, the court must set those issues for mediation. Domestic violence cases are handled by Family Court Services under a separate protocol approved by the Judicial Council.
+- **[Family Code 3183](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=FAM&sectionNum=3183)**: where local rules allow, the mediator may **recommend custody or visitation to the court**. The process is then called "child custody recommending counseling." The parties and their attorneys must get the recommendation in writing before the hearing.
+- **[Family Code 3188](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=FAM&sectionNum=3188)**: some courts may run a confidential program in which the mediator does not make recommendations to the court, with exceptions.
 
-California requires mediation in all contested custody and visitation cases before a court hearing. Key provisions:
-
-- Family Code 3170: If custody or visitation is contested, the court shall set the matter for mediation before or concurrent with the hearing
-- Family Code 3171: Mediation proceedings are conducted under the California Rules of Court
-- Family Code 3172: The mediator may meet with the child if appropriate and in the child's best interest
-- Family Code 3173: The mediator may recommend that counsel be appointed for the child
-
-### Family Code 3160-3186 — Mediation of Custody and Visitation Issues
-
-California provides a comprehensive framework for court-connected custody mediation:
-
-- Family Code 3160: Each superior court shall make mediation services available for custody and visitation disputes
-- Family Code 3161: The purposes of mediation include reducing acrimony, developing a parenting plan that is in the best interest of the child, and ensuring that the child's health, safety, and welfare are adequately considered
-- Family Code 3162: Mediation of contested custody and visitation issues shall be governed by uniform standards of practice adopted by the Judicial Council
-- Family Code 3164: Court-connected mediators must meet specific training and education requirements
-- Family Code 3170: Mandatory mediation before hearing on contested custody or visitation
-
-### Evidence Code 1115-1128 — California Mediation Act
-
-California's general mediation confidentiality framework applies to all mediations (not just family law):
-
-- Evidence Code 1115: Definitions — mediation, mediator, mediation consultation
-- Evidence Code 1117: A mediation is initiated by agreement of the parties or court referral
-- Evidence Code 1118: Conclusion of mediation — by agreement, mediator declaration, or party withdrawal
-- Evidence Code 1119: No evidence of anything said or any writing prepared in connection with mediation is admissible or subject to discovery
-- Evidence Code 1121: A mediator's report, opinion, recommendation, or finding is not admissible
+> **Tell parties first which kind of program they are in.** In a recommending county, what they say may shape a recommendation to the judge.
 
 ---
 
 ## Confidentiality in California
 
-### Evidence Code 1115-1128 — Strong Mediation Confidentiality
+**Two different sets of rules apply. Do not mix them up.**
 
-California is widely recognized as having among the strongest mediation confidentiality protections in the nation. Key provisions:
+| Type of mediation | Main rule |
+|---|---|
+| Court-connected custody mediation (Family Code 3160 and following) | [Family Code 3177](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=FAM&sectionNum=3177): held in private and confidential. What parties tell the mediator is "official information" under Evidence Code 1040. |
+| Private mediation | [Evidence Code 1115 and following](https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=EVID&division=9.&title=&part=&chapter=2.&article=) |
 
-- **Evidence Code 1119**: All communications, negotiations, and settlement discussions during mediation are confidential and inadmissible in any subsequent proceeding
-- **Evidence Code 1119(b)**: No writing prepared for or during mediation is admissible or subject to discovery
-- **Evidence Code 1120**: Evidence otherwise admissible outside mediation does not become inadmissible merely because it was presented during mediation
-- **Evidence Code 1122**: Communications may be disclosed only if all parties and the mediator expressly agree in writing, or the communication is specifically permitted or required by statute
-- **Evidence Code 1125**: Confidentiality protections apply even after mediation concludes
+**[Evidence Code 1117](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=EVID&sectionNum=1117)** says the general mediation confidentiality chapter does **not** apply to custody mediation under Family Code 3160 and following.
 
-### Cassel v. Superior Court (2011) 51 Cal.4th 113
-
-This landmark California Supreme Court decision reinforced and expanded mediation confidentiality protections:
-
-- The court held that private attorney-client discussions during mediation regarding the mediation are protected by mediation confidentiality
-- Even communications between a party and their own attorney concerning mediation strategy are inadmissible
-- This ruling significantly limits legal malpractice claims arising from mediation conduct
-
-### Exceptions to Confidentiality
-
-California's strong protections do have statutory exceptions:
-
-- **Evidence Code 1122**: Disclosure by express written agreement of all parties and the mediator
-- **Evidence Code 1123**: A signed, written settlement agreement reached during mediation is admissible to prove or enforce the agreement
-- **Mandatory reporting**: Child abuse and neglect reporting obligations override mediation confidentiality (Penal Code 11164-11174.3)
-- **Threats of violence**: Communications involving threats of bodily harm may be disclosed
-- **Evidence Code 1126**: Mediation confidentiality does not limit disclosure required by statute (including mandatory reporting statutes)
+[Rule 5.210](https://courts.ca.gov/cms/rules/index/five/rule5_210) says parties must be told the limits on confidentiality, including who can see information shared in mediation.
 
 ---
 
-## Mandatory Reporting in California
+## Reporting Child Abuse and Neglect
 
-### Penal Code 11164-11174.3 — Child Abuse and Neglect Reporting Act (CANRA)
-
-California's mandatory reporting law is one of the most detailed in the nation. Key points for mediators:
-
-**Who must report**: CANRA defines "mandated reporters" in Penal Code 11165.7 and includes a broad list of professionals: teachers, school personnel, social workers, licensed therapists (MFTs, LCSWs, LPCCs), psychologists, physicians, nurses, counselors, clergy members, and many others.
-
-**Important for mediators**: Whether a mediator is a mandatory reporter depends on their professional license:
-
-- Mediators who are licensed therapists (MFTs, LCSWs, LPCCs) are mandatory reporters
-- Mediators who are licensed clinical psychologists are mandatory reporters
-- Mediators who are attorneys are generally not mandatory reporters under CANRA, though ethical obligations may apply
-- Court-connected family mediators who hold professional licenses are mandatory reporters under those licenses
-
-**What to report**: Known or reasonably suspected child abuse or neglect, including physical abuse, sexual abuse, emotional abuse, and neglect.
-
-**Where to report**: Reports are made to the county child protective services agency or law enforcement. Each California county operates its own child abuse reporting hotline. There is no single statewide reporting number.
-
-- **Childhelp National Child Abuse Hotline**: 1-800-422-4453 (available 24/7 for guidance and referral to local agencies)
-- **County-specific hotlines**: Each of California's 58 counties maintains its own reporting line through the county Department of Children and Family Services or equivalent agency
-
-**Timing**: Reports must be made by phone immediately or as soon as practicable, followed by a written report within 36 hours.
-
-**Immunity**: Penal Code 11172(a) provides that mandatory reporters who report in good faith are immune from civil and criminal liability.
-
-> **Practice note**: Even if a mediator is not technically a mandatory reporter under California CANRA, the 2025 Model Standards strongly encourage mediators to act as if they are mandatory reporters when child maltreatment is identified.
+- **Who must report**: people listed as mandated reporters in Penal Code 11165.7. Check whether your license or job is on that list. A mediator may be a mandated reporter through another role.
+- **Anyone may report**: [Penal Code 11166](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PEN&sectionNum=11166) lets any other person report.
+- **When**: mandated reporters call immediately or as soon as practicably possible, and send a written report within 36 hours.
+- **Failure to report**: a misdemeanor, with up to six months in county jail, a fine of up to $1,000, or both.
+- **Where**: your county child welfare agency or law enforcement. In an emergency, call 911.
+- **During court-connected mediation**: Rule 5.210 says mediation is suspended if child abuse or neglect is alleged, until the designated agency investigates and reports back.
 
 ---
 
 ## Domestic Violence and Mediation in California
 
-### Family Code 3181 — Separate Sessions
+**[Family Code 3181](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=FAM&sectionNum=3181)**: where there is a history of domestic violence or a protective order, the mediator **must meet with the parties separately and at separate times** if one of these people asks:
 
-When there is a domestic violence allegation or protective order:
+- A party who alleges domestic violence in a written declaration under penalty of perjury
+- The party protected by the order
 
-- The mediator shall meet with the parties separately and at separate times upon the request of either party or the mediator
-- Separate sessions are a safeguard designed to reduce intimidation and power imbalance
-- The mediator may choose to conduct the entire mediation in separate sessions
+Family Court Services intake forms must tell parties about this right.
 
-### Family Code 3170 — Court Authority to Address Domestic Violence
-
-The court retains discretion in cases involving domestic violence:
-
-- The court may waive the mediation requirement when domestic violence is present
-- Even when mediation proceeds, the court must ensure adequate safety measures are in place
-- Family Code 3044 creates a rebuttable presumption against custody to a parent who has perpetrated domestic violence within the past five years
-
-### Protective Order Interactions
-
-Mediators must be aware of existing protective orders:
-
-- Family Code 6300-6389 governs Domestic Violence Prevention Act (DVPA) restraining orders
-- A mediation session does not suspend or modify the terms of an active protective order
-- Mediators should verify whether protective orders are in effect and ensure that mediation arrangements comply with their terms
-- Staggered arrival and departure times, separate waiting areas, and support persons may be required
+**[Rule 5.215](https://www.courts.ca.gov/cms/rules/index/five/rule5_215)** sets the domestic violence protocol for Family Court Services.
 
 ---
 
 ## Mediator Qualifications in California
 
-### California Rules of Court, Rule 5.210 — Court-Connected Family Mediators
+### [Rule 5.210](https://courts.ca.gov/cms/rules/index/five/rule5_210): Court-connected custody mediators
 
-California has detailed statewide requirements for court-connected family mediators. Rule 5.210 sets minimum qualifications:
+- 40 hours of custody and visitation mediation training within the first six months of employment
+- 8 hours of related continuing education each year, plus the 4-hour domestic violence update in Rule 5.215
+- Performance supervision and peer review
 
-**Education and experience**:
-- A master's degree in psychology, social work, marriage and family therapy, or another behavioral science substantially related to marriage and family interpersonal relationships
-- At least two years of experience in counseling or psychotherapy with families and children
+These rules cover court-connected mediators. Family Code sections and local rules may add education and experience requirements.
 
-**Mediation training**:
-- Completion of 40 or more hours of mediation training
-- Training must include family dynamics, child development, effects of divorce on children, mediation techniques, and applicable law
+### Also expected by the 2025 Model Standards
 
-### California Rules of Court, Rule 5.210(f) — Domestic Violence Training
-
-Court-connected family mediators must complete specific domestic violence training:
-
-- Training in domestic violence issues, including the impact of domestic violence on children
-- Knowledge of local domestic violence resources and safety planning
-- Ability to screen for domestic violence and implement appropriate safeguards
-- Continuing education requirements include domestic violence components
-
-### Private Mediators
-
-California does not require licensure or certification for private mediators. However:
-
-- Professional organizations such as the California Dispute Resolution Council (CDRC) maintain voluntary standards
-- Many courts maintain mediator panels with their own qualification requirements
-- The 2025 Model Standards recommend that all mediators handling child-related disputes meet training levels comparable to Rule 5.210 requirements
+- Specific training in domestic abuse and coercive control before mediating (Standard V(C))
+- Training and expertise in child maltreatment before mediating a case that involves it (Standard VI(A))
+- Ongoing education and peer consultation (Standard XII)
 
 ---
 
-## California-Specific Resources
+## California Resources
 
-- **California Dispute Resolution Council (CDRC)**: Professional organization for mediators; maintains ethical standards and training resources
-- **California Department of Social Services (CDSS)**: Oversees child welfare programs statewide
-- **Childhelp National Child Abuse Hotline**: 1-800-422-4453 (24/7 guidance and referral to local agencies)
-- **National Domestic Violence Hotline**: 1-800-799-7233 (24/7 crisis support and referrals)
-- **California Partnership to End Domestic Violence**: Statewide coalition; maintains a directory of local DV programs
-- **California Courts Self-Help Center**: Resources on family law mediation for self-represented parties (selfhelp.courts.ca.gov)
-- **Legal Aid Association of California**: Directory of free legal services by county
+- **[California Courts Self-Help Guide](https://selfhelp.courts.ca.gov)**: family law information for people without lawyers
+- **National Domestic Violence Hotline**: 1-800-799-7233
+- **Childhelp National Child Abuse Hotline**: 1-800-422-4453
 
 ---
 
-## Template Note
+## How this page was checked
 
-This module follows the jurisdiction template established in the Missouri module. Contributors adding other state modules should cover the same categories: mediation statutes, confidentiality, mandatory reporting, domestic violence, mediator qualifications, and state-specific resources. File naming convention: `jurisdictions/[state-name]/jurisdiction.md`
+| Source | How it was read |
+|---|---|
+| Rules of Court 5.210 and 5.215 | Official court website |
+| Family Code 3170, 3177, 3181, 3183, 3188; Evidence Code 1117; Penal Code 11166 | Published copies on Justia and Public.Law. The links above go to the official site. Compare the text before you rely on it. |
+
+Removed because it could not be confirmed: a claim that Evidence Code 1115-1128 covers all mediation, several section summaries, and a case discussion.

@@ -20,7 +20,7 @@ The Agreement to Mediate should include:
 - [ ] Statement that the mediator will not pressure settlement
 
 ### Self-Determination
-- [ ] Parties may withdraw at any time
+- [ ] Parties may withdraw at any time (in court-ordered mediation, state any limit in local rules; Missouri Rule 88.07 allows a party to end it only after two hours)
 - [ ] Parties may agree or decline any proposal
 - [ ] Parties are encouraged to consult independent attorneys
 

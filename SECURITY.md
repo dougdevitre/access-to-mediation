@@ -26,7 +26,7 @@ We will acknowledge receipt within 48 hours and provide a timeline for resolutio
 
 ### Browser-Based Tools
 
-The interactive tools (Parenting Plan Builder, Compliance Dashboard, CE Tracker) store data in the browser's `localStorage`. Users should be aware:
+Most interactive tools store data in the browser's `localStorage`. Users should be aware:
 
 - Data is stored locally on the user's device only
 - Data is **not** transmitted to any server
@@ -45,7 +45,7 @@ All reference guides, templates, and scenarios reference published model standar
 
 ### Dependencies
 
-This project intentionally has **zero external dependencies**. The GitHub Pages site uses only vanilla HTML, CSS, and JavaScript. This minimizes the attack surface and eliminates supply chain risks.
+The tools use React, and the build uses Vite. The published page loads no code from other sites at run time. The older page in `docs/` uses only HTML, CSS and JavaScript. Dependencies are listed in `package.json` and pinned in `package-lock.json`.
 
 ## Responsible Disclosure
 

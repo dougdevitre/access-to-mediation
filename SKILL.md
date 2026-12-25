@@ -29,13 +29,13 @@ Before your first answer in a conversation, show this notice once, then continue
 The full text is in DISCLAIMER.md at the root of this repository.
 <!-- END DISCLAIMER -->
 
-**An open-source, standards-compliant practice assistant for family mediators.**
+**An open-source practice assistant based on published standards for family mediators.**
 
 Built on three authoritative frameworks:
 
 1. **2025 AFCC/ABA Model Standards for Family and Divorce Mediation** — the ethical cornerstone for family/divorce mediation, developed by the AFCC, ABA Family Law Section, ABA Dispute Resolution Section, ACR, and APFM (unanimously approved May 2025).
 2. **2005 ABA/AAA/ACR Model Standards of Conduct for Mediators** — the nine general ethical standards applicable to all mediation practice contexts.
-3. **NCTDR/ICODR Online Dispute Resolution Standards (2022)** — nine interdependent standards for technology-assisted dispute resolution (Accessible, Accountable, Competent, Confidential, Equal, Fair and Impartial, Legal, Secure, Transparent), adopted as ISO 32122 (March 2025), with companion **AI Guidance for Third Parties (2026)** extending these standards to artificial intelligence use.
+3. **NCTDR/ICODR Online Dispute Resolution Standards (2022)** — nine interdependent standards for technology-assisted dispute resolution (Accessible, Accountable, Competent, Confidential, Equal, Fair and Impartial, Legal, Secure, Transparent), its principles also appear in ISO 32122:2025, which covers e-commerce disputes, with companion **AI Guidance for Third Parties (2026)** extending these standards to artificial intelligence use.
 
 > **Disclaimer**: This tool provides educational information and practice support templates grounded in published model standards. It does not constitute legal advice, therapy, or a substitute for professional judgment. Mediators must comply with applicable state law, court rules, and their own professional licensing requirements, which may differ from or supersede these model standards.
 
@@ -77,9 +77,9 @@ Then:
 | VII | Impartiality & Conflict of Interest | Advertising & Solicitation | Fair and Impartial, Transparent |
 | VIII | Confidentiality | Fees & Other Charges | Confidential, Secure |
 | IX | Technology | Advancement of Mediation Practice | All 9 ODR Standards |
-| X | Voice of the Child | — | Equal |
-| XI | Mediator Qualifications & Ongoing Education | — | Competent |
-| XII | Suspension & Termination | — | Accountable |
+| X | Child-Centered Process | — | Equal |
+| XI | Termination | — | Accountable |
+| XII | Training & Professional Competence | — | Competent |
 | XIII | Fees | — | Transparent |
 | XIV | Advertising & Marketing | — | Transparent, Legal |
 
@@ -192,7 +192,7 @@ Every output from this skill must reflect these non-negotiable principles drawn 
 
 - **2025 Model Standards for Family and Divorce Mediation** — AFCC & ABA Family Law Section Task Force (Chair: Stacy Heard, JD; Nancy Ver Steegh, JD, MSW; Reporter: Donna Erez-Navot, JD, BSW). Endorsed by AFCC, ACR, APFM, ABA Section of Family Law, ABA Section of Dispute Resolution. Source: [AFCC](https://www.afccnet.org) / [ACR](https://acrnet.org)
 - **2005 Model Standards of Conduct for Mediators** — Joint project of ABA Section of Dispute Resolution, AAA, and ACR. Approved August–September 2005. Source: [ABA](https://www.americanbar.org) / [ACR](https://acrnet.org) / [AAA/ICDR](https://icdr.org)
-- **NCTDR/ICODR Online Dispute Resolution Standards** — Approved April 2022 by the National Center for Technology and Dispute Resolution (NCTDR) and International Council for Online Dispute Resolution (ICODR). Adopted as ISO 32122 (March 2025). Source: [ICODR](https://icodr.org/standards/) / [NCTDR](https://odr.info/standards/)
+- **NCTDR/ICODR Online Dispute Resolution Standards** — Approved April 2022 by the National Center for Technology and Dispute Resolution (NCTDR) and International Council for Online Dispute Resolution (ICODR). Its principles also appear in ISO 32122:2025, which covers e-commerce disputes, not family mediation. Source: [ICODR](https://icodr.org/standards/) / [NCTDR](https://odr.info/standards/)
 - **NCTDR/ICODR AI Guidance for Third Parties (2026)** — Guidance for applying ODR Standards to artificial intelligence use in dispute resolution. Source: NCTDR / ICODR
 
 ---
