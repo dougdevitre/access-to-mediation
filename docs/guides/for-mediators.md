@@ -33,7 +33,7 @@ Tool: [Conflict Check](https://mediation.dougdevitre.org/#conflict-check)
 3. Press **Run Conflict Check**, then **Document this check** to save the result.
 
 > [!WARNING]
-> The tool compares names only with your **Client Database** on this device. If the database is empty, it still says "No conflicts found. This case appears clear." Running a check does not add the new parties, so add them yourself. Always check your full records too.
+> The tool compares names only with your **Client Database** on this device. If the database is empty, it says "Not checked." "No match found" covers only the clients you saved. It does not mean there is no conflict. Running a check does not add the new parties, so add them yourself. Always check your full records too.
 
 Use with: [conflict-of-interest disclosure](../../templates/conflict-of-interest-disclosure.md) and [reference 04](../../references/04-impartiality-conflicts.md).
 
@@ -65,7 +65,7 @@ Screen each party **separately and privately** before asking for consent to medi
 4. Press **Download** before you leave the page. Then press **Back** and **Clear All** before you screen the other party.
 
 > [!WARNING]
-> **A result is not a safety clearance.** The tool scores an unanswered item as if nothing was reported. One "No" and 29 blanks reads "Low Risk." A person may also not be ready to tell you. Your training and judgment decide, not the score.
+> **A result is not a safety clearance.** If any item is blank, the tool shows "Incomplete" or "At least" a level, because a blank is not a "No." Even "Low Risk" with all 30 answered is not proof of safety. A person may not be ready to tell you. Your training and judgment decide, not the score.
 
 Never share one party's answers with the other. The downloaded file has sensitive details, so store it securely. Privilege, record requests and mandatory reporting depend on your state and license. Check them before you rely on the word "confidential."
 
