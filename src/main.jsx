@@ -1,9 +1,12 @@
-import { StrictMode, Suspense, lazy, useMemo, useState } from "react";
+import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "../app/print-styles.css";
 
-// Every app/*.jsx default export is a standalone tool.
-const modules = import.meta.glob("../app/*.jsx");
+// Every app/*.jsx default export is a standalone tool. They are all loaded with the page, in one
+// file. If each tool loaded its own file when opened, the website's host could see in its visit
+// records which tool a person opened, such as the Domestic Abuse Risk Assessment.
+// tests/one-file.test.js fails if the build splits them again. See PRIVACY.md.
+const modules = import.meta.glob("../app/*.jsx", { eager: true, import: "default" });
 
 const TOOLS = Object.keys(modules)
   .map((path) => {
@@ -21,7 +24,7 @@ function initialToolId() {
 function Gallery() {
   const [toolId, setToolId] = useState(initialToolId);
   const tool = TOOLS.find((t) => t.id === toolId) ?? TOOLS[0];
-  const Tool = useMemo(() => lazy(modules[tool.path]), [tool.path]);
+  const Tool = modules[tool.path];
 
   const choose = (id) => {
     setToolId(id);
@@ -39,9 +42,7 @@ function Gallery() {
         </select>
       </header>
       <main>
-        <Suspense fallback={<p style={{ padding: 16 }}>Loading…</p>}>
-          <Tool />
-        </Suspense>
+        <Tool key={tool.id} />
       </main>
     </div>
   );
