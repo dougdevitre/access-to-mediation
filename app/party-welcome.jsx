@@ -60,6 +60,9 @@ function saveToStorage(s) {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch {}
 }
 
+/** "mediation-prep" -> "Mediation Prep", the name in the Tool menu. */
+const toolName = (id) => id.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+
 export default function PartyWelcome() {
   const stored = loadFromStorage();
   const [activePath, setActivePath] = useState(stored?.activePath || null);
@@ -124,10 +127,11 @@ export default function PartyWelcome() {
                   Step {i + 1}: {step.label}
                 </div>
                 <div style={{ fontSize: 13, color: "#475569", marginTop: 2 }}>{step.step}</div>
+                {/* Opens the tool on the tools page. src/main.jsx follows these links without adding to the browser's history. */}
                 {step.tool && (
-                  <div style={{ fontSize: 12, color: "#2563eb", marginTop: 4 }}>
-                    Tool: app/{step.tool}.jsx
-                  </div>
+                  <a href={`#${step.tool}`} style={{ display: "inline-block", minHeight: 24, lineHeight: "24px", marginTop: 4, fontSize: 13, color: "#1d4ed8" }}>
+                    Open {toolName(step.tool)}
+                  </a>
                 )}
               </div>
             </div>
@@ -139,7 +143,7 @@ export default function PartyWelcome() {
         </div>
 
         <div style={{ marginTop: 16, padding: 10, background: "#eff6ff", borderRadius: 8, fontSize: 12, color: "#1e40af" }}>
-          Each step links to a specific tool. Open the tools in separate tabs/windows and come back here to check off your progress.
+          Press a link to open that tool. To return here, press <strong>Back to Party Welcome</strong> at the top of the page. Your check marks stay saved on this device.
         </div>
       </div>
     );
@@ -170,7 +174,7 @@ export default function PartyWelcome() {
       <div style={{ marginTop: 20, padding: 16, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0" }}>
         <h3 style={{ margin: "0 0 8px", fontSize: 15, color: "#0f172a" }}>What is mediation?</h3>
         <p style={{ margin: 0, fontSize: 13, color: "#475569", lineHeight: 1.6 }}>
-          Mediation is a <strong>voluntary</strong> process where a neutral mediator helps you and the other party communicate and reach your own agreements. The mediator doesn't take sides, doesn't give legal advice, and doesn't make decisions for you. You're always free to say no to any proposal and to walk away at any time.
+          Mediation is a <strong>voluntary</strong> process where a neutral mediator helps you and the other party communicate and reach your own agreements. The mediator doesn't take sides, doesn't give legal advice, and doesn't make decisions for you. You can always say no to any proposal. If a court ordered your mediation, ask if there is a rule about when you can end it. <strong>If you feel unsafe, do not wait.</strong> Tell the mediator in private. If you are in danger, leave and call 911.
         </p>
       </div>
 

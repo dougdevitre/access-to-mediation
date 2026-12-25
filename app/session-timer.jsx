@@ -16,21 +16,71 @@ const FORMATS = [
   { id: "phone", label: "Phone" },
 ];
 
-function loadFromStorage() {
+const DEFAULT_SETTINGS = { hourlyRate: "250", defaultType: "joint", defaultFormat: "in-person", caseLabel: "" };
+
+// Past this, a timer was probably left running. The person is asked to check it before it is billed.
+const LONG_SESSION_MS = 4 * 3600000;
+
+/*
+ * What is saved: { sessions, settings, active }. `active` is the session being timed now, or null:
+ *   startedAt     when Start Session was pressed
+ *   bankedMs      time counted up to the last pause
+ *   runningSince  when it last started or resumed, or null while it is paused
+ *
+ * The clock is worked out from these times, so a session keeps going when another tool is opened or
+ * the page is reloaded. Save only when a button is pressed, never on each tick: Quick exit deletes
+ * what is saved, and a tick a moment later would put it back.
+ */
+function isActive(a) {
+  return Boolean(a) && Number.isFinite(a.startedAt) && Number.isFinite(a.bankedMs) && (a.runningSince === null || Number.isFinite(a.runningSince));
+}
+
+/** What is saved now, or null when this browser blocks storage. */
+function readSaved() {
+  let text;
   try {
-    const data = localStorage.getItem(STORAGE_KEY);
-    return data ? JSON.parse(data) : { sessions: [], settings: { hourlyRate: "250", defaultType: "joint", defaultFormat: "in-person", caseLabel: "" } };
+    text = localStorage.getItem(STORAGE_KEY);
   } catch {
-    return { sessions: [], settings: { hourlyRate: "250", defaultType: "joint", defaultFormat: "in-person", caseLabel: "" } };
+    return null;
+  }
+  let d = null;
+  try {
+    d = JSON.parse(text);
+  } catch {
+    // damaged: start again
+  }
+  return {
+    sessions: Array.isArray(d?.sessions) ? d.sessions : [],
+    settings: { ...DEFAULT_SETTINGS, ...d?.settings },
+    active: isActive(d?.active) ? d.active : null,
+  };
+}
+
+/** Returns false when storage is full or blocked. */
+function save(data) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    return true;
+  } catch {
+    return false;
   }
 }
 
-function saveToStorage(data) {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-  } catch {
-    // storage full or unavailable
-  }
+function elapsedMs(active, now) {
+  if (!active) return 0;
+  return active.bankedMs + (active.runningSince === null ? 0 : Math.max(0, now - active.runningSince));
+}
+
+/** The date on this device's own clock. toISOString() uses UTC, where a US evening is already tomorrow. */
+function localDay(ms = Date.now()) {
+  const d = new Date(ms);
+  return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+}
+
+function startedText(ms) {
+  const time = new Date(ms).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  if (localDay(ms) === localDay()) return `at ${time}`;
+  return `on ${new Date(ms).toLocaleDateString("en-US", { month: "short", day: "numeric" })} at ${time}`;
 }
 
 function formatTime(ms) {
@@ -70,16 +120,25 @@ function getFormatLabel(id) {
 export default function SessionTimer() {
   // Ties each label to its field, so the field has a name for screen readers.
   const fieldId = useId();
-  const stored = loadFromStorage();
-  const [sessions, setSessions] = useState(stored.sessions || []);
-  const [settings, setSettings] = useState(stored.settings || { hourlyRate: "250", defaultType: "joint", defaultFormat: "in-person", caseLabel: "" });
+  const [data, setData] = useState(() => readSaved() ?? { sessions: [], settings: DEFAULT_SETTINGS, active: null });
+  const { sessions, settings, active } = data;
+  const [now, setNow] = useState(() => Date.now());
+  const storageWorks = useRef(true);
 
-  // Timer state
-  const [timerRunning, setTimerRunning] = useState(false);
-  const [timerPaused, setTimerPaused] = useState(false);
-  const [elapsed, setElapsed] = useState(0); // accumulated ms
-  const [startTime, setStartTime] = useState(null); // Date.now() when last started/resumed
-  const intervalRef = useRef(null);
+  // Every change starts from what is saved now, not from this page's copy, so a second tab cannot
+  // log the same session twice or bring back one that was already stopped.
+  const change = (update) => {
+    const latest = (storageWorks.current && readSaved()) || data;
+    const next = { ...latest, ...update(latest) };
+    storageWorks.current = save(next);
+    setData(next);
+  };
+  const setSessions = (update) => change((d) => ({ sessions: update(d.sessions) }));
+  const setSettings = (next) => change(() => ({ settings: next }));
+
+  const timerRunning = active !== null; // true while paused, too
+  const timerPaused = timerRunning && active.runningSince === null;
+  const elapsed = elapsedMs(active, now);
 
   // UI state
   const [activeTab, setActiveTab] = useState("timer"); // timer | log | settings | billing
@@ -92,74 +151,64 @@ export default function SessionTimer() {
   const [filterDateFrom, setFilterDateFrom] = useState("");
   const [filterDateTo, setFilterDateTo] = useState("");
 
+  // Another tab changed what is saved: show it here. This only reads.
   useEffect(() => {
-    saveToStorage({ sessions, settings });
-  }, [sessions, settings]);
-
-  // Timer interval
-  useEffect(() => {
-    if (timerRunning && !timerPaused && startTime) {
-      intervalRef.current = setInterval(() => {
-        setElapsed((prev) => prev + (Date.now() - startTime));
-        setStartTime(Date.now());
-      }, 1000);
-    }
-    return () => {
-      if (intervalRef.current) clearInterval(intervalRef.current);
+    const onStorage = (e) => {
+      const saved = (e.key === STORAGE_KEY || e.key === null) && storageWorks.current && readSaved();
+      if (saved) setData(saved);
     };
-  }, [timerRunning, timerPaused, startTime]);
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
+
+  // Redraw the clock each second. This saves nothing.
+  useEffect(() => {
+    if (!timerRunning || timerPaused) return undefined;
+    const tick = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(tick);
+  }, [timerRunning, timerPaused]);
 
   const rate = parseFloat(settings.hourlyRate) || 0;
   const runningCost = (elapsed / 3600000) * rate;
 
   const handleStart = () => {
-    setTimerRunning(true);
-    setTimerPaused(false);
-    setStartTime(Date.now());
-    setElapsed(0);
+    const at = Date.now();
+    setNow(at);
+    change((d) => (d.active ? {} : { active: { startedAt: at, bankedMs: 0, runningSince: at } }));
   };
 
   const handlePause = () => {
-    if (timerPaused) {
-      // Resume
-      setTimerPaused(false);
-      setStartTime(Date.now());
-    } else {
-      // Pause - accumulate remaining time
-      if (startTime) {
-        setElapsed((prev) => prev + (Date.now() - startTime));
-      }
-      setTimerPaused(true);
-      setStartTime(null);
-      if (intervalRef.current) clearInterval(intervalRef.current);
-    }
+    const at = Date.now();
+    setNow(at);
+    change(({ active: a }) => {
+      if (!a) return {};
+      if (a.runningSince === null) return { active: { ...a, runningSince: at } };
+      return { active: { ...a, bankedMs: elapsedMs(a, at), runningSince: null } };
+    });
   };
 
   const handleStop = () => {
-    // Accumulate any remaining running time
-    let finalElapsed = elapsed;
-    if (startTime && !timerPaused) {
-      finalElapsed += Date.now() - startTime;
-    }
-    if (intervalRef.current) clearInterval(intervalRef.current);
-
-    if (finalElapsed > 0) {
-      const entry = {
-        id: Date.now(),
-        date: new Date().toISOString().slice(0, 10),
-        caseLabel: settings.caseLabel || "Unlabeled",
-        durationMs: finalElapsed,
-        sessionType: settings.defaultType,
-        format: settings.defaultFormat,
-        cost: (finalElapsed / 3600000) * rate,
+    const at = Date.now();
+    let entry = null;
+    change((d) => {
+      const durationMs = elapsedMs(d.active, at);
+      if (durationMs <= 0) return { active: null };
+      entry = {
+        id: at,
+        date: localDay(d.active.startedAt),
+        caseLabel: d.settings.caseLabel || "Unlabeled",
+        durationMs,
+        sessionType: d.settings.defaultType,
+        format: d.settings.defaultFormat,
+        cost: (durationMs / 3600000) * (parseFloat(d.settings.hourlyRate) || 0),
       };
-      setSessions((prev) => [entry, ...prev]);
+      return { active: null, sessions: [entry, ...d.sessions] };
+    });
+    // It is saved either way. A very long one opens for a check, in case the timer was left running.
+    if (entry && entry.durationMs >= LONG_SESSION_MS) {
+      openManualForm(entry);
+      setActiveTab("log");
     }
-
-    setTimerRunning(false);
-    setTimerPaused(false);
-    setElapsed(0);
-    setStartTime(null);
   };
 
   // Manual entry
@@ -176,7 +225,7 @@ export default function SessionTimer() {
     } else {
       setEditingId(null);
       setManualForm({
-        date: new Date().toISOString().slice(0, 10),
+        date: localDay(),
         caseLabel: settings.caseLabel || "",
         durationMin: "",
         sessionType: settings.defaultType,
@@ -212,7 +261,7 @@ export default function SessionTimer() {
 
   const deleteSession = (id) => setSessions((prev) => prev.filter((s) => s.id !== id));
 
-  const clearAll = () => setSessions([]);
+  const clearAll = () => setSessions(() => []);
   const clearByCase = (label) => setSessions((prev) => prev.filter((s) => s.caseLabel !== label));
 
   // Billing
@@ -348,6 +397,16 @@ export default function SessionTimer() {
                 Type: {getTypeLabel(settings.defaultType)} | Format: {getFormatLabel(settings.defaultFormat)}
               </div>
             )}
+            {timerRunning && (
+              <p style={{ margin: "8px 0 0", fontSize: 13, color: "#475569", textAlign: "center" }}>
+                Started {startedText(active.startedAt)}. It {timerPaused ? "stays paused" : "keeps counting"} if you open another tool or close this page.
+              </p>
+            )}
+            {timerRunning && elapsed >= LONG_SESSION_MS && (
+              <p role="status" style={{ margin: "12px 0 0", padding: 10, background: "#fffbeb", border: "1px solid #fcd34d", borderRadius: 8, fontSize: 13, color: "#854d0e" }}>
+                <strong>This timer has counted more than 4 hours.</strong> If the session ended earlier, press Stop & Save. You can then correct the minutes.
+              </p>
+            )}
           </div>
         )}
 
@@ -366,6 +425,11 @@ export default function SessionTimer() {
 
             {showManualForm && (
               <div style={{ padding: 16, marginBottom: 16, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0" }}>
+                {parseFloat(manualForm.durationMin) * 60000 >= LONG_SESSION_MS && (
+                  <p role="status" style={{ margin: "0 0 12px", fontSize: 13, color: "#854d0e" }}>
+                    <strong>This is 4 hours or more.</strong> Check the minutes before you bill for them.
+                  </p>
+                )}
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(max(150px, 40%), 1fr))", gap: 8, marginBottom: 8 }}>
                   <div>
                     <label htmlFor={`${fieldId}-1`} style={labelStyle}>Date *</label>

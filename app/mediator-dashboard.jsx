@@ -12,7 +12,10 @@ const CASE_PHASES = [
     ],
     templates: ["intake-questionnaire.md", "domestic-abuse-screening-checklist.md", "conflict-of-interest-disclosure.md", "agreement-to-mediate.md", "fee-disclosure.md", "technology-consent.md"],
     references: ["01-intake-screening.md", "02-domestic-abuse-screening.md", "03-child-maltreatment.md", "04-impartiality-conflicts.md", "05-agreement-to-mediate.md"],
-    partyTools: ["Mediation Readiness Tool — share with parties to help them prepare", "Financial Disclosure — share with parties to organize finances before first session"],
+    partyTools: [
+      { name: "Mediation Readiness Tool", app: "mediation-prep", desc: "share with parties to help them prepare" },
+      { name: "Financial Disclosure", app: "financial-disclosure", desc: "share with parties to organize finances before first session" },
+    ],
   },
   {
     id: "session",
@@ -25,7 +28,10 @@ const CASE_PHASES = [
     ],
     templates: ["session-notes.md", "safety-plan.md", "parenting-plan-worksheet.md"],
     references: ["07-session-facilitation.md", "08-voice-of-child.md", "09-parenting-plans.md", "10-barriers-modifications.md", "11-confidentiality.md"],
-    partyTools: ["Schedule Visualizer — show parties what different custody patterns look like", "Cost Estimator — help parties understand remaining cost expectations"],
+    partyTools: [
+      { name: "Schedule Visualizer", app: "schedule-visualizer", desc: "show parties what different custody patterns look like" },
+      { name: "Cost Estimator", app: "cost-estimator", desc: "help parties understand remaining cost expectations" },
+    ],
   },
   {
     id: "agreement",
@@ -36,7 +42,10 @@ const CASE_PHASES = [
     ],
     templates: ["mediation-settlement-agreement.md", "mediation-summary.md", "post-mediation-checklist.md", "termination-notice.md"],
     references: ["12-agreement-drafting.md", "13-suspension-termination.md", "18-agreement-plain-language.md"],
-    partyTools: ["Plain-Language Guide — help parties understand what they are signing", "Compliance Tracker — share with parties to track agreement follow-through"],
+    partyTools: [
+      { name: "Plain-Language Guide", desc: "help parties understand what they are signing (references/18-agreement-plain-language.md)" },
+      { name: "Compliance Tracker", app: "compliance-tracker", desc: "share with parties to track agreement follow-through" },
+    ],
   },
   {
     id: "practice",
@@ -65,6 +74,9 @@ function loadFromStorage() {
 function saveToStorage(s) {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch {}
 }
+
+// Opens another tool on the tools page. src/main.jsx follows these links without adding to the browser's history.
+const toolLink = { display: "inline-block", minHeight: 24, lineHeight: "24px", color: "#1d4ed8" };
 
 export default function MediatorDashboard() {
   const stored = loadFromStorage();
@@ -100,9 +112,8 @@ export default function MediatorDashboard() {
         <div style={{ display: "grid", gap: 8, marginBottom: 20 }}>
           {phase.tools.map((t) => (
             <div key={t.app} style={{ ...cardStyle, borderLeft: "4px solid #2563eb" }}>
-              <div style={{ fontSize: 14, fontWeight: 600, color: "#1e293b" }}>{t.name}</div>
+              <a href={`#${t.app}`} style={{ ...toolLink, fontSize: 14, fontWeight: 600 }}>{t.name}</a>
               <div style={{ fontSize: 12, color: "#475569" }}>{t.desc}</div>
-              <div style={{ fontSize: 11, color: "#475569", marginTop: 4 }}>app/{t.app}.jsx</div>
             </div>
           ))}
         </div>
@@ -125,8 +136,10 @@ export default function MediatorDashboard() {
           <>
             <h3 style={{ fontSize: 15, color: "#0f172a", marginBottom: 8 }}>Share with Parties</h3>
             <div style={{ padding: 12, background: "#eff6ff", borderRadius: 8, border: "1px solid #bfdbfe", marginBottom: 20 }}>
-              {phase.partyTools.map((t, i) => (
-                <div key={i} style={{ fontSize: 13, color: "#1e40af", padding: "3px 0" }}>{t}</div>
+              {phase.partyTools.map((t) => (
+                <div key={t.name} style={{ fontSize: 13, color: "#1e40af", padding: "3px 0" }}>
+                  {t.app ? <a href={`#${t.app}`} style={toolLink}>{t.name}</a> : t.name} — {t.desc}
+                </div>
               ))}
             </div>
           </>
@@ -203,11 +216,11 @@ export default function MediatorDashboard() {
 
       <div style={{ marginTop: 16, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
         <div style={{ padding: 12, background: "#f0fdf4", borderRadius: 8, border: "1px solid #bbf7d0", textAlign: "center" }}>
-          <div style={{ fontSize: 24, fontWeight: 700, color: "#166534" }}>11</div>
+          <div style={{ fontSize: 24, fontWeight: 700, color: "#166534" }}>20</div>
           <div style={{ fontSize: 12, color: "#166534" }}>Interactive Tools</div>
         </div>
         <div style={{ padding: 12, background: "#eff6ff", borderRadius: 8, border: "1px solid #bfdbfe", textAlign: "center" }}>
-          <div style={{ fontSize: 24, fontWeight: 700, color: "#1d4ed8" }}>14</div>
+          <div style={{ fontSize: 24, fontWeight: 700, color: "#1d4ed8" }}>15</div>
           <div style={{ fontSize: 12, color: "#1e40af" }}>Practice Templates</div>
         </div>
         <div style={{ padding: 12, background: "#fefce8", borderRadius: 8, border: "1px solid #fde68a", textAlign: "center" }}>
