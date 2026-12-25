@@ -219,7 +219,8 @@ export default function MediationPrep() {
           <div style={cardStyle}>
             <h3 style={{ margin: "0 0 12px", fontSize: 16, color: "#0f172a" }}>What to Know Before You Start</h3>
             <ul style={{ margin: 0, paddingLeft: 20, fontSize: 14, color: "#334155", lineHeight: 1.8 }}>
-              <li><strong>It's voluntary</strong> — you can leave at any time and are never forced to agree to anything</li>
+              <li><strong>It's voluntary</strong> — you are never forced to agree to anything. If a court ordered your mediation, ask if there is a rule about when you can end it</li>
+              <li><strong>Your safety comes first</strong> — if you feel unsafe, do not wait. Tell the mediator in private. If you are in danger, leave and call 911</li>
               <li><strong>It's confidential</strong> — what's said in mediation generally stays in mediation (with limited exceptions like child safety)</li>
               <li><strong>The mediator is neutral</strong> — they won't tell you what to do or take sides</li>
               <li><strong>You should consult an attorney</strong> — the mediator cannot give you legal advice; have a lawyer review any agreement</li>

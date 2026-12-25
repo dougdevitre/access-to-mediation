@@ -97,7 +97,7 @@ Parallel parenting is often used when conflict is high. It's not a failure — i
 - What both parties agree to share
 
 ### Self-Determination
-**What it means**: It's YOUR agreement. The mediator will not tell you what to do, pressure you to settle, or decide anything for you. You can accept or reject any proposal. You can walk away at any time.
+**What it means**: It's YOUR agreement. The mediator will not tell you what to do, pressure you to settle, or decide anything for you. You can accept or reject any proposal. You can usually end mediation at any time, but if a court ordered it, a court rule may limit when. In Missouri, for example, a person can end court-ordered mediation only after two hours. If you feel unsafe, do not wait: tell the mediator in private, and if you are in danger, leave and call 911.
 
 ### Informed Decision-Making
 **What it means**: You should have enough information to make good decisions. This includes:

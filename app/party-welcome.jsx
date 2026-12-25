@@ -170,7 +170,7 @@ export default function PartyWelcome() {
       <div style={{ marginTop: 20, padding: 16, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0" }}>
         <h3 style={{ margin: "0 0 8px", fontSize: 15, color: "#0f172a" }}>What is mediation?</h3>
         <p style={{ margin: 0, fontSize: 13, color: "#475569", lineHeight: 1.6 }}>
-          Mediation is a <strong>voluntary</strong> process where a neutral mediator helps you and the other party communicate and reach your own agreements. The mediator doesn't take sides, doesn't give legal advice, and doesn't make decisions for you. You're always free to say no to any proposal and to walk away at any time.
+          Mediation is a <strong>voluntary</strong> process where a neutral mediator helps you and the other party communicate and reach your own agreements. The mediator doesn't take sides, doesn't give legal advice, and doesn't make decisions for you. You can always say no to any proposal. If a court ordered your mediation, ask if there is a rule about when you can end it. <strong>If you feel unsafe, do not wait.</strong> Tell the mediator in private. If you are in danger, leave and call 911.
         </p>
       </div>
 
