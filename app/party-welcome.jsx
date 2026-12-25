@@ -60,6 +60,9 @@ function saveToStorage(s) {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch {}
 }
 
+/** "mediation-prep" -> "Mediation Prep", the name in the Tool menu. */
+const toolName = (id) => id.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+
 export default function PartyWelcome() {
   const stored = loadFromStorage();
   const [activePath, setActivePath] = useState(stored?.activePath || null);
@@ -124,10 +127,11 @@ export default function PartyWelcome() {
                   Step {i + 1}: {step.label}
                 </div>
                 <div style={{ fontSize: 13, color: "#475569", marginTop: 2 }}>{step.step}</div>
+                {/* Opens the tool on the tools page. src/main.jsx follows these links without adding to the browser's history. */}
                 {step.tool && (
-                  <div style={{ fontSize: 12, color: "#2563eb", marginTop: 4 }}>
-                    Tool: app/{step.tool}.jsx
-                  </div>
+                  <a href={`#${step.tool}`} style={{ display: "inline-block", minHeight: 24, lineHeight: "24px", marginTop: 4, fontSize: 13, color: "#1d4ed8" }}>
+                    Open {toolName(step.tool)}
+                  </a>
                 )}
               </div>
             </div>
@@ -139,7 +143,7 @@ export default function PartyWelcome() {
         </div>
 
         <div style={{ marginTop: 16, padding: 10, background: "#eff6ff", borderRadius: 8, fontSize: 12, color: "#1e40af" }}>
-          Each step links to a specific tool. Open the tools in separate tabs/windows and come back here to check off your progress.
+          Press a link to open that tool. To return here, press <strong>Back to Party Welcome</strong> at the top of the page. Your check marks stay saved on this device.
         </div>
       </div>
     );

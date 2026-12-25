@@ -242,7 +242,16 @@ export default function DecisionEngine() {
             <div style={{ fontSize: 14, color: "#334155", lineHeight: 1.6, marginBottom: 12 }}>{result.text}</div>
             <div style={{ fontSize: 12, color: "#2563eb", fontStyle: "italic", marginBottom: 8 }}>{result.standard}</div>
             <div style={{ fontSize: 12, color: "#475569" }}>
-              <strong>References:</strong> {result.refs.join(", ")}
+              <strong>References:</strong>{" "}
+              {result.refs.map((r, i) => {
+                const tool = /^app\/([\w-]+)\.jsx$/.exec(r)?.[1];
+                return (
+                  <span key={r}>
+                    {i > 0 && ", "}
+                    {tool ? <a href={`#${tool}`} style={{ color: "#1d4ed8" }}>{tool.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())} tool</a> : r}
+                  </span>
+                );
+              })}
             </div>
           </div>
         )}

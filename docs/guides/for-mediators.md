@@ -17,12 +17,12 @@ These are working aids, not a case management system. Know these limits first.
 | **Quick exit** and **Clear saved data** delete the records from every tool. Quick exit does not ask first. | Press **Quick exit**, or Shift 3 times, only when you mean it. |
 | Intake Workflow, Parenting Plan Builder and Agreement Generator each hold **one case at a time**. | Download, then press **Clear All** (or clear your entries) before the next case. |
 | **Risk Assessment** saves nothing. Switching tools, reloading or closing the page erases the answers. | Finish it and press **Download** before you open anything else. |
-| **Session Timer** loses a running session if you switch tools or reload. | Leave the timer open, or use **Session Log > + Manual Entry**. |
+| **Session Timer** keeps counting if you open another tool or close the page. | Press **Stop & Save** when the session ends. |
 | Anyone who uses this browser can see what is saved. | Use a private work device. Use initials or roles where you can. |
 
 Try the whole path once with made-up names.
 
-**Getting around:** the page opens on **Mediator Dashboard**. It lists the tools, templates and references for each phase, but those names are not links. Use the **Tool** menu at the top, or the links below.
+**Getting around:** on **Mediator Dashboard**, choose a phase, then press a tool's name. To return, press **Back to Mediator Dashboard** at the top. Your browser's own Back button leaves the site. The files it lists are in the [templates](../../templates) and [references](../../references) folders.
 
 ## 1. Check for conflicts
 
@@ -83,7 +83,7 @@ Send each party the [guide for parties](for-parties.md). It starts with safety a
 
 | To do this | Use |
 |:-----------|:----|
-| Track time | [Session Timer](https://mediation.dougdevitre.org/#session-timer). Set your rate and case label in **Settings**, press **Start Session**, then **Stop & Save**. |
+| Track time | [Session Timer](https://mediation.dougdevitre.org/#session-timer). Set your rate and case label in **Settings**, press **Start Session**, then **Stop & Save**. After 4 hours, it asks you to check the minutes. |
 | Send a bill | Session Timer: **Billing > Export Invoice** |
 | Build a parenting plan | [Parenting Plan Builder](https://mediation.dougdevitre.org/#parenting-plan-builder). Check provisions, add notes, then press **View Summary** to see recommended categories you have not covered. |
 | Show a schedule on a calendar | [Schedule Visualizer](https://mediation.dougdevitre.org/#schedule-visualizer) |

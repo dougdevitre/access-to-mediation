@@ -72,7 +72,7 @@ Who to call: **911** in an emergency, the National Domestic Violence Hotline at 
 | We need to divide money, property or debt | **We need to divide finances** | 4 |
 | We already signed an agreement | **We already have an agreement** | 3 |
 
-**To move between tools,** use the **Tool** menu at the top of the page, or the links in this guide. The names in the checklist (like `app/mediation-prep.jsx`) are not links. That one is **Mediation Prep** in the menu.
+**To move between tools,** press the **Open** link under a step in your checklist. To return, press **Back to Party Welcome** at the top. You can also use the **Tool** menu, or the links in this guide. Your browser's own Back button leaves the site.
 
 **You do not have to finish in one sitting.** Your answers stay in the same browser on the same device. They do not move to another phone or computer.
 
