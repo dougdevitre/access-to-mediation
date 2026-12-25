@@ -38,7 +38,9 @@ Every resource in this repository is grounded in these standards, with the appli
 
 ## Live Demo
 
-The 20 interactive tools are moving to **mediation.dougdevitre.org**. Until that address is live, run them on your own computer:
+The 20 interactive tools are online at **[mediation.dougdevitre.org](https://mediation.dougdevitre.org)**. There is nothing to install and no sign-in.
+
+To run them on your own computer instead:
 
 ```bash
 npm ci
@@ -268,7 +270,7 @@ Each tool in `app/` stays a single self-contained file (React only, no local imp
 
 Every tool must show the standard educational notice; `npm run check:notice` fails otherwise. See [PRIVACY.md](PRIVACY.md) for what the tools store.
 
-`vercel.json` holds the hosting settings for the tool gallery: build with Vite, serve `dist/`, and send security headers that keep the tools from loading or sending anything to another site.
+`vercel.json` holds the hosting settings for the tool gallery: build with Vite, serve `dist/`, and send security headers that keep the tools from loading or sending anything to another site. The live site, [mediation.dougdevitre.org](https://mediation.dougdevitre.org), is hosted on Vercel, which publishes every merge to `main`.
 
 ## Repository Structure
 
