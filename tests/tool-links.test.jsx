@@ -26,32 +26,33 @@ beforeEach(() => {
   window.scrollTo.mockClear();
 });
 
-/** Open every screen of both dashboards and collect the links on each. */
-function everyDashboardLink() {
-  const found = [];
-  const collect = (where) => main().querySelectorAll("a").forEach((a) => found.push({ where, name: a.textContent, href: a.getAttribute("href") }));
-  for (const phase of ["Intake & Screening", "Active Mediation", "Agreement & Closure", "Practice Management"]) {
-    menu("mediator-dashboard");
-    fireEvent.click(button(new RegExp(`^${phase}`)));
-    collect(phase);
-    fireEvent.click(button("Back to Dashboard"));
-  }
-  for (const path of ["I'm new to mediation", "We need a parenting plan", "We need to divide finances", "We already have an agreement"]) {
-    menu("party-welcome");
-    fireEvent.click(button(new RegExp(`^${path}`)));
-    collect(path);
-    fireEvent.click(button("Back"));
-  }
-  return found;
+/** Open each screen of a dashboard, by the start of its button's words, and collect the links there. */
+function linksOn(dashboard, screens, back) {
+  return screens.flatMap((name) => {
+    menu(dashboard);
+    fireEvent.click(button(new RegExp(`^${name}`)));
+    const found = [...main().querySelectorAll("a")].map((a) => ({ where: name, name: a.textContent, href: a.getAttribute("href") }));
+    fireEvent.click(button(back));
+    return found;
+  });
 }
+const mediatorLinks = () => linksOn("mediator-dashboard", ["Intake & Screening", "Active Mediation", "Agreement & Closure", "Practice Management"], "Back to Dashboard");
+const partyLinks = () => linksOn("party-welcome", ["I'm new to mediation", "We need a parenting plan", "We need to divide finances", "We already have an agreement"], "Back");
 
 describe("tool names on the dashboards", () => {
   it("are links, and every link opens a tool that exists", () => {
     const tools = [...picker().options].map((o) => `#${o.value}`);
-    const links = everyDashboardLink();
-    // Mediator Dashboard: 7 tools and 5 tools to share. Party Welcome: 17 checklist steps.
-    expect(links).toHaveLength(29);
-    for (const { where, name, href } of links) expect(tools, `${where}: ${name}`).toContain(href);
+    const [mediator, party] = [mediatorLinks(), partyLinks()];
+    expect(mediator).toHaveLength(19); // 13 tools and 6 to share with parties
+    expect(party).toHaveLength(17); // checklist steps
+    for (const { where, name, href } of [...mediator, ...party]) expect(tools, `${where}: ${name}`).toContain(href);
+  });
+
+  it("cover every tool on the Mediator Dashboard, so a new one cannot be left out", () => {
+    const listed = new Set(mediatorLinks().map((l) => l.href.slice(1)));
+    const dashboards = ["mediator-dashboard", "party-welcome"];
+    const tools = [...picker().options].map((o) => o.value).filter((id) => !dashboards.includes(id));
+    expect(tools.filter((id) => !listed.has(id))).toEqual([]);
   });
 
   it("are never shown as a file name", () => {

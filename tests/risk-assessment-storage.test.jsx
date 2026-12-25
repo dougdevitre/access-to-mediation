@@ -51,7 +51,7 @@ describe("the abuse screening tool keeps answers in the open page only", () => {
   it("says in its notice that answers are not saved, with the crisis numbers unchanged", () => {
     render(<RiskAssessment />);
     const notice = document.querySelector("[data-educational-notice]").textContent;
-    expect(notice).toContain("This tool does not save your answers: closing or reloading the page clears them.");
+    expect(notice).toContain("This tool does not save your answers: opening another tool, or closing or reloading the page, clears them.");
     expect(notice).not.toContain("is saved only in this browser");
     expect(notice).toContain("In danger now? Call 911. Crisis support: call or text 988. National Domestic Violence Hotline: 1-800-799-7233.");
   });

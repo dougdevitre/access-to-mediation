@@ -74,7 +74,7 @@ Everything runs in your browser, and nothing you type is sent anywhere. See [PRI
 
 ## Interactive Tools
 
-All tools feature **file download/export**, **form validation**, and **ARIA accessibility attributes**. All but one also feature **localStorage persistence** (data survives page refresh). The exception is the Risk Assessment, which never saves answers: closing or reloading the page clears them. Print-friendly CSS included for professional output.
+All tools feature **file download/export**, **form validation**, and **ARIA accessibility attributes**. All but one also feature **localStorage persistence** (data survives page refresh). The exception is the Risk Assessment, which never saves answers: opening another tool, or closing or reloading the page, clears them. Print-friendly CSS included for professional output.
 
 **Safety on the tools page.** The page shows 911 and 988 at the top and opens with one question: "Is anyone in danger right now?" A **Quick exit** button stays at the top of every screen. It opens a weather website in place of the tools and deletes what the tools saved in this browser, without asking. Pressing the Shift key 3 times does the same. Quick exit does not erase browser history, and the page explains how to do that. The code is in `safety/`. See [PRIVACY.md](PRIVACY.md).
 
