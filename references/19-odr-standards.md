@@ -1,12 +1,12 @@
 # 19 — NCTDR/ICODR ODR Standards & AI Guidance
 
-> Standards: NCTDR/ICODR Online Dispute Resolution Standards (2022); NCTDR/ICODR Guidance for Third Parties Using AI (2026); 2025 Family Standard IX (Technology); ISO 32122
+> Standards: NCTDR/ICODR Online Dispute Resolution Standards (2022); NCTDR/ICODR Guidance for Third Parties Using AI (2026); 2025 Family Standard IX (Technology)
 
 ## Purpose
 
 The NCTDR/ICODR Online Dispute Resolution Standards (approved April 2022) provide the authoritative ethical framework for all technology-assisted dispute resolution. The companion AI Guidance (2026) extends these standards to artificial intelligence use by practitioners. Together, they form the third major standards framework applicable to family mediation practice — complementing the 2025 AFCC/ABA and 2005 ABA/AAA/ACR standards already integrated into this toolkit.
 
-These standards were adopted as ISO 32122 by the International Organization for Standardization (March 10, 2025), giving them international recognition across 175 member countries.
+The standards also appear as principles in [ISO 32122:2025](https://www.iso.org/standard/84834.html). That ISO document gives guidance on online dispute resolution for **e-commerce transactions**. It is not a family mediation standard, and following this guide does not mean a practice conforms to it.
 
 > **Source**: NCTDR/ICODR ODR Standards are available at https://odr.info/standards/ and https://icodr.org/standards/
 
@@ -246,7 +246,7 @@ The 2026 AI Guidance includes key questions practitioners should consider before
 |---|---|---|
 | Accessible | IV (Barriers), IX (Technology) | VI (Quality of Process) |
 | Accountable | IX (Technology) | IV (Competence) |
-| Competent | IX (Technology), XI (Qualifications) | IV (Competence) |
+| Competent | IX (Technology), XII (Qualifications) | IV (Competence) |
 | Confidential | VIII (Confidentiality), IX (Technology) | V (Confidentiality) |
 | Equal | I (Self-Determination), IV (Barriers) | I (Self-Determination) |
 | Fair and Impartial | VII (Impartiality) | II (Impartiality), III (Conflicts) |

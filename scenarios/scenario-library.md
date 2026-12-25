@@ -124,7 +124,7 @@
 
 **Situation**: A party arrives at a mediation session showing signs of intoxication (alcohol, drugs, or medication effects) that appear to impair their ability to participate.
 
-**Standards**: 2025-IV (Barriers to Participation), 2025-XII (Suspension/Termination), 2005-IV (Competence)
+**Standards**: 2025-IV (Barriers to Participation), 2025-XI (Suspension/Termination), 2005-IV (Competence)
 
 **Protocol**:
 1. Do not accuse the party of being intoxicated. Observe behavior.
@@ -184,7 +184,7 @@
 
 **Situation**: A party makes a direct or veiled threat toward the other party during a session (in-person or online).
 
-**Standards**: 2025-V (Domestic Abuse), 2025-XII (Suspension/Termination), 2025-VIII (Confidentiality — threat exception)
+**Standards**: 2025-V (Domestic Abuse), 2025-XI (Suspension/Termination), 2025-VIII (Confidentiality — threat exception)
 
 **Protocol**:
 1. Intervene immediately: "I need to pause the conversation right now."
@@ -264,7 +264,7 @@
 
 **Situation**: A party exhibits behavior suggesting a mental health condition that may impair their ability to participate meaningfully (severe anxiety, manic episodes, paranoid ideation, dissociation, etc.).
 
-**Standards**: 2025-IV (Barriers to Participation), 2025-XII (Suspension/Termination)
+**Standards**: 2025-IV (Barriers to Participation), 2025-XI (Suspension/Termination)
 
 **Protocol**:
 1. Do not diagnose. Observe and assess capacity to participate.
@@ -372,7 +372,7 @@
 
 **Situation**: One party appears to be using the mediation process strategically to delay pending court dates, discovery deadlines, or other litigation milestones, with no genuine intent to reach agreement.
 
-**Standards**: 2025-XII (Suspension/Termination), 2005-VI (Quality of the Process)
+**Standards**: 2025-XI (Suspension/Termination), 2005-VI (Quality of the Process)
 
 **Protocol**:
 1. Observe patterns: repeated cancellations, raising new issues after old ones are resolved, stalling on providing information.

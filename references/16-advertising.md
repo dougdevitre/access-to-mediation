@@ -80,7 +80,7 @@ Ensure truthful, non-deceptive advertising that does not undermine public confid
 | Listing expired certifications or memberships | Misrepresents current qualifications |
 | "Faster, cheaper, and better than court" | Cannot guarantee comparative outcomes |
 | "Certified Mediator" without recognized certification | Misleading title; many "certifications" lack standards |
-| Implying specialization without corresponding training | Violates competence standards (2025-XI) |
+| Implying specialization without corresponding training | Violates competence standards (2025-XII) |
 | Testimonials promising specific results | Suggests guaranteed outcomes |
 | Using "Judge" or "Former Judge" without context | May imply judicial authority in mediation |
 | Claiming court endorsement without appointment | Misrepresents relationship with court system |

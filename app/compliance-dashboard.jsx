@@ -99,7 +99,7 @@ const AUDIT_SECTIONS = [
   },
   {
     title: "Qualifications & Training",
-    standard: "2025-XI, 2005-IV",
+    standard: "2025-XII, 2005-IV",
     level: "SHALL",
     items: [
       "I am qualified by education and training for the cases I mediate",
@@ -121,7 +121,7 @@ const AUDIT_SECTIONS = [
   },
   {
     title: "ODR Standards Compliance",
-    standard: "NCTDR/ICODR 2022, ISO 32122",
+    standard: "NCTDR/ICODR 2022",
     level: "SHALL",
     items: [
       "My ODR platforms are accessible to parties with varying abilities and language needs",

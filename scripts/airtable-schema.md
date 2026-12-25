@@ -21,13 +21,13 @@ CASE-002,self,custody_modification,2026-03-15,2026-04-10,completed,Party A,Party
 | case_type | Single Select | divorce, custody, modification, paternity, other | — |
 | date_opened | Date | | — |
 | date_closed | Date | | — |
-| status | Single Select | intake, active, suspended, completed, terminated | 2025-XII |
+| status | Single Select | intake, active, suspended, completed, terminated | 2025-XI |
 | party_a_name | Text | | — |
 | party_b_name | Text | | — |
 | mediator_name | Text | | — |
 | session_count | Number | | — |
 | total_hours | Number | | — |
-| outcome | Single Select | full_agreement, partial_agreement, no_agreement, terminated_by_mediator, terminated_by_party, pending | 2025-XII |
+| outcome | Single Select | full_agreement, partial_agreement, no_agreement, terminated_by_mediator, terminated_by_party, pending | 2025-XI |
 | dv_screening_completed | Checkbox | yes/no | 2025-V |
 | child_maltreatment_screening_completed | Checkbox | yes/no | 2025-VI |
 | barriers_identified | Multi Select | none, domestic_abuse, substance_use, mental_health, self_represented, language, literacy, cultural, financial, technology | 2025-IV |
@@ -81,8 +81,8 @@ TR-002,Mediator Name,2026-03-01,ODR Best Practices,ACR,3.0,"technology_odr,data_
 | dv_screening | DA screening techniques | V(A) |
 | child_maltreatment | Child maltreatment recognition | VI(A) |
 | mandatory_reporting | Mandatory reporting | VI(B) |
-| technology_odr | Technology & ODR competence | IX(B) |
-| data_security | Data security & privacy | IX(C) |
+| technology_odr | Technology & ODR competence | XII(A) |
+| data_security | Data security & privacy | VIII(F) |
 
 ---
 

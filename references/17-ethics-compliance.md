@@ -83,13 +83,13 @@ Recommended: Quarterly, or after every 10 mediation cases, whichever comes first
 - [ ] I apply safeguards when children are directly involved
 - [ ] I never place children in a position of choosing between parents
 
-### Qualifications & Training (2025-XI, 2005-IV)
+### Qualifications & Training (2025-XII, 2005-IV)
 - [ ] I am qualified by education and training for the cases I mediate
 - [ ] I maintain a training log with dates, topics, and hours
 - [ ] I engage in peer consultation
 - [ ] I recognize and decline cases beyond my competence
 
-### Suspension & Termination (2025-XII)
+### Suspension & Termination (2025-XI)
 - [ ] I suspend or terminate when a party cannot meaningfully participate
 - [ ] I terminate when safety cannot be ensured
 - [ ] I provide referrals when terminating
@@ -112,7 +112,7 @@ Recommended: Quarterly, or after every 10 mediation cases, whichever comes first
 - [ ] I assist newer mediators through training and mentoring
 - [ ] I contribute to the public understanding of mediation
 
-### ODR Standards Compliance (NCTDR/ICODR 2022, ISO 32122)
+### ODR Standards Compliance (NCTDR/ICODR 2022)
 - [ ] My ODR platforms and processes are accessible to parties with varying abilities and language needs
 - [ ] My ODR systems are auditable with human oversight of AI-generated documents and outcomes
 - [ ] I have the competence to use, explain, and evaluate the technology and AI tools in my practice

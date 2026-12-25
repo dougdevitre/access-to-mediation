@@ -1,6 +1,6 @@
 # 13 — Suspension & Termination
 
-> Standards: 2025 Family Standard XII (Suspension & Termination); 2005 General Standard I(A), VI (Quality)
+> Standards: 2025 Family Standard XI (Termination); 2005 General Standard I(A), VI (Quality)
 
 ## Purpose
 
@@ -10,21 +10,31 @@ Define when and how a mediator should suspend or terminate the mediation process
 
 ## Grounds for Suspension or Termination
 
-### Mandatory Grounds (SHALL)
-- A party is unable to meaningfully participate
-- Safety of a party or child cannot be ensured
-- Mediator's impartiality is compromised
-- Mediator discovers a conflict of interest that cannot be waived
+Standard XI(A) says the mediator **should** suspend or terminate mediation when:
 
-### Discretionary Grounds (SHOULD / MAY)
-- Domestic abuse identified and barriers cannot be remediated
-- Child maltreatment alleged and mediator lacks required training
-- A party is acting in bad faith
-- Mediation is being used to harass, delay, or manipulate
+1. A party asks to stop
+2. A participant's safety or a child's wellbeing is threatened
+3. A child has been or may be abducted
+4. A party is unable or unwilling to participate with integrity, including because of domestic abuse or substance use
+5. Mediation is being used for illegal or inappropriate conduct, such as harassment or delay
+6. A party is using mediation to gain an improper advantage
+7. The mediator's impartiality is compromised, or there is a conflict of interest
+8. A party is withholding information needed for informed decisions
+9. The parties are about to reach an agreement that is unconscionable or unsafe
+
+### Where the duty is stronger than "should"
+
+- **Impartiality compromised**: the mediator **shall** withdraw, even if the parties agree to continue (Standard VII(D)).
+- **No specific domestic abuse training**: the mediator **shall not** undertake the mediation (Standard V(C)).
+- **Child maltreatment allegations without relevant training**: the mediator **shall not** undertake the mediation (Standard VI(A)).
+- **State law or court rules** may require more. For example, Missouri Supreme Court Rule 88.07 says the mediator must end court-ordered mediation that would harm a party or the children.
+
+> **This project's practice position**: when safety cannot be ensured, end or suspend mediation. This is stricter than the "should" in Standard XI(A), on purpose.
+
+### Other situations to consider
+
 - An impasse that cannot be resolved
-- A party needs additional information or expert consultation
-- A party needs time to obtain legal counsel
-- Substance use is impairing a party's decision-making during sessions
+- A party needs time for legal advice, more information or an expert
 - The mediator reasonably believes the process is no longer productive
 
 ---

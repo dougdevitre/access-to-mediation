@@ -12,7 +12,7 @@ The intake process ensures each prospective party understands what mediation is,
 
 ### 2025 Standard III — Education of Parties
 
-The mediator **shall** educate potential parties about the mediation process before it begins, including:
+The mediator **shall** give the parties an overview of the process before mediation begins (III(A)). The overview **should** cover:
 
 - Mediation is consensual; the mediator is an impartial facilitator who will not make decisions or pressure settlement
 - The mediator's style and approach
@@ -31,7 +31,8 @@ The mediator **shall**:
 - Meet separately and confidentially with each party to examine capacity for self-determination and informed decision-making
 - Explore barriers: domestic abuse, child maltreatment, behavioral concerns, substance use, self-representation, language barriers, literacy, cultural norms, financial pressure, technology access/competence
 - Assess whether safeguards and process modifications can address barriers
-- Not conduct mediation if any party is unable or unwilling to meaningfully participate
+
+The mediator **should not** conduct mediation if the mediator believes any party is unable or unwilling to meaningfully participate (IV(D)).
 
 ---
 

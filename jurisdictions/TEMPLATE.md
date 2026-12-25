@@ -86,3 +86,13 @@ _Summary of state requirements for mediator certification, training, or qualific
 - Include links to official state statute websites where possible
 - Note the date of last verification
 - Do not provide legal advice — frame everything as educational information
+
+---
+
+## How this page was checked
+
+_Required. List each source, whether you read the official text or a published copy, and the date. Do not include a rule you could not confirm. Say whether an attorney licensed in the state has reviewed the page._
+
+| Source | How it was read | Date |
+|---|---|---|
+| [Citation with link to the official text] | [Official website / published copy] | [YYYY-MM-DD] |

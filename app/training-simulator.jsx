@@ -20,7 +20,7 @@ const SCENARIOS = [
       { text: "Acknowledge the disclosure and suggest the parties take a break to calm down before continuing the joint session.", grade: "partial" },
       { text: "Remind both parties that mediation is voluntary and ask if they want to continue.", grade: "incorrect" },
     ],
-    explanation: "Standard 2025-V(A) requires mediators to screen for domestic abuse and, upon disclosure, immediately ensure party safety. Joint sessions must be suspended and individual caucuses conducted to assess whether mediation is appropriate or safe to continue.",
+    explanation: "Standard 2025-V(A) requires separate, confidential screening and monitoring throughout mediation. V(B) requires asking each party separately whether they are safe and can decide freely. Stopping the joint session and meeting separately lets you do that before deciding whether to continue.",
     whatNotToDo: "Never ask a party to elaborate on abuse in front of the alleged abuser -- this creates immediate danger. Do not simply take a break and resume jointly, as the power dynamic has been fundamentally altered and safety is at risk.",
   },
   {
@@ -32,7 +32,7 @@ const SCENARIOS = [
       { text: "Offer some general guidelines about what courts typically decide in similar cases.", grade: "partial" },
       { text: "Agree to provide a recommendation to help move the process along.", grade: "incorrect" },
     ],
-    explanation: "Standard 2025-III(A) requires mediator impartiality and prohibits recommending outcomes. The mediator's role is to facilitate self-determination. Providing recommendations crosses into advisory territory and compromises neutrality.",
+    explanation: "Standard 2025-I supports the parties' own decisions and bars pressure to settle, and II(B) bars legal advice. The mediator's role is to facilitate self-determination. Providing recommendations crosses into advisory territory and compromises neutrality.",
     whatNotToDo: "Never recommend specific outcomes, even when asked. Do not share what courts 'usually do' as this can be perceived as a recommendation. Redirect parties to their own attorneys for legal advice.",
   },
   {
@@ -44,7 +44,7 @@ const SCENARIOS = [
       { text: "Quietly recuse yourself and refer the case without explaining why.", grade: "partial" },
       { text: "Disclose the relationship only to the connected party and let them decide.", grade: "incorrect" },
     ],
-    explanation: "Standard 2025-III(B) requires disclosure of any actual or potential conflict of interest. Both parties must receive full disclosure and have the opportunity to decide whether to continue. Withdrawal is appropriate if consent is not freely given.",
+    explanation: "Standard 2025-VII(C) requires the mediator to withdraw or promptly disclose a conflict. VII(D) allows the mediator to go on only if impartiality can be maintained and all parties sign an informed, written waiver. If impartiality is compromised, the mediator must withdraw.",
     whatNotToDo: "Never continue without disclosure -- even if you believe you can remain impartial. Do not disclose to only one party, as this creates an information asymmetry that further compromises the process.",
   },
   {
@@ -56,7 +56,7 @@ const SCENARIOS = [
       { text: "Tell the child you'll make sure they get to live with their mother.", grade: "incorrect" },
       { text: "Let the parents know the child has strong feelings about the arrangement without sharing specifics.", grade: "partial" },
     ],
-    explanation: "Standard 2025-X(B) provides that children's voices should be heard but protected. Mediators should explore underlying needs, not amplify surface preferences. Sharing verbatim statements can put the child in the middle and create loyalty conflicts.",
+    explanation: "Standard 2025-X(D) requires telling parents about options for a child's input, and X(F) says to make clear that the child does not decide the parenting plan. Mediators should explore underlying needs, not amplify surface preferences. Sharing verbatim statements can put the child in the middle and create loyalty conflicts.",
     whatNotToDo: "Never share a child's exact words with parents -- this makes the child a messenger and can cause guilt or retaliation. Never promise outcomes to a child or position yourself as their advocate against a parent.",
   },
   {
@@ -68,7 +68,7 @@ const SCENARIOS = [
       { text: "Ask the other party if they're comfortable continuing.", grade: "incorrect" },
       { text: "Take a 30-minute break and offer the party coffee, then reassess.", grade: "partial" },
     ],
-    explanation: "Standard 2025-IV(A) requires that parties have capacity to participate meaningfully. An intoxicated party cannot provide informed consent or make binding decisions. The session must be suspended to protect the integrity of any agreements reached.",
+    explanation: "Standard 2025-IV(D) says a mediator should not mediate when a party cannot meaningfully participate, and XI(A) lists substance use among the reasons to suspend or terminate. An intoxicated party cannot provide informed consent or make binding decisions. The session must be suspended to protect the integrity of any agreements reached.",
     whatNotToDo: "Never continue a session with an impaired party -- any agreement reached would be vulnerable to challenge. Do not defer the safety decision to the other party. Ensure safe transportation before the impaired party leaves.",
   },
   {
@@ -80,7 +80,7 @@ const SCENARIOS = [
       { text: "Suggest the agreeable party might want to think about it overnight.", grade: "partial" },
       { text: "Document the agreements quickly before anyone changes their mind.", grade: "incorrect" },
     ],
-    explanation: "Standard 2025-IV(B) requires mediators to ensure self-determination and informed consent. Rapid capitulation may signal coercion, fear, or lack of understanding. The mediator must assess whether the party is making genuinely voluntary, informed decisions.",
+    explanation: "Standard 2025-I(B) requires mediators to address dynamics that could undermine participation, and I(E) bars pressure to settle. Rapid capitulation may signal coercion, fear, or lack of understanding. The mediator must assess whether the party is making genuinely voluntary, informed decisions.",
     whatNotToDo: "Never rush to finalize an agreement that shows signs of imbalance. Do not assume that because both parties say yes, the process is fair. A mediator has an obligation to ensure informed consent even when it slows down the process.",
   },
   {
@@ -92,7 +92,7 @@ const SCENARIOS = [
       { text: "Restate the ground rules about the mediation process, clarify the role of attorneys in mediation versus litigation, and if the behavior continues, caucus to address it directly.", grade: "correct" },
       { text: "Redirect questions to the client and hope the attorney gets the message.", grade: "partial" },
     ],
-    explanation: "Standard 2025-VII requires mediators to manage the process effectively. Attorneys may attend but must respect the mediation framework. The mediator should address disruptions directly while respecting the attorney's role as advisor, not advocate.",
+    explanation: "Standard 2025-II(C) says a party's attorney should be included if the party asks, unless the law bars it. Attorneys who attend still work within the mediation framework. The mediator should address disruptions directly while respecting the attorney's role as advisor, not advocate.",
     whatNotToDo: "Never allow an attorney to take over the mediation process -- this undermines party self-determination. Do not eject the attorney, as this may prejudice the party's rights. Address the behavior, not the person.",
   },
   {
@@ -104,7 +104,7 @@ const SCENARIOS = [
       { text: "Allow recording only if the other party consents.", grade: "partial" },
       { text: "Let them record but instruct them not to share it.", grade: "incorrect" },
     ],
-    explanation: "Standard 2025-VIII(A) establishes mediation confidentiality. Recording undermines the candor that confidentiality protects. Most agreements to mediate expressly prohibit recording. Even with mutual consent, recording can chill open communication.",
+    explanation: "Standard 2025-VIII covers mediation confidentiality, and VIII(C) says the agreement to mediate should address it, including technology use. Recording undermines the candor that confidentiality protects. Most agreements to mediate expressly prohibit recording. Even with mutual consent, recording can chill open communication.",
     whatNotToDo: "Never allow recording without reviewing the confidentiality agreement and applicable law. Do not assume mutual consent resolves the issue -- the chilling effect on candor persists regardless of consent.",
   },
   {
@@ -116,7 +116,7 @@ const SCENARIOS = [
       { text: "Note the discrepancy neutrally, ask both parties to ensure disclosures are complete, remind them of their obligation for full disclosure, and recommend independent financial review before finalizing agreements.", grade: "correct" },
       { text: "Mention the discrepancy privately to the other party's attorney.", grade: "partial" },
     ],
-    explanation: "Standard 2025-IV(C) requires that agreements be based on complete and accurate information. Mediators should flag apparent gaps without accusation and ensure both parties have access to adequate financial information before reaching binding agreements.",
+    explanation: "Standard 2025-II(A) requires mediators to facilitate safe and accurate disclosure, and XI(A) lists withheld information among the reasons to suspend or terminate. Mediators should flag apparent gaps without accusation and ensure both parties have access to adequate financial information before reaching binding agreements.",
     whatNotToDo: "Never ignore apparent disclosure gaps -- agreements based on incomplete information are unfair and may be voidable. Do not make accusations or take sides. Do not share concerns with only one party, as this compromises impartiality.",
   },
   {
@@ -128,7 +128,7 @@ const SCENARIOS = [
       { text: "Suspend the session, contact the disconnected party to confirm they are safe and not under duress, offer technical support or alternative connection methods, and only resume when both parties can participate equally.", grade: "correct" },
       { text: "Ask the connected party to relay information to the other party.", grade: "incorrect" },
     ],
-    explanation: "Standard 2025-IX(B) requires technological competence and equal access. Both parties must be able to participate fully. Continuing with unequal access undermines fairness. Always verify safety when contact is unexpectedly lost in ODR.",
+    explanation: "Standard 2025-IX(A) says to assess each participant's ability to use the technology, and IX(E) says to adapt it to their needs. Both parties must be able to participate fully. Continuing with unequal access undermines fairness. Always verify safety when contact is unexpectedly lost in ODR.",
     whatNotToDo: "Never continue substantive discussions with only one party present. Do not assume a disconnection is purely technical -- verify the party is safe. Do not use one party as a messenger to the other.",
   },
   {
@@ -140,7 +140,7 @@ const SCENARIOS = [
       { text: "Ask the threatening party to apologize and remind them of the ground rules.", grade: "partial" },
       { text: "Tell the threatened party they can call the police if they feel unsafe.", grade: "incorrect" },
     ],
-    explanation: "Standard 2025-V(B) requires mediators to respond to threats immediately. A direct threat with specific knowledge ('I know where you live') elevates the risk level. The mediator must stop the session, assess danger, and may have reporting obligations.",
+    explanation: "Standard 2025-XI(A) lists a threat to a participant's safety among the reasons to suspend or terminate, and XI(B) says to do so in a way that reduces the risk of harm. A direct threat with specific knowledge ('I know where you live') elevates the risk level. The mediator must stop the session, assess danger, and may have reporting obligations.",
     whatNotToDo: "Never minimize threats or continue the session after a direct threat is made. Do not simply ask for an apology -- this normalizes threatening behavior. The mediator has a duty to act, not defer safety decisions to the threatened party.",
   },
   {
@@ -152,7 +152,7 @@ const SCENARIOS = [
       { text: "Acknowledge and respect the cultural context while ensuring each party can express their own views. Caucus privately with the mother to ensure she is participating voluntarily. Ensure the children's best interests are centered, as required by law.", grade: "correct" },
       { text: "Suggest they consult a cultural mediator instead.", grade: "partial" },
     ],
-    explanation: "Standard 2025-Intro and 2025-IV(B) require cultural competence alongside self-determination. Respecting culture does not override the obligation to ensure voluntary participation and the legal standard of children's best interests. Private caucuses can reveal coercion.",
+    explanation: "Standard 2025-IV(B) requires exploring barriers to participation privately, and X(B) says mediators should be trained on how culture and religion affect parenting and mediation. Respecting culture does not override the obligation to ensure voluntary participation and the legal standard of children's best interests. Private caucuses can reveal coercion.",
     whatNotToDo: "Never defer entirely to cultural norms when a party appears distressed or coerced. Equally, never dismiss cultural values -- work within them while ensuring legal standards and voluntary participation are met.",
   },
 ];
