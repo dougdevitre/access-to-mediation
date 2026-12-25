@@ -36,6 +36,26 @@ function fuzzyMatch(query, target) {
   return null;
 }
 
+/**
+ * What a check can honestly say (exported for tests). The tool compares names
+ * only with the clients saved in this browser, so no match is never "clear".
+ * clientCount is missing on checks saved by an earlier version.
+ */
+export function describeCheck({ matchCount, clientCount }) {
+  if (matchCount > 0) return { status: "match", short: `${matchCount} conflict(s)`, report: `${matchCount} POTENTIAL CONFLICT(S) DETECTED` };
+  if (clientCount === 0) return {
+    status: "not-checked", short: "Not checked: no saved clients", report: "NOT CHECKED - CLIENT DATABASE WAS EMPTY",
+    title: "Not checked. Your Client Database is empty.",
+    detail: "There was nothing to compare these names with. Add your past and current clients, then run the check again. Check your full records too.",
+  };
+  const scope = clientCount === undefined ? "the saved clients (number not recorded)" : `${clientCount} saved client${clientCount === 1 ? "" : "s"}`;
+  return {
+    status: "no-match", short: `No match in ${scope}`, report: `NO MATCH FOUND IN ${scope.toUpperCase()}`,
+    title: `No match found in ${scope}.`,
+    detail: "This does not mean there is no conflict. Check your full records and think about other ties to the parties, their attorneys and related people.",
+  };
+}
+
 const wrap = { fontFamily: "system-ui, sans-serif", maxWidth: 700, margin: "0 auto", padding: 24, color: "#1e293b" };
 const card = { background: "#fff", border: "1px solid #e2e8f0", borderRadius: 10, padding: 20, marginBottom: 16 };
 const inputStyle = { width: "100%", padding: "8px 10px", border: "1px solid #cbd5e1", borderRadius: 6, fontSize: 14, fontFamily: "inherit", boxSizing: "border-box" };
@@ -97,7 +117,7 @@ export default function ConflictCheck() {
         }
       }
     }
-    const checkResult = { id: Date.now().toString(), date: new Date().toISOString(), query: { ...checkForm }, matchCount: matches.length, matches };
+    const checkResult = { id: Date.now().toString(), date: new Date().toISOString(), query: { ...checkForm }, matchCount: matches.length, clientCount: clients.length, matches };
     setResults(checkResult);
     setHistory([checkResult, ...history]);
   };
@@ -109,7 +129,8 @@ export default function ConflictCheck() {
     if (r.query.attorneyA) lines.push(`  Attorney A: ${r.query.attorneyA}`);
     if (r.query.attorneyB) lines.push(`  Attorney B: ${r.query.attorneyB}`);
     if (r.query.related) lines.push(`  Related: ${r.query.related}`);
-    lines.push(``, `RESULT: ${r.matchCount === 0 ? "NO CONFLICTS FOUND" : `${r.matchCount} POTENTIAL CONFLICT(S) DETECTED`}`, ``);
+    lines.push(``, `RESULT: ${describeCheck(r).report}`, ``);
+    if (describeCheck(r).detail) lines.push(describeCheck(r).detail, ``);
     if (r.matches.length > 0) {
       lines.push(`DETAILS:`);
       r.matches.forEach((m, i) => { lines.push(`  ${i + 1}. "${m.queryName}" (${m.queryRole}) matched "${m.matchedName}" — ${m.conflictType} (${m.matchType} match)`, `     Case: ${m.client.caseNumber || "N/A"} | Type: ${m.client.caseType || "N/A"} | Role: ${roleLabel(m.client.role)} | Status: ${m.client.status}`); });
@@ -153,7 +174,10 @@ export default function ConflictCheck() {
           {results && (
             <div style={{ marginTop: 16 }}>
               {results.matchCount === 0 && (
-                <div style={{ padding: 16, background: "#f0fdf4", border: "1px solid #86efac", borderRadius: 8, color: "#166534", fontWeight: 600 }}>No conflicts found. This case appears clear.</div>
+                <div role="status" style={{ padding: 16, borderRadius: 8, ...(describeCheck(results).status === "not-checked" ? { background: "#fffbeb", border: "1px solid #fcd34d", color: "#854d0e" } : { background: "#f8fafc", border: "1px solid #cbd5e1", color: "#1e293b" }) }}>
+                  <div style={{ fontWeight: 700, marginBottom: 4 }}>{describeCheck(results).title}</div>
+                  <div style={{ fontSize: 13 }}>{describeCheck(results).detail}</div>
+                </div>
               )}
               {results.matches.filter(m => m.matchType === "exact" || m.matchType === "partial").length > 0 && (
                 <div style={{ padding: 16, background: "#fef2f2", border: "1px solid #fca5a5", borderRadius: 8, marginBottom: 8 }}>
@@ -227,11 +251,11 @@ export default function ConflictCheck() {
           <h3 style={{ margin: "0 0 12px", fontSize: 16, color: "#0f172a" }}>Check History</h3>
           {history.length === 0 && <div style={{ padding: 20, textAlign: "center", color: "#475569", fontSize: 14 }}>No conflict checks performed yet.</div>}
           {history.map(h => (
-            <div key={h.id} style={{ padding: 12, marginBottom: 8, background: "#f8fafc", borderRadius: 6, border: `1px solid ${h.matchCount === 0 ? "#86efac" : "#fca5a5"}` }}>
+            <div key={h.id} style={{ padding: 12, marginBottom: 8, background: "#f8fafc", borderRadius: 6, border: `1px solid ${{ match: "#fca5a5", "not-checked": "#fcd34d", "no-match": "#cbd5e1" }[describeCheck(h).status]}` }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <div>
                   <div style={{ fontSize: 14, fontWeight: 600, color: "#1e293b" }}>{h.query.partyA} vs. {h.query.partyB}</div>
-                  <div style={{ fontSize: 12, color: "#475569" }}>{new Date(h.date).toLocaleString()} · {h.matchCount === 0 ? <span style={{ color: "#166534" }}>Clear</span> : <span style={{ color: "#b91c1c" }}>{h.matchCount} conflict(s)</span>}</div>
+                  <div style={{ fontSize: 12, color: "#475569" }}>{new Date(h.date).toLocaleString()} · <span style={{ color: { match: "#b91c1c", "not-checked": "#854d0e", "no-match": "#334155" }[describeCheck(h).status] }}>{describeCheck(h).short}</span></div>
                 </div>
                 <button onClick={() => downloadReport(h)} style={btnSecondary}>Download</button>
               </div>

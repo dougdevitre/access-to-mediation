@@ -79,6 +79,15 @@ export const DOMAINS = [
   },
 ];
 
+// Shown instead of a "low" level while any question is still unanswered.
+export const INCOMPLETE_STEPS = [
+  "Do not rely on this result; finish the screening first",
+  "Ask the unanswered questions privately, with each party alone",
+  "If the party does not want to answer, do not press; note it and treat the risk as unknown",
+  "Do not start joint sessions based on an incomplete screening",
+  "In immediate danger: 911. National Domestic Violence Hotline: 1-800-799-7233",
+];
+
 export const PROCESS_MODS = {
   low: [
     "Joint mediation may be appropriate; keep screening throughout the process",
@@ -138,6 +147,9 @@ const isReported = (v) => v === "yes" || v === "sometimes";
  *   - 2+ red flags reported  -> at least "critical"
  *   - 1 red flag reported    -> at least "high"
  *   - any physical-violence or child-safety indicator reported -> at least "moderate"
+ *
+ * A blank is not a "no". While any question is unanswered, a "low" level is
+ * reported as "Incomplete" (noLevelYet), and a higher level is a minimum so far.
  */
 export function scoreRisk(responses) {
   const domainScores = DOMAINS.map((domain) => {
@@ -170,10 +182,17 @@ export function scoreRisk(responses) {
   }
 
   const vals = Object.values(responses);
+  const unanswered = DOMAINS.flatMap((d) => d.indicators)
+    .filter((i) => !["yes", "sometimes", "no"].includes(responses[i.id]));
+  const complete = unanswered.length === 0;
+  const noLevelYet = !complete && riskLevel === "low";
+  const levelLabel = { low: "Low Risk", moderate: "Moderate Risk", high: "High Risk", critical: "Critical Risk" }[riskLevel];
   return {
     domainScores, totalScore, totalMaxScore, overallPct, riskLevel, redFlagsPresent, floorReason,
-    riskColor: { low: "#166534", moderate: "#854d0e", high: "#b91c1c", critical: "#7f1d1d" }[riskLevel],
-    riskLabel: { low: "Low Risk", moderate: "Moderate Risk", high: "High Risk", critical: "Critical Risk" }[riskLevel],
+    unanswered, complete, noLevelYet,
+    riskColor: noLevelYet ? "#854d0e" : { low: "#166534", moderate: "#854d0e", high: "#b91c1c", critical: "#7f1d1d" }[riskLevel],
+    riskLabel: noLevelYet ? "Incomplete: no risk level yet" : complete ? levelLabel : `At least ${levelLabel}`,
+    steps: noLevelYet ? INCOMPLETE_STEPS : PROCESS_MODS[riskLevel],
     yesCount: vals.filter((v) => v === "yes").length,
     sometimesCount: vals.filter((v) => v === "sometimes").length,
   };
@@ -207,17 +226,25 @@ export default function RiskAssessment() {
   const totalIndicators = DOMAINS.reduce((s, d) => s + d.indicators.length, 0);
 
   // Calculate risk score
-  const { domainScores, overallPct, riskLevel, riskColor, riskLabel, yesCount, sometimesCount, redFlagsPresent, floorReason } = useMemo(() => scoreRisk(responses), [responses]);
+  const { domainScores, overallPct, riskLevel, riskColor, riskLabel, yesCount, sometimesCount, floorReason, unanswered, complete, noLevelYet, steps } = useMemo(() => scoreRisk(responses), [responses]);
 
+
+  const answeredNote = (d) => {
+    const blanks = d.indicators.filter((i) => unanswered.includes(i)).length;
+    return blanks > 0 ? ` (${blanks} unanswered)` : "";
+  };
+  // "0%" beside blank questions would look like a good result.
+  const pctText = (d) => (d.pct === 0 && answeredNote(d) ? "—" : `${d.pct}%`);
+  const unansweredText = `${unanswered.length} of ${totalIndicators} questions ${unanswered.length === 1 ? "is" : "are"} unanswered. A blank is not a "no".`;
 
   const exportAssessment = () => {
     const lines = [
       "CONFIDENTIAL — DOMESTIC ABUSE RISK ASSESSMENT", "=".repeat(50),
-      `Date: ${new Date().toLocaleDateString()}`, `Risk Level: ${riskLabel} (${overallPct}%)`, ...(floorReason ? [floorReason] : []),
+      `Date: ${new Date().toLocaleDateString()}`, `Risk Level: ${riskLabel}${complete ? ` (${overallPct}%)` : ""}`, ...(complete ? [] : [unansweredText]), ...(floorReason ? [floorReason] : []),
       `Indicators present: ${yesCount} yes, ${sometimesCount} sometimes, out of ${totalIndicators}`, "",
       "DOMAIN SCORES:", "-".repeat(30),
     ];
-    domainScores.forEach((d) => lines.push(`  ${d.label}: ${d.pct}%`));
+    domainScores.forEach((d) => lines.push(`  ${d.label}: ${pctText(d)}${answeredNote(d)}`));
     lines.push("", "INDICATORS FLAGGED:", "-".repeat(30));
     DOMAINS.forEach((domain) => {
       const flagged = domain.indicators.filter((i) => responses[i.id] === "yes" || responses[i.id] === "sometimes");
@@ -226,8 +253,12 @@ export default function RiskAssessment() {
         flagged.forEach((i) => lines.push(`    [${responses[i.id]}] ${i.label}`));
       }
     });
-    lines.push("", "RECOMMENDED PROCESS MODIFICATIONS:", "-".repeat(30));
-    PROCESS_MODS[riskLevel].forEach((m) => lines.push(`  - ${m}`));
+    if (!complete) {
+      lines.push("", "NOT ANSWERED:", "-".repeat(30));
+      unanswered.forEach((i) => lines.push(`  - ${i.label}`));
+    }
+    lines.push("", noLevelYet ? "BEFORE YOU GO ON:" : "RECOMMENDED PROCESS MODIFICATIONS:", "-".repeat(30));
+    steps.forEach((m) => lines.push(`  - ${m}`));
     if (notes) lines.push("", "MEDIATOR NOTES:", "-".repeat(30), `  ${notes}`);
     lines.push("", "This assessment is a CONFIDENTIAL mediator work product.", "Do NOT share with parties or the court.", "Per 2025 Standard V (Domestic Abuse).");
     downloadFile(lines.join("\n"), `risk-assessment-${new Date().toISOString().slice(0, 10)}.txt`);
@@ -247,9 +278,10 @@ export default function RiskAssessment() {
         </div>
         <EducationalNotice />
 
-        <div style={{ textAlign: "center", padding: 24, background: riskLevel === "low" ? "#f0fdf4" : riskLevel === "moderate" ? "#fefce8" : "#fef2f2", borderRadius: 12, border: `2px solid ${riskColor}`, marginBottom: 16 }}>
+        <div style={{ textAlign: "center", padding: 24, background: noLevelYet ? "#fefce8" : riskLevel === "low" ? "#f0fdf4" : riskLevel === "moderate" ? "#fefce8" : "#fef2f2", borderRadius: 12, border: `2px solid ${riskColor}`, marginBottom: 16 }}>
           <div style={{ fontSize: 36, fontWeight: 700, color: riskColor }}>{riskLabel}</div>
-          <div style={{ fontSize: 16, color: riskColor, marginTop: 4 }}>Score: {overallPct}%</div>
+          {complete && <div style={{ fontSize: 16, color: riskColor, marginTop: 4 }}>Score: {overallPct}%</div>}
+          {!complete && <div role="status" style={{ fontSize: 14, color: riskColor, marginTop: 8, fontWeight: 600 }}>{unansweredText}{noLevelYet ? "" : " The level could be higher."}</div>}
           <div style={{ fontSize: 13, color: "#475569", marginTop: 4 }}>{yesCount} indicators present, {sometimesCount} sometimes</div>
           {floorReason && <div style={{ fontSize: 13, color: riskColor, marginTop: 8, fontWeight: 600 }}>{floorReason}</div>}
         </div>
@@ -257,17 +289,17 @@ export default function RiskAssessment() {
         <h3 style={{ fontSize: 15, color: "#0f172a", marginBottom: 8 }}>Domain Breakdown</h3>
         {domainScores.map((d) => (
           <div key={d.id} style={{ display: "flex", alignItems: "center", gap: 12, padding: "8px 0", borderBottom: "1px solid #f1f5f9" }}>
-            <span style={{ fontSize: 13, color: "#334155", width: 180, flexShrink: 0 }}>{d.label}</span>
+            <span style={{ fontSize: 13, color: "#334155", width: 180, flexShrink: 0 }}>{d.label}{answeredNote(d)}</span>
             <div style={{ flex: 1, height: 8, background: "#e2e8f0", borderRadius: 4, overflow: "hidden" }}>
               <div style={{ height: "100%", width: `${d.pct}%`, background: d.pct >= 50 ? "#dc2626" : d.pct >= 25 ? "#ca8a04" : "#16a34a", borderRadius: 4 }} />
             </div>
-            <span style={{ fontSize: 13, fontWeight: 600, color: d.pct >= 50 ? "#b91c1c" : d.pct >= 25 ? "#854d0e" : "#166534", width: 40, textAlign: "right" }}>{d.pct}%</span>
+            <span style={{ fontSize: 13, fontWeight: 600, color: d.pct >= 50 ? "#b91c1c" : d.pct >= 25 ? "#854d0e" : answeredNote(d) ? "#475569" : "#166534", width: 40, textAlign: "right" }}>{pctText(d)}</span>
           </div>
         ))}
 
-        <h3 style={{ fontSize: 15, color: "#0f172a", marginTop: 20, marginBottom: 8 }}>Recommended Process Modifications</h3>
+        <h3 style={{ fontSize: 15, color: "#0f172a", marginTop: 20, marginBottom: 8 }}>{noLevelYet ? "Before You Go On" : "Recommended Process Modifications"}</h3>
         <div style={{ ...cardStyle, borderLeft: `4px solid ${riskColor}` }}>
-          {PROCESS_MODS[riskLevel].map((mod, i) => (
+          {steps.map((mod, i) => (
             <div key={i} style={{ fontSize: 13, color: "#334155", padding: "4px 0" }}>- {mod}</div>
           ))}
         </div>
