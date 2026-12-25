@@ -5,9 +5,6 @@
 > **Educational information only.** Access to Mediation is not legal, medical, mental health, financial or safety advice, and using it creates no professional relationship. **In danger now? Call 911. For crisis support, call or text 988.** Confirm anything important with the official source or a licensed professional. Read the full [disclaimer](DISCLAIMER.md).
 <!-- END DISCLAIMER -->
 
-> [!IMPORTANT]
-> **Educational information only.** Access to Mediation is not legal, medical, mental health, financial or safety advice, and using it creates no professional relationship. **In danger now? Call 911. For crisis support, call or text 988.** Confirm anything important with the official source or a licensed professional. Read the full [disclaimer](DISCLAIMER.md).
-
 **Free, open-source practice tools for family mediators and the parties they serve — grounded in published model standards, built for real-world use.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -15,8 +12,17 @@
 [![Standards: 2005 ABA/AAA/ACR](https://img.shields.io/badge/Standards-2005%20ABA%2FAAA%2FACR-green.svg)](https://acrnet.org)
 [![Standards: NCTDR/ICODR ODR](https://img.shields.io/badge/Standards-NCTDR%2FICODR%20ODR%202022-green.svg)](https://icodr.org/standards/)
 [![Jurisdictions: 5 States](https://img.shields.io/badge/Jurisdictions-5%20States-orange.svg)](#jurisdiction-modules)
-[![Templates: 14](https://img.shields.io/badge/Templates-14-blueviolet.svg)](#practice-templates)
+[![Templates: 15](https://img.shields.io/badge/Templates-15-blueviolet.svg)](#practice-templates)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+
+**New here? Start with a guide:**
+
+| You are... | Read this |
+|:-----------|:----------|
+| A parent or spouse getting ready for mediation | [Get ready for mediation](docs/guides/for-parties.md) (starts with safety) |
+| A mediator | [Run a case with these tools](docs/guides/for-mediators.md) |
+| A mediator or program deciding if a case should go ahead | [Risks, rubrics and decisions](docs/guides/risks-and-decisions.md) |
+| Anyone checking the rules, sources and limits | [Compliance and disclaimer](docs/guides/compliance-and-disclaimer.md) |
 
 ---
 
@@ -86,7 +92,7 @@ All tools feature **file download/export**, **form validation**, and **ARIA acce
 | **Parenting Plan Builder** | `app/parenting-plan-builder.jsx` | 50+ provisions across 8 categories, per-provision notes, copy-to-clipboard and file download, completeness hints for recommended categories |
 | **Ethics & Compliance Dashboard** | `app/compliance-dashboard.jsx` | 59 audit items across 12 standards areas (incl. ODR Standards & AI Use), progress bar, overall and per-section scoring, separate non-compliant vs. partial gap analysis, downloadable audit report |
 | **CE Training Tracker** | `app/ce-tracker.jsx` | Log and edit training entries, 18 topics mapped to 2025 standards, required vs. optional distinction, gap alerts, downloadable training log |
-| **Agreement Clause Library** | `app/clause-library.jsx` | 40+ searchable pre-written clause templates across 8 categories, copy-to-clipboard, "My Clauses" collection, downloadable clause set for agreement drafting |
+| **Agreement Clause Library** | `app/clause-library.jsx` | 38 searchable pre-written clause templates across 8 categories, copy-to-clipboard, "My Clauses" collection, downloadable clause set for agreement drafting |
 | **Intake Workflow** | `app/intake-workflow.jsx` | 8-step guided intake process (conflict check through case-ready), substep tracking, template links, progress bar, notes per step, exportable checklist |
 | **Session Timer & Billing** | `app/session-timer.jsx` | Start/stop/pause timer, running cost display, session log with case labels, per-case billing summaries, downloadable invoice |
 | **Agreement Generator** | `app/agreement-generator.jsx` | Build complete draft agreements from selected clauses with auto-filled party names, customizable variables, preview, and download |
@@ -96,7 +102,7 @@ All tools feature **file download/export**, **form validation**, and **ARIA acce
 | **Conflict Check Database** | `app/conflict-check.jsx` | Track past clients, auto-detect conflicts when opening new cases, document conflict checks with downloadable reports |
 | **Training Simulator** | `app/training-simulator.jsx` | Interactive scenario-based training with 12 multiple-choice situations, immediate feedback with standards citations, score tracking |
 
-### For Parties (7 tools)
+### For Parties (6 tools)
 
 | Tool | File | Key Features |
 |------|------|-------------|
@@ -106,14 +112,6 @@ All tools feature **file download/export**, **form validation**, and **ARIA acce
 | **Cost Estimator** | `app/cost-estimator.jsx` | Estimate mediation cost based on issues, complexity factors, hourly rate, and fee split — shows session count, hour estimate, and cost range per party |
 | **Compliance Tracker** | `app/compliance-tracker.jsx` | Track whether agreement terms are being followed post-mediation — categorized items, due dates, recurring obligations, overdue alerts, compliance percentage, downloadable report |
 | **Child Support Estimator** | `app/child-support-calc.jsx` | State-specific guideline calculations based on both parents' incomes, number of children, parenting time split, healthcare, and childcare costs |
-
-| Tool | File | Key Features |
-|------|------|-------------|
-| **Mediation Readiness** | `app/mediation-prep.jsx` | 7-step guided preparation: what to expect, issue identification, priority ranking (must-have/important/flexible), children's needs reflection, personalized document checklist, questions for the mediator, downloadable summary |
-| **Financial Disclosure** | `app/financial-disclosure.jsx` | Income (7 sources), expenses (7 categories / 40+ line items), assets (11 categories), debts (9 categories), real-time totals, expense breakdown percentages, net worth, downloadable report |
-| **Schedule Visualizer** | `app/schedule-visualizer.jsx` | See custody schedules on a real calendar — 6 preset patterns (alternating weeks, 2-2-3, 5-2, etc.) plus custom builder, time-split percentages, month navigation, downloadable schedule |
-| **Cost Estimator** | `app/cost-estimator.jsx` | Estimate mediation cost based on issues, complexity factors, hourly rate, and fee split — shows session count, hour estimate, and cost range per party |
-| **Compliance Tracker** | `app/compliance-tracker.jsx` | Track whether agreement terms are being followed post-mediation — categorized items, due dates, recurring obligations, overdue alerts, compliance percentage, downloadable report |
 
 ---
 
@@ -163,10 +161,12 @@ Word format versions: `docs/intake-questionnaire.docx`, `docs/agreement-to-media
 
 ## Quick Start
 
+For step-by-step help, use the [guide for parties](docs/guides/for-parties.md) or the [guide for mediators](docs/guides/for-mediators.md).
+
 ### For Mediators
 1. **Try the tools**: see [Live Demo](#live-demo) above
 2. **Run the Intake Workflow** to ensure every new case follows the complete screening process
-3. **Draft agreements faster** using the Agreement Clause Library's 40+ pre-written templates
+3. **Draft agreements faster** using the Agreement Clause Library's 38 pre-written templates
 4. **Track your time** with the Session Timer for accurate billing
 5. **Run the ethics self-audit** quarterly using the Compliance Dashboard
 6. **Browse** `references/` for standards-based guidance on any mediation task
@@ -285,7 +285,7 @@ access-to-mediation/
 │
 ├── references/                       # 21 standards-based reference guides
 │   ├── 01–19                         # One guide per standards area
-│   ├── workflow-diagrams.md          # 6 Mermaid decision-flow diagrams
+│   ├── workflow-diagrams.md          # 17 Mermaid decision-flow diagrams
 │   └── related-guidelines.md         # Cross-references to other standards
 │
 ├── templates/                        # 15 ready-to-customize Markdown templates
@@ -299,7 +299,7 @@ access-to-mediation/
 │   ├── post-mediation-checklist.md   # Case closure workflow
 │   └── ...                           # + 6 more templates
 │
-├── scenarios/                        # 20 "What do I do when..." practice scenarios
+├── scenarios/                        # 25 "What do I do when..." practice scenarios
 │
 ├── app/                              # 20 interactive React components + utils + print CSS
 │   ├── mediator-dashboard.jsx        # Dashboard: mediator practice hub
@@ -323,7 +323,11 @@ access-to-mediation/
 ├── safety/                           # Quick exit, danger-first question, safety help (plain JS + CSS)
 ├── public/leave.html                 # Where Quick exit goes when JavaScript is off
 │
-├── docs/                             # GitHub Pages site + Word/PowerPoint
+├── docs/                             # User guides, GitHub Pages site, Word/PowerPoint
+│   ├── guides/for-parties.md         # Guide for parents and spouses
+│   ├── guides/for-mediators.md       # Guide for mediators
+│   ├── guides/risks-and-decisions.md # Stop gates, rubrics, risk register
+│   ├── guides/compliance-and-disclaimer.md # Compliance map, state check, sources
 │   ├── index.html                    # Full interactive app (live demo)
 │   ├── intake-questionnaire.docx     # Word template
 │   ├── agreement-to-mediate.docx     # Word template
