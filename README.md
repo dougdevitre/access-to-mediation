@@ -111,7 +111,7 @@ All tools feature **file download/export**, **form validation**, and **ARIA acce
 | **Schedule Visualizer** | `app/schedule-visualizer.jsx` | See custody schedules on a real calendar — 7 preset patterns (alternating weeks, 2-2-3, 5-2, etc.) plus custom builder, time-split percentages, month navigation, downloadable schedule |
 | **Cost Estimator** | `app/cost-estimator.jsx` | Estimate mediation cost based on issues, complexity factors, hourly rate, and fee split — shows session count, hour estimate, and cost range per party |
 | **Compliance Tracker** | `app/compliance-tracker.jsx` | Track whether agreement terms are being followed post-mediation — categorized items, due dates, recurring obligations, overdue alerts, compliance percentage, downloadable report |
-| **Child Support Estimator** | `app/child-support-calc.jsx` | State-specific guideline calculations based on both parents' incomes, number of children, parenting time split, healthcare, and childcare costs |
+| **Child Support Estimator** | `app/child-support-calc.jsx` | Rough estimate of who pays and how much, following the published rules of Missouri, California, New York, Florida and Texas (checked December 2026). Any other state gets a range, or no payer when states would not agree |
 
 ---
 

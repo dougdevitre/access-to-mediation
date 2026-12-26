@@ -91,7 +91,7 @@ Send each party the [guide for parties](for-parties.md). It starts with safety a
 | Handle a hard moment | [Scenario library](../../scenarios/scenario-library.md) |
 | Keep notes | [Session notes template](../../templates/session-notes.md) |
 
-Child Support Calc is for discussion only. For Missouri and most other choices it uses one generic table, not the state's worksheet.
+Child Support Calc is for discussion only. It follows the published rules for Missouri, California, New York, Florida and Texas, as checked in December 2026. Any other state gets a rough range. When states would not agree on who pays, it names no one. Use the state's own worksheet for a real number.
 
 ## 6. Draft the agreement
 
