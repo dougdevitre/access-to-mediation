@@ -553,13 +553,14 @@ function renderCE(){
   const missingReq = reqTopics.filter(t=>!covered.has(t.id));
 
   let h = `<div class="tool-header"><h2>Continuing Education Tracker</h2></div>`;
-  h += `<p style="font-size:.82rem;color:#64748b;margin-bottom:12px">Track training hours against 2025 AFCC/ABA Model Standards requirements</p>`;
+  h += `<p style="font-size:.82rem;color:#64748b;margin-bottom:12px">Log your training hours and the core topics in the 2025 AFCC/ABA Model Standards</p>`;
   h += `<div class="score-grid"><div class="score-card" style="background:#f0fdf4;border-color:#bbf7d0"><div class="val" style="color:#16a34a">${totalHours}</div><div class="slbl" style="color:#166534">Total CE Hours</div></div>`;
-  h += `<div class="score-card" style="background:${missingReq.length===0?"#f0fdf4":"#fef2f2"};border-color:${missingReq.length===0?"#bbf7d0":"#fecaca"}"><div class="val" style="color:${missingReq.length===0?"#16a34a":"#dc2626"}">${coveredReq.length}/${reqTopics.length}</div><div class="slbl" style="color:${missingReq.length===0?"#166534":"#991b1b"}">Required Topics</div></div>`;
-  h += `<div class="score-card" style="background:#eff6ff;border-color:#bfdbfe"><div class="val" style="color:#1d4ed8">${covered.size}/${CE_TOPICS.length}</div><div class="slbl" style="color:#1e40af">All Topics Covered</div></div></div>`;
+  h += `<div class="score-card" style="background:${missingReq.length===0?"#f8fafc":"#fef2f2"};border-color:${missingReq.length===0?"#cbd5e1":"#fecaca"}"><div class="val" style="color:${missingReq.length===0?"#334155":"#dc2626"}">${coveredReq.length}/${reqTopics.length}</div><div class="slbl" style="color:${missingReq.length===0?"#334155":"#991b1b"}">Core Topics With Training Logged</div></div>`;
+  h += `<div class="score-card" style="background:#eff6ff;border-color:#bfdbfe"><div class="val" style="color:#1d4ed8">${covered.size}/${CE_TOPICS.length}</div><div class="slbl" style="color:#1e40af">All Topics With Training Logged</div></div></div>`;
+  h += `<p style="font-size:.82rem;color:#475569;margin-bottom:12px">The 2025 Model Standards set no hours, so this page cannot say you are done. Your state, court or program decides what counts.</p>`;
 
   if(missingReq.length){
-    h += `<div class="gap-alert"><h4>Missing Required Training</h4>`;
+    h += `<div class="gap-alert"><h4>Core topics with no training logged</h4>`;
     missingReq.forEach(t=>{h+=`<div class="g-item">\u2022 ${t.label} <span style="color:#9ca3af">(${t.standard})</span></div>`});
     h += `</div>`;
   }
