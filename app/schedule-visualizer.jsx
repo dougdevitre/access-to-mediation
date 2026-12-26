@@ -4,14 +4,20 @@ const STORAGE_KEY = "mediation-schedule-viz";
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-const PRESETS = [
-  { id: "alternating", name: "Alternating Weeks", desc: "Week on / week off", pattern: [0,0,0,0,0,0,0,1,1,1,1,1,1,1], cycle: 14 },
-  { id: "2-2-3", name: "2-2-3 Rotation", desc: "Two days, two days, three days alternating", pattern: [0,0,1,1,0,0,0,1,1,0,0,1,1,1], cycle: 14 },
-  { id: "5-2", name: "5-2 Schedule", desc: "Five days with one, two with the other", pattern: [0,0,0,0,0,1,1], cycle: 7 },
-  { id: "3-4-4-3", name: "3-4-4-3 Rotation", desc: "3 days, 4 days alternating", pattern: [0,0,0,1,1,1,1,1,1,1,0,0,0,0], cycle: 14 },
-  { id: "every-other-weekend", name: "Every Other Weekend", desc: "Primary parent weekdays, other parent every other weekend", pattern: [0,0,0,0,0,0,0,0,0,0,0,0,1,1], cycle: 14 },
-  { id: "60-40", name: "60/40 Split", desc: "One midweek overnight + every other weekend", pattern: [0,0,0,0,0,0,0,0,0,1,0,0,1,1], cycle: 14 },
-  { id: "custom", name: "Custom Schedule", desc: "Build your own pattern", pattern: [], cycle: 7 },
+/*
+ * 0 is Parent A and 1 is Parent B. A pattern counts from the start date, then repeats. With `weekdays`
+ * it names days of the week, so it counts from the Monday of the start week: a weekend is always
+ * Saturday and Sunday, whatever day the schedule starts on.
+ */
+export const PRESETS = [
+  { id: "alternating", name: "Alternating Weeks", desc: "Week on / week off", pattern: [0,0,0,0,0,0,0,1,1,1,1,1,1,1] },
+  { id: "2-2-3", name: "2-2-3 Rotation", desc: "Two days, two days, three days alternating", pattern: [0,0,1,1,0,0,0,1,1,0,0,1,1,1] },
+  { id: "5-2", name: "5-2 Schedule", desc: "Five days with one, two with the other", pattern: [0,0,0,0,0,1,1] },
+  { id: "3-4-4-3", name: "3-4-4-3 Rotation", desc: "3 days, then 4 with the other parent. The next week they switch: 4 days, then 3", pattern: [0,0,0,1,1,1,1,0,0,0,0,1,1,1] },
+  { id: "every-other-weekend", name: "Every Other Weekend", desc: "Primary parent weekdays, other parent every other weekend", pattern: [0,0,0,0,0,0,0,0,0,0,0,0,1,1], weekdays: true },
+  { id: "60-40", name: "60/40 Split", desc: "Four days with one, three with the other, every week", pattern: [0,0,0,0,1,1,1] },
+  { id: "80-20", name: "80/20 Split", desc: "Every other weekend, plus the Wednesday before it", pattern: [0,0,0,0,0,0,0,0,0,1,0,0,1,1], weekdays: true },
+  { id: "custom", name: "Custom Schedule", desc: "Build your own pattern", pattern: [] },
 ];
 
 function loadFromStorage() {
@@ -23,6 +29,34 @@ function saveToStorage(state) {
 
 function getDaysInMonth(year, month) { return new Date(year, month + 1, 0).getDate(); }
 function getFirstDayOfMonth(year, month) { return new Date(year, month, 1).getDay(); }
+
+/** Today on this device's own clock. toISOString() uses UTC, where a US evening is already tomorrow. */
+function localDay() {
+  const d = new Date();
+  return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+}
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** Whose day it is: 0 for Parent A, 1 for Parent B, or null before the schedule starts. Dates are "YYYY-MM-DD". */
+export function parentOn(date, startDate, { pattern, weekdays }) {
+  // Both are read as midnight UTC, so a clock change in spring or fall never shifts a day.
+  const start = Date.parse(startDate);
+  const target = Date.parse(date);
+  if (!pattern.length || !(target >= start)) return null;
+  const sinceMonday = (new Date(start).getUTCDay() + 6) % 7;
+  const first = weekdays ? start - sinceMonday * DAY_MS : start;
+  return pattern[Math.round((target - first) / DAY_MS) % pattern.length];
+}
+
+/** Each parent's share of the whole pattern, in percent: [Parent A, Parent B]. */
+export function timeShare(pattern) {
+  if (!pattern.length) return [0, 0];
+  const b = Math.round((pattern.filter((p) => p === 1).length / pattern.length) * 100);
+  return [100 - b, b];
+}
+
+const daysText = (n) => `${n} day${n === 1 ? "" : "s"}`;
 
 function downloadFile(content, filename) {
   const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
@@ -39,7 +73,7 @@ export default function ScheduleVisualizer() {
   const [parentB, setParentB] = useState(stored?.parentB || "Parent B");
   const [year, setYear] = useState(stored?.year || new Date().getFullYear());
   const [month, setMonth] = useState(stored?.month ?? new Date().getMonth());
-  const [startDate, setStartDate] = useState(stored?.startDate || new Date().toISOString().slice(0, 10));
+  const [startDate, setStartDate] = useState(stored?.startDate || localDay());
 
   useEffect(() => {
     saveToStorage({ preset, customPattern, parentA, parentB, year, month, startDate });
@@ -47,7 +81,9 @@ export default function ScheduleVisualizer() {
 
   const activePreset = PRESETS.find((p) => p.id === preset);
   const pattern = preset === "custom" ? customPattern : activePreset.pattern;
-  const cycle = preset === "custom" ? customPattern.length : activePreset.cycle;
+  const weekdays = Boolean(activePreset.weekdays);
+  const [shareA, shareB] = timeShare(pattern);
+  const today = localDay();
 
   const toggleCustomDay = (i) => {
     const next = [...customPattern];
@@ -58,17 +94,9 @@ export default function ScheduleVisualizer() {
   const addCustomDay = () => setCustomPattern([...customPattern, 0]);
   const removeCustomDay = () => { if (customPattern.length > 2) setCustomPattern(customPattern.slice(0, -1)); };
 
-  const getParentForDate = (dateStr) => {
-    if (!pattern.length || !cycle) return null;
-    const start = new Date(startDate);
-    const target = new Date(dateStr);
-    const diff = Math.floor((target - start) / (1000 * 60 * 60 * 24));
-    if (diff < 0) return null;
-    const idx = diff % cycle;
-    return pattern[idx];
-  };
+  const getParentForDate = (dateStr) => parentOn(dateStr, startDate, { pattern, weekdays });
 
-  const { calendarDays, countA, countB, pctA, pctB } = useMemo(() => {
+  const { calendarDays, countA, countB } = useMemo(() => {
     const dim = getDaysInMonth(year, month);
     const fd = getFirstDayOfMonth(year, month);
     const days = [];
@@ -82,15 +110,14 @@ export default function ScheduleVisualizer() {
       if (p === 0) a++;
       else if (p === 1) b++;
     });
-    const total = a + b;
-    return { calendarDays: days, countA: a, countB: b, pctA: total > 0 ? Math.round((a / total) * 100) : 0, pctB: total > 0 ? Math.round((b / total) * 100) : 0 };
-  }, [year, month, pattern, cycle, startDate]);
+    return { calendarDays: days, countA: a, countB: b };
+  }, [year, month, pattern, weekdays, startDate]);
 
   const prevMonth = () => { if (month === 0) { setMonth(11); setYear(year - 1); } else setMonth(month - 1); };
   const nextMonth = () => { if (month === 11) { setMonth(0); setYear(year + 1); } else setMonth(month + 1); };
 
   const exportSchedule = () => {
-    const lines = [`CUSTODY SCHEDULE — ${MONTHS[month]} ${year}`, "=".repeat(40), `Schedule: ${activePreset?.name || "Custom"}`, `${parentA}: ${countA} days (${pctA}%)`, `${parentB}: ${countB} days (${pctB}%)`, `Start date: ${startDate}`, ""];
+    const lines = [`CUSTODY SCHEDULE — ${MONTHS[month]} ${year}`, "=".repeat(40), `Schedule: ${activePreset?.name || "Custom"}`, `${parentA}: ${shareA}% of the schedule, ${daysText(countA)} in ${MONTHS[month]}`, `${parentB}: ${shareB}% of the schedule, ${daysText(countB)} in ${MONTHS[month]}`, `Start date: ${startDate}`, ""];
     const weeks = [];
     let week = [];
     calendarDays.forEach((d, i) => { week.push(d); if ((i + 1) % 7 === 0) { weeks.push(week); week = []; } });
@@ -164,15 +191,17 @@ export default function ScheduleVisualizer() {
         </div>
       )}
 
-      {/* Time split summary */}
+      {/* Time split: each parent's share of the whole schedule, then the days in the month on screen */}
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 16 }}>
         <div style={{ textAlign: "center", padding: 12, background: "#dbeafe", borderRadius: 8, border: "1px solid #93c5fd" }}>
-          <div style={{ fontSize: 22, fontWeight: 700, color: "#1e40af" }}>{countA} days ({pctA}%)</div>
+          <div style={{ fontSize: 22, fontWeight: 700, color: "#1e40af" }}>{shareA}%</div>
           <div style={{ fontSize: 13, color: "#1e40af" }}>{parentA}</div>
+          <div style={{ fontSize: 12, color: "#1e40af" }}>{daysText(countA)} in {MONTHS[month]}</div>
         </div>
         <div style={{ textAlign: "center", padding: 12, background: "#ffedd5", borderRadius: 8, border: "1px solid #fdba74" }}>
-          <div style={{ fontSize: 22, fontWeight: 700, color: "#c2410c" }}>{countB} days ({pctB}%)</div>
+          <div style={{ fontSize: 22, fontWeight: 700, color: "#c2410c" }}>{shareB}%</div>
           <div style={{ fontSize: 13, color: "#c2410c" }}>{parentB}</div>
+          <div style={{ fontSize: 12, color: "#c2410c" }}>{daysText(countB)} in {MONTHS[month]}</div>
         </div>
       </div>
 
@@ -192,7 +221,7 @@ export default function ScheduleVisualizer() {
             if (!day) return <div key={`empty-${i}`} style={{ padding: 8 }} />;
             const dateStr = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
             const p = getParentForDate(dateStr);
-            const isToday = dateStr === new Date().toISOString().slice(0, 10);
+            const isToday = dateStr === today;
             return (
               <div key={dateStr} style={{
                 textAlign: "center", padding: "6px 2px", borderRadius: 6, fontSize: 13, fontWeight: isToday ? 700 : 400,

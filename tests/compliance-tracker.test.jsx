@@ -3,7 +3,7 @@
 // when nothing is late, and it must never hide a date that was missed.
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import ComplianceTracker, { isOverdue, nextDueDate, startNextPeriod } from "../app/compliance-tracker.jsx";
+import ComplianceTracker, { complianceScore, isOverdue, nextDueDate, startNextPeriod } from "../app/compliance-tracker.jsx";
 
 const KEY = "mediation-post-compliance";
 const item = (over = {}) => ({ id: 1, title: "Pay child support", category: "financial", dueDate: "2026-12-28", recurring: "none", notes: "", status: "pending", completions: [], ...over });
@@ -78,6 +78,45 @@ describe("overdue", () => {
     expect(page()).toContain("Overdue: 2026-12-28");
     press("Download");
     expect(await text()).toContain("[!] Pay child support (due: 2026-12-28)");
+  });
+});
+
+describe("the compliance score", () => {
+  const today = "2026-12-28";
+  const done = item({ status: "done" });
+  const late = item({ dueDate: "2026-12-27" });
+  const dueToday = item({ dueDate: today });
+  const later = item({ dueDate: "2027-01-15" });
+  const noDate = item({ dueDate: "" });
+
+  it.each([
+    ["nothing due yet", [dueToday, later, noDate], null],
+    ["no items", [], null],
+    ["one done, the rest not due yet", [done, dueToday, later, noDate], 100],
+    ["one done, one overdue", [done, late, later], 50],
+    ["two done, one overdue", [done, done, late], 67],
+    ["only something overdue", [late, later], 0],
+  ])("%s", (_what, items, score) => {
+    expect(complianceScore(items, today)).toBe(score);
+  });
+
+  it("does not show a new agreement as 0%, on screen or in the report", async () => {
+    let report;
+    URL.createObjectURL = (blob) => { report = blob; return "blob:test"; };
+    URL.revokeObjectURL = () => {};
+    vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+    vi.setSystemTime(new Date(2026, 11, 28, 19, 0));
+    open(dueToday, later);
+    expect(page()).toContain("Nothing due yet");
+    expect(page()).not.toMatch(/\b0%/);
+    press("Download");
+    const text = await new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.readAsText(report);
+    });
+    expect(text).toContain("Compliance rate: nothing due yet");
+    expect(text).not.toMatch(/\b0%/);
   });
 });
 
