@@ -134,6 +134,12 @@ describe("the safety parts of the page", () => {
     expect(answers("es")).toEqual(["gateYes", "gateNo"]);
   });
 
+  it("use short sentences in both languages", () => {
+    for (const el of site.querySelectorAll(".at-crisis-line > span, .at-panel :is(h1 > span, h2, h3, p, li)")) {
+      for (const sentence of words(el).split(/(?<=[.?!])["”]?\s+/)) expect(sentence.split(" ").length, sentence).toBeLessThanOrEqual(25);
+    }
+  });
+
   it("let a person with JavaScript off jump to the start page in their language", () => {
     expect([...site.querySelectorAll("[lang='es'] [data-gate-no]")].map((a) => a.getAttribute("href"))).toEqual(["#es-start", "#es-start"]);
     expect(site.querySelector("noscript [lang='es'] a").getAttribute("href")).toBe("#es-start");
