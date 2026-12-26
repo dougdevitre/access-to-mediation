@@ -8,14 +8,14 @@ const PATHS = [
     label: "I'm new to mediation",
     desc: "Learn what to expect and get ready for your first session",
     steps: [
-      { label: "Learn what mediation is", tool: "mediation-prep", step: "Step 1: What to Expect explains the process, your rights, and what a typical session looks like." },
-      { label: "Identify your issues", tool: "mediation-prep", step: "Step 2: Select the issues you need to resolve (custody, support, property, etc.)." },
-      { label: "Set your priorities", tool: "mediation-prep", step: "Step 3: For each issue, decide what's a must-have vs. where you're flexible." },
-      { label: "Think about your children", tool: "mediation-prep", step: "Step 4: Reflect on your children's needs, routines, and what matters to them." },
+      { label: "Learn what mediation is", tool: "mediation-prep", step: "Open What to Expect. It explains the process, your rights, and what a typical session looks like." },
+      { label: "Identify your issues", tool: "mediation-prep", step: "Open Your Issues. Choose what you need to settle, such as custody, support or property." },
+      { label: "Set your priorities", tool: "mediation-prep", step: "Open Priorities. For each issue, mark what is a must-have and where you can bend." },
+      { label: "Think about your children", tool: "mediation-prep", step: "Open Children's Needs. Think about their needs, their routines and what matters to them." },
       { label: "Organize your finances", tool: "financial-disclosure", step: "Complete the Financial Disclosure worksheet — income, expenses, assets, and debts." },
-      { label: "Gather your documents", tool: "mediation-prep", step: "Step 5: A personalized checklist of what to bring based on your issues." },
+      { label: "Gather your documents", tool: "mediation-prep", step: "Open Documents. It lists what to bring, based on your issues." },
       { label: "Estimate the cost", tool: "cost-estimator", step: "See what mediation might cost based on your issues and complexity." },
-      { label: "Write your questions", tool: "mediation-prep", step: "Step 6: Write down anything you want to ask your mediator." },
+      { label: "Write your questions", tool: "mediation-prep", step: "Open Your Questions. Write down anything you want to ask your mediator." },
     ],
   },
   {
@@ -24,7 +24,7 @@ const PATHS = [
     desc: "Explore custody schedules and prepare for parenting discussions",
     steps: [
       { label: "See what schedules look like", tool: "schedule-visualizer", step: "Visualize different custody patterns (alternating weeks, 2-2-3, etc.) on a real calendar." },
-      { label: "Understand schedule options", tool: null, step: "Read references/09-parenting-plans.md for age-based guidance on what works for different ages." },
+      { label: "Think about what a schedule must fit", page: "children", pageName: "step 3: Get ready", step: "Each child's age, school, health and routine, how far apart the homes are, and holidays." },
       { label: "Think about your children's needs", tool: "mediation-prep", step: "Reflect on school, activities, medical needs, routines, and relationships." },
       { label: "Organize your finances", tool: "financial-disclosure", step: "Child support is based on both parents' incomes — have your numbers ready." },
       { label: "Estimate the cost", tool: "cost-estimator", step: "Parenting plans typically take 2-4 sessions. See your estimated cost." },
@@ -36,7 +36,7 @@ const PATHS = [
     desc: "Organize property, debts, support, and financial disclosure",
     steps: [
       { label: "Organize your full financial picture", tool: "financial-disclosure", step: "Complete the worksheet: income, monthly expenses, assets (property, retirement, investments), and debts." },
-      { label: "Understand financial terms", tool: null, step: "Read references/18-agreement-plain-language.md — explains QDRO, equitable distribution, alimony types, and more in plain language." },
+      { label: "Learn the money words", page: "words", pageName: "Words to know", step: "Short meanings for words such as QDRO, equitable distribution and alimony." },
       { label: "Gather your documents", tool: "mediation-prep", step: "Tax returns, pay stubs, bank statements, retirement statements, property docs, debt statements." },
       { label: "Estimate the cost", tool: "cost-estimator", step: "Complex financial cases take more sessions. Get your estimate." },
     ],
@@ -46,7 +46,7 @@ const PATHS = [
     label: "We already have an agreement",
     desc: "Track compliance and understand your agreement terms",
     steps: [
-      { label: "Understand your agreement", tool: null, step: "Read references/18-agreement-plain-language.md for plain-language explanations of common agreement terms." },
+      { label: "Understand your agreement", page: "words", pageName: "Words to know", step: "Short meanings for words you may see in an agreement." },
       { label: "Track compliance", tool: "compliance-tracker", step: "Add your agreement terms and track whether they're being followed." },
       { label: "Review your schedule", tool: "schedule-visualizer", step: "See your custody schedule on a calendar to verify it matches what you agreed to." },
     ],
@@ -60,7 +60,7 @@ function saveToStorage(s) {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch {}
 }
 
-/** "mediation-prep" -> "Mediation Prep", the name in the Tool menu. */
+/** "mediation-prep" -> "Mediation Prep", the name in the menu. */
 const toolName = (id) => id.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 
 export default function PartyWelcome() {
@@ -98,7 +98,7 @@ export default function PartyWelcome() {
         {/* Progress */}
         <div style={{ marginBottom: 16 }}>
           <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#475569", marginBottom: 4 }}>
-            <span>{stepsComplete}/{path.steps.length} steps complete</span>
+            <span>{stepsComplete} of {path.steps.length} done</span>
             <span>{progress}%</span>
           </div>
           <div style={{ height: 8, background: "#e2e8f0", borderRadius: 4, overflow: "hidden" }} role="progressbar" aria-label="Preparation progress" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
@@ -109,7 +109,7 @@ export default function PartyWelcome() {
         {progress === 100 && (
           <div style={{ padding: 16, background: "#f0fdf4", borderRadius: 8, border: "1px solid #bbf7d0", marginBottom: 16, textAlign: "center" }}>
             <div style={{ fontSize: 18, fontWeight: 700, color: "#166534", marginBottom: 4 }}>You're prepared!</div>
-            <div style={{ fontSize: 13, color: "#166534" }}>You've completed all preparation steps. Bring your downloaded documents to your mediation session.</div>
+            <div style={{ fontSize: 13, color: "#166534" }}>You've done everything on this list. Bring your downloaded documents to your mediation session.</div>
           </div>
         )}
 
@@ -124,13 +124,13 @@ export default function PartyWelcome() {
               </div>
               <div style={{ flex: 1 }}>
                 <div style={{ fontSize: 14, fontWeight: 600, color: done ? "#166534" : "#1e293b", textDecoration: done ? "line-through" : "none" }}>
-                  Step {i + 1}: {step.label}
+                  {i + 1}. {step.label}
                 </div>
                 <div style={{ fontSize: 13, color: "#475569", marginTop: 2 }}>{step.step}</div>
-                {/* Opens the tool on the tools page. src/main.jsx follows these links without adding to the browser's history. */}
-                {step.tool && (
-                  <a href={`#${step.tool}`} style={{ display: "inline-block", minHeight: 24, lineHeight: "24px", marginTop: 4, fontSize: 13, color: "#1d4ed8" }}>
-                    Open {toolName(step.tool)}
+                {/* Opens a tool or a page of the site. src/main.jsx follows these links without adding to the browser's history. */}
+                {(step.tool || step.page) && (
+                  <a href={`#${step.tool ?? step.page}`} style={{ display: "inline-block", minHeight: 24, lineHeight: "24px", marginTop: 4, fontSize: 13, color: "#1d4ed8" }}>
+                    Open {step.pageName ?? toolName(step.tool)}
                   </a>
                 )}
               </div>
@@ -166,7 +166,7 @@ export default function PartyWelcome() {
           }}>
             <div style={{ fontSize: 16, fontWeight: 600, color: "#1e293b", marginBottom: 4 }}>{path.label}</div>
             <div style={{ fontSize: 13, color: "#475569" }}>{path.desc}</div>
-            <div style={{ fontSize: 12, color: "#2563eb", marginTop: 6 }}>{path.steps.length} steps to get ready</div>
+            <div style={{ fontSize: 12, color: "#2563eb", marginTop: 6 }}>{path.steps.length} things to do</div>
           </button>
         ))}
       </div>

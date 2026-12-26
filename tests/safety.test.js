@@ -271,9 +271,11 @@ describe("index.html", () => {
     parts.delete("data-gate-only");
     expect(parts.size).toBeGreaterThanOrEqual(11);
     for (const part of parts) expect(html, part).toMatch(new RegExp(`\\s${part}[\\s=>]`));
-    // The script hides the tools until the question is answered. It finds them by this name.
-    expect(html).toMatch(/data-safety-panel[^>]*data-app="#root"/);
-    expect(html).toContain('<div id="root"></div>');
+    // The script hides the pages and the tools until the question is answered. It finds them by this name.
+    expect(html).toMatch(/data-safety-panel[^>]*data-app="#app"/);
+    const app = html.slice(html.indexOf('<div id="app">'), html.indexOf("<script type"));
+    expect(app).toContain('<div id="root"></div>');
+    expect(app).toContain("<!-- pages -->");
     expect(html).not.toContain("data-gate-only");
   });
 

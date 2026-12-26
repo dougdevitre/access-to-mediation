@@ -1,23 +1,29 @@
 // @vitest-environment jsdom
-// Loads the real tools page (src/main.jsx) and follows its links from tool to tool.
+// Loads the real page (index.html with its pages, and src/main.jsx) and follows its links from place to place.
 //
 // Quick exit replaces only the current entry in the browser's history. If a link added an entry,
-// the Back button would return to these tools after a person had left. So links must add none.
+// the Back button would return to this site after a person had left. So links must add none.
+import { readFileSync, readdirSync } from "node:fs";
 import { act, fireEvent, screen, within } from "@testing-library/react";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { insertPages } from "../scripts/pages.mjs";
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
-const picker = () => screen.getByLabelText("Tool");
-const menu = (id) => fireEvent.change(picker(), { target: { value: id } });
-const main = () => document.querySelector("main");
-const title = () => main().querySelector("h2");
+const TOOLS = readdirSync("app").filter((f) => f.endsWith(".jsx")).map((f) => f.replace(".jsx", ""));
+
+/** Choose a place from the menu. */
+const menu = (id) => fireEvent.click(document.querySelector(`#am-menu a[href="#${id}"]`));
+/** The place that the menu says is on screen. */
+const place = () => document.querySelector('#am-menu [aria-current="page"]').getAttribute("href").slice(1);
+const main = () => [...document.querySelectorAll("main")].find((m) => !m.hidden);
+const title = () => main().querySelector("[data-page]:not([hidden]) h2") ?? main().querySelector("h2");
 const link = (name) => within(main()).getByRole("link", { name });
 const button = (name) => screen.getByRole("button", { name });
 
 beforeAll(async () => {
   window.scrollTo = vi.fn();
-  document.body.innerHTML = '<div id="root"></div>';
+  document.body.innerHTML = new DOMParser().parseFromString(insertPages(readFileSync("index.html", "utf8")), "text/html").body.innerHTML;
   await act(async () => { await import("../src/main.jsx"); });
 });
 beforeEach(() => {
@@ -40,19 +46,20 @@ const mediatorLinks = () => linksOn("mediator-dashboard", ["Intake & Screening",
 const partyLinks = () => linksOn("party-welcome", ["I'm new to mediation", "We need a parenting plan", "We need to divide finances", "We already have an agreement"], "Back");
 
 describe("tool names on the dashboards", () => {
-  it("are links, and every link opens a tool that exists", () => {
-    const tools = [...picker().options].map((o) => `#${o.value}`);
+  it("are links, and every link opens a tool or a page that exists", () => {
     const [mediator, party] = [mediatorLinks(), partyLinks()];
     expect(mediator).toHaveLength(19); // 13 tools and 6 to share with parties
-    expect(party).toHaveLength(17); // checklist steps
-    for (const { where, name, href } of [...mediator, ...party]) expect(tools, `${where}: ${name}`).toContain(href);
+    expect(party).toHaveLength(20); // every line of every checklist
+    for (const { where, name, href } of [...mediator, ...party]) {
+      const id = href.slice(1);
+      expect(TOOLS.includes(id) || document.querySelector("#pages").contains(document.getElementById(id)), `${where}: ${name}`).toBe(true);
+    }
   });
 
   it("cover every tool on the Mediator Dashboard, so a new one cannot be left out", () => {
     const listed = new Set(mediatorLinks().map((l) => l.href.slice(1)));
     const dashboards = ["mediator-dashboard", "party-welcome"];
-    const tools = [...picker().options].map((o) => o.value).filter((id) => !dashboards.includes(id));
-    expect(tools.filter((id) => !listed.has(id))).toEqual([]);
+    expect(TOOLS.filter((id) => !dashboards.includes(id) && !listed.has(id))).toEqual([]);
   });
 
   it("are never shown as a file name", () => {
@@ -60,9 +67,13 @@ describe("tool names on the dashboards", () => {
     fireEvent.click(button(/^Active Mediation/));
     expect(main().textContent).not.toMatch(/\.jsx/);
     fireEvent.click(button("Back to Dashboard"));
-    menu("party-welcome");
-    fireEvent.click(button(/^I'm new to mediation/));
-    expect(main().textContent).not.toMatch(/\.jsx/);
+    for (const path of ["I'm new to mediation", "We need a parenting plan", "We need to divide finances", "We already have an agreement"]) {
+      menu("party-welcome");
+      fireEvent.click(button(new RegExp(`^${path}`)));
+      // A person getting ready for mediation cannot open "references/09-parenting-plans.md".
+      expect(main().textContent, path).not.toMatch(/\.jsx|\.md|references\//);
+      fireEvent.click(button("Back"));
+    }
   });
 });
 
@@ -78,7 +89,7 @@ describe("following a link", () => {
     // fireEvent.click returns false when the page handled the click instead of the browser.
     expect(fireEvent.click(link("Session Timer & Billing"))).toBe(false);
     expect(title().textContent).toBe("Session Timer");
-    expect(picker().value).toBe("session-timer");
+    expect(place()).toBe("session-timer");
     expect(window.location.hash).toBe("#session-timer");
     fireEvent.click(button("Back to Mediator Dashboard"));
     expect(window.location.hash).toBe("#mediator-dashboard");
@@ -102,14 +113,24 @@ describe("following a link", () => {
     expect(screen.queryByRole("button", { name: /^Back to Mediator Dashboard/ })).toBeNull();
   });
 
-  it("goes back to the right step when several steps open the same tool", () => {
+  it("goes back to the right line when several lines open the same tool", () => {
     menu("party-welcome");
     fireEvent.click(button(/^I'm new to mediation/));
-    const steps = within(main()).getAllByRole("link", { name: "Open Mediation Prep" });
-    expect(steps.length).toBeGreaterThan(3);
-    fireEvent.click(steps[3]);
+    const lines = within(main()).getAllByRole("link", { name: "Open Mediation Prep" });
+    expect(lines.length).toBeGreaterThan(3);
+    fireEvent.click(lines[3]);
     fireEvent.click(button("Back to Party Welcome"));
     expect(document.activeElement).toBe(within(main()).getAllByRole("link", { name: "Open Mediation Prep" })[3]);
+  });
+
+  it("goes from a checklist to a page and back again", () => {
+    menu("party-welcome");
+    fireEvent.click(button(/^We need to divide finances/));
+    fireEvent.click(link("Open Words to know"));
+    expect(title().textContent).toBe("Words to know");
+    fireEvent.click(button("Back to Party Welcome"));
+    expect(title().textContent).toBe("We need to divide finances");
+    expect(document.activeElement).toBe(link("Open Words to know"));
   });
 
   it("leaves a click that asks for a new tab to the browser", () => {
@@ -123,32 +144,28 @@ describe("following a link", () => {
       expect(title().textContent).toBe("Active Mediation");
     }
   });
-
-  it("choosing from the menu shows no Back button and leaves focus on the menu", () => {
-    openPhase();
-    fireEvent.click(link("Cost Estimator"));
-    picker().focus();
-    menu("clause-library");
-    expect(screen.queryByRole("button", { name: /^Back to Mediator Dashboard/ })).toBeNull();
-    expect(document.activeElement).toBe(picker());
-  });
 });
 
-describe("a tool's address typed while the page is open", () => {
+describe("a place's address typed while the page is open", () => {
   const type = (hash) => act(() => {
     window.history.replaceState(null, "", hash);
     window.dispatchEvent(new HashChangeEvent("hashchange"));
   });
 
-  it("opens that tool", () => {
+  it("opens that tool or page", () => {
     type("#risk-assessment");
-    expect(picker().value).toBe("risk-assessment");
+    expect(place()).toBe("risk-assessment");
+    type("#step-4");
+    expect(place()).toBe("step-4");
+    expect(title().textContent).toBe("The day of mediation");
   });
 
-  it("changes nothing when it is not a tool", () => {
+  it("changes nothing when there is no such place", () => {
     menu("clause-library");
-    type("#safety");
-    expect(picker().value).toBe("clause-library");
+    for (const hash of ["#safety", "#nowhere", "#", "#constructor"]) {
+      type(hash);
+      expect(place(), hash).toBe("clause-library");
+    }
   });
 });
 
@@ -163,6 +180,6 @@ describe("the Decision Engine", () => {
       fireEvent.click(open[open.length - 1]);
     }
     fireEvent.click(link("Risk Assessment tool"));
-    expect(picker().value).toBe("risk-assessment");
+    expect(place()).toBe("risk-assessment");
   });
 });

@@ -4,8 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="referrer" content="no-referrer" />
-    <title>Access to Mediation – Tools</title>
+    <meta name="description" content="Plain steps and free tools to help you get ready for family mediation. No account needed." />
+    <title>Access to Mediation</title>
     <link rel="stylesheet" href="./safety/safety.css" />
+    <link rel="stylesheet" href="./src/site.css" />
   </head>
   <body>
     <!--
@@ -31,11 +33,11 @@
       <p class="at-visually-hidden" role="status" data-exit-status></p>
     </div>
 
-    <section class="at-panel" id="safety" data-safety-panel data-app="#root" aria-labelledby="at-gate-title">
+    <section class="at-panel" id="safety" data-safety-panel data-app="#app" aria-labelledby="at-gate-title">
       <h1 id="at-gate-title">Is anyone in danger right now?</h1>
       <p class="at-actions">
         <a class="at-button at-button-urgent" href="#help-now" data-gate-yes>Yes. Show me help now.</a>
-        <a class="at-button" href="#root" data-gate-no>No. Continue to the tools.</a>
+        <a class="at-button" href="#app" data-gate-no>No. Continue.</a>
       </p>
 
       <div id="help-now" data-help-now>
@@ -47,7 +49,7 @@
           <li>If it is not safe to talk, you can text.</li>
         </ul>
         <p class="at-actions">
-          <a class="at-button" href="#root" data-gate-no>Continue to the tools</a>
+          <a class="at-button" href="#app" data-gate-no>Continue</a>
         </p>
       </div>
 
@@ -79,10 +81,18 @@
       </div>
     </section>
 
-    <div id="root"></div>
-    <noscript>
-      <p class="at-noscript">These tools need JavaScript. Turn it on in your browser, then reload the page.</p>
-    </noscript>
+    <!-- icons -->
+    <div id="app">
+      <!-- src/main.jsx puts the menu and the tools here. -->
+      <div id="root"></div>
+      <noscript>
+        <p class="at-noscript">The tools need JavaScript. You can read every step below without it.</p>
+      </noscript>
+      <!-- The pages in pages/ go here when the site is built. With JavaScript off, all of them show, one after another. -->
+      <main id="pages">
+        <!-- pages -->
+      </main>
+    </div>
     <script type="module" src="./safety/safety.js"></script>
     <script type="module" src="/src/main.jsx"></script>
   </body>

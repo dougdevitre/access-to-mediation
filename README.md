@@ -44,13 +44,17 @@ Every resource in this repository is grounded in these standards, with the appli
 
 ## Live Demo
 
-The 20 interactive tools are online at **[mediation.dougdevitre.org](https://mediation.dougdevitre.org)**. There is nothing to install and no sign-in.
+The site is online at **[mediation.dougdevitre.org](https://mediation.dougdevitre.org)**. There is nothing to install and no sign-in.
 
-To run them on your own computer instead:
+- **People getting ready for mediation** start with six short steps in plain words, from checking that it is safe to what comes after.
+- **Mediators** press **Menu**, then **For mediators**, or open the [Mediator Dashboard](https://mediation.dougdevitre.org/#mediator-dashboard).
+- **The menu** lists every step and all 20 tools, and shows where you are.
+
+To run it on your own computer instead:
 
 ```bash
 npm ci
-npm run dev   # the tool gallery opens at http://localhost:5173
+npm run dev   # the site opens at http://localhost:5173
 ```
 
 Everything runs in your browser, and nothing you type is sent anywhere. See [PRIVACY.md](PRIVACY.md) for what the tools save on your device.
@@ -64,6 +68,7 @@ Everything runs in your browser, and nothing you type is sent anywhere. See [PRI
 | **Reference Guides** | 21 | Standards-based guides for every phase of mediation practice |
 | **Practice Templates** | 15 | Customizable Markdown templates (+ 2 Word .docx versions) |
 | **Practice Scenarios** | 25 | "What do I do when..." real-world situation guidance |
+| **Step Pages** | 8 | A start page, six plain-language steps for parties and a list of words to know |
 | **Interactive Tools** | 20 | 2 dashboards + 12 mediator tools + 6 party tools |
 | **Workflow Diagrams** | 17 | Mermaid decision-flow diagrams for every major feature |
 | **Jurisdiction Modules** | 5 | State-specific statutes, reporting, and qualifications |
@@ -173,12 +178,13 @@ For step-by-step help, use the [guide for parties](docs/guides/for-parties.md) o
 7. **Check your jurisdiction** in `jurisdictions/` for state-specific rules
 
 ### For Parties
-1. **Prepare for mediation** using the Mediation Readiness tool (saves sessions and money)
-2. **Organize your finances** with the Financial Disclosure worksheet
-3. **Visualize schedules** with the Schedule Visualizer to see what custody patterns look like
-4. **Estimate costs** with the Cost Estimator before your first session
-5. **Understand your agreement** by reading the Plain-Language Agreement Guide
-6. **Track compliance** after mediation using the Compliance Tracker
+1. **Start with the six steps** at [mediation.dougdevitre.org](https://mediation.dougdevitre.org), beginning with safety
+2. **Prepare for mediation** using the Mediation Prep tool
+3. **Organize your finances** with the Financial Disclosure worksheet
+4. **Visualize schedules** with the Schedule Visualizer to see what custody patterns look like
+5. **Estimate costs** with the Cost Estimator before your first session
+6. **Understand your agreement** with Words to know and the Plain-Language Agreement Guide
+7. **Track compliance** after mediation using the Compliance Tracker
 
 ---
 
@@ -260,17 +266,19 @@ State-specific guides mapping model standards to local law:
 
 ```bash
 npm ci
-npm run dev      # gallery of all tools at http://localhost:5173
-npm test         # unit tests (risk scoring, child support estimator, Quick exit)
-npm run build    # compiles every tool in app/ into dist/
+npm run dev      # the site at http://localhost:5173
+npm test         # unit tests (risk scoring, child support estimator, Quick exit, menu, step pages)
+npm run build    # compiles every page in pages/ and tool in app/ into dist/
 npm run ci       # notice check + tests + build (what CI runs)
 ```
 
 Each tool in `app/` stays a single self-contained file (React only, no local imports) so it can still be pasted into a Claude artifact or any React sandbox. Pure logic that needs tests is exported from the tool file itself.
 
+The step pages are plain HTML files in `pages/`. To change the words on one, edit its file. The build puts all of them into `index.html` (see `scripts/pages.mjs`), so they show even when JavaScript is off, and the hosting company cannot see which one was opened. The order, names and icons in the menu come from `src/places.js`. All icons and pictures are drawn for this project as SVG. The tests check every link, icon, phone number and sentence length.
+
 Every tool must show the standard educational notice; `npm run check:notice` fails otherwise. See [PRIVACY.md](PRIVACY.md) for what the tools store.
 
-`vercel.json` holds the hosting settings for the tool gallery: build with Vite, serve `dist/`, and send security headers that keep the tools from loading or sending anything to another site. The live site, [mediation.dougdevitre.org](https://mediation.dougdevitre.org), is hosted on Vercel, which publishes every merge to `main`.
+`vercel.json` holds the hosting settings for the site: build with Vite, serve `dist/`, and send security headers that keep the tools from loading or sending anything to another site. The live site, [mediation.dougdevitre.org](https://mediation.dougdevitre.org), is hosted on Vercel, which publishes every merge to `main`.
 
 ## Repository Structure
 
@@ -300,6 +308,19 @@ access-to-mediation/
 │   └── ...                           # + 6 more templates
 │
 ├── scenarios/                        # 25 "What do I do when..." practice scenarios
+│
+├── pages/                            # Plain-language step pages for parties (HTML)
+│   ├── start.html                    # First screen: the six steps
+│   ├── step-1.html … step-6.html     # Safety, how it works, get ready, the day, signing, after
+│   ├── words.html                    # Words to know
+│   ├── icons.html                    # SVG icons for the menu and pages
+│   └── pictures/                     # One SVG picture for each step
+│
+├── src/                              # The page around the tools
+│   ├── main.jsx                      # Opens pages and tools, without adding to browser history
+│   ├── menu.jsx                      # The menu, with "You are here"
+│   ├── places.js                     # Every page and tool: name, order, icon, step
+│   └── site.css                      # Styles for the menu and pages, including print
 │
 ├── app/                              # 20 interactive React components + utils + print CSS
 │   ├── mediator-dashboard.jsx        # Dashboard: mediator practice hub
@@ -341,7 +362,9 @@ access-to-mediation/
 │   ├── new-york/                     # New York statutes & resources
 │   └── texas/                        # Texas statutes & resources
 │
-└── scripts/                          # Airtable/CSV case management schema
+├── tests/                            # Unit tests (npm test)
+│
+└── scripts/                          # Page builder, notice check, skill zip, Airtable/CSV schema
 ```
 
 ---
