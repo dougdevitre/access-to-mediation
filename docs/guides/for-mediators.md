@@ -13,7 +13,7 @@ These are working aids, not a case management system. Know these limits first.
 
 | What happens | What to do |
 |:-------------|:-----------|
-| Entries are saved only in this browser, on this device. There is no backup or sync. | Download a copy after each work session and store it where you keep client files. |
+| Entries are saved only in this browser, on this device. There is no backup or sync. If the browser blocks saving, the tool shows **Your entries are not being saved**. | Download a copy after each work session and store it where you keep client files. |
 | **Quick exit** and **Clear saved data** delete the records from every tool. Quick exit does not ask first. | Press **Quick exit**, or Shift 3 times, only when you mean it. |
 | Intake Workflow, Parenting Plan Builder, Agreement Generator and Decision Engine each hold **one case at a time**. | Download, then press **Clear All** and **Erase** (in Decision Engine, **Start a new case**) before the next case. |
 | **Risk Assessment** saves nothing. Switching tools, reloading or closing the page erases the answers. | Finish it and press **Download** before you open anything else. |
