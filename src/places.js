@@ -13,6 +13,8 @@ export const STEPS = [
 
 export const START = { id: "start", name: "Start page", icon: "home" };
 export const WORDS = { id: "words", name: "Words to know", icon: "book" };
+// A browser's history can show the address, so the id does not say what the page is about.
+export const COURT_HELP = { id: "court-help", name: "Protection orders and accusations", icon: "balance" };
 
 /** Tools for the people in mediation, and the step where each one helps. */
 export const PARTY_TOOLS = [
@@ -42,7 +44,7 @@ export const MEDIATOR_TOOLS = [
   { id: "case-analytics", name: "Case Analytics", about: "See trends in closed cases", icon: "chart" },
 ];
 
-export const PAGES = [START, ...STEPS, WORDS];
+export const PAGES = [START, ...STEPS, COURT_HELP, WORDS];
 export const PLACES = [...PAGES, ...PARTY_TOOLS, ...MEDIATOR_TOOLS];
 
 export const placeById = (id) => PLACES.find((p) => p.id === id);

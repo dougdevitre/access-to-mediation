@@ -100,8 +100,23 @@ describe("the pages", () => {
     }
   });
 
-  it("offer no Print button on the page about safety, where a paper copy could be found", () => {
-    expect(site.querySelector("#step-1 [data-print]")).toBeNull();
+  it("have addresses that do not say what a page is about, because a browser's history can show them", () => {
+    for (const el of site.querySelectorAll("#pages [id]")) expect(el.id).not.toMatch(/abus|accus|alleg|fals|protect|victim|violen|danger|afraid|safe/i);
+  });
+
+  it("speak to both people about a protection order, and tell them to follow it", () => {
+    const page = site.getElementById("court-help");
+    // The list at the top opens the four parts, in order. One part is for each person.
+    expect([...page.querySelectorAll(".am-quick a")].map((a) => a.getAttribute("href"))).toEqual(["#court-help-1", "#court-help-2", "#court-help-3", "#court-help-4"]);
+    expect(words(site.getElementById("court-help-2"))).toBe("If you need protection");
+    expect(words(site.getElementById("court-help-3"))).toBe("If you are accused of something you did not do");
+    for (const line of ["follow it, even if you think it is wrong", "Only a judge can change it", "even if you never called the police", "1-800-799-7233", "Go to the hearing", "Do not delete or change anything", "These signs are not proof", "Do not sign because of a threat", "does not mean someone lied", "Lying on purpose in court papers can be a crime"]) {
+      expect(words(page)).toContain(line);
+    }
+  });
+
+  it("offer no Print button on the pages about safety, where a paper copy could be found", () => {
+    expect(site.querySelector("#step-1 [data-print], #court-help [data-print]")).toBeNull();
     expect(site.querySelectorAll("#pages [data-print]").length).toBe(6);
   });
 });

@@ -59,7 +59,9 @@ function Site() {
       const box = boxOf(here);
       // Offer a way back from a side trip. "Next", "All steps" and the menu are not side trips.
       const sideTrip = box.contains(link) && !link.closest(".am-next") && here !== "start" && next.id !== here;
-      go({ id: next.id, from: sideTrip ? { id: here, link: linksIn(box).indexOf(link) } : null, focus: { part: next.part } });
+      // A link to another part of the same page keeps the way back that is already there.
+      const stay = box.contains(link) && next.id === here ? now.current.from : null;
+      go({ id: next.id, from: sideTrip ? { id: here, link: linksIn(box).indexOf(link) } : stay, focus: { part: next.part } });
     };
     app.addEventListener("click", followLink);
     return () => app.removeEventListener("click", followLink);

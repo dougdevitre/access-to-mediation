@@ -68,7 +68,7 @@ Everything runs in your browser, and nothing you type is sent anywhere. See [PRI
 | **Reference Guides** | 21 | Standards-based guides for every phase of mediation practice |
 | **Practice Templates** | 15 | Customizable Markdown templates (+ 2 Word .docx versions) |
 | **Practice Scenarios** | 25 | "What do I do when..." real-world situation guidance |
-| **Step Pages** | 8 | A start page, six plain-language steps for parties and a list of words to know |
+| **Step Pages** | 9 | A start page, six plain-language steps for parties, a page on protection orders and accusations, and words to know |
 | **Interactive Tools** | 20 | 2 dashboards + 12 mediator tools + 6 party tools |
 | **Workflow Diagrams** | 17 | Mermaid decision-flow diagrams for every major feature |
 | **Jurisdiction Modules** | 5 | State-specific statutes, reporting, and qualifications |
@@ -312,9 +312,10 @@ access-to-mediation/
 ├── pages/                            # Plain-language step pages for parties (HTML)
 │   ├── start.html                    # First screen: the six steps
 │   ├── step-1.html … step-6.html     # Safety, how it works, get ready, the day, signing, after
+│   ├── court-help.html               # Protection orders and accusations, for both people
 │   ├── words.html                    # Words to know
 │   ├── icons.html                    # SVG icons for the menu and pages
-│   └── pictures/                     # One SVG picture for each step
+│   └── pictures/                     # SVG pictures for the steps and court help
 │
 ├── src/                              # The page around the tools
 │   ├── main.jsx                      # Opens pages and tools, without adding to browser history

@@ -43,7 +43,7 @@ If any one of these is true, do not start or continue. No score can override it.
 | 4. Free choice | A person cannot say no, or is deciding out of fear. Standards I(E), IV(D) | Stop. Meet privately. Follow the abuse decision guide. |
 | 5. Training | The case involves abuse or child maltreatment and you lack the specific training. Standards V(C), VI(A) | Refer to a qualified mediator or another process. |
 | 6. Impartiality | You cannot be impartial, even if everyone agrees to go on. Standard VII(D) | Withdraw. |
-| 7. Legal bar | A court order, protection order or state law does not allow this session or this contact. | Stop and get legal guidance. |
+| 7. Legal bar | A court order, protection order or state law does not allow this session or this contact. | Stop and get legal guidance. Use guide H. |
 
 A gate may be fixed later. For example, you can finish screening and start again from step 1.
 
@@ -198,6 +198,34 @@ Standard XI lists the grounds for suspending or ending. End in a way that lowers
 | 2. Do I know where the data goes, who sees it and when it is deleted? | Do not put case facts in it. | Go to 3 |
 | 3. Did everyone give informed consent, with a real choice to say no? | Do not use it. | Go to 4 |
 | 4. Will a person check everything it produces? | Do not use it. | Use it for support, never to make the decision. |
+
+### H. An accusation is disputed, or an order is being misused
+
+You do not decide who is telling the truth. A court does. You decide if this process is safe, fair and allowed.
+
+| Ask | If no | If yes |
+|:----|:------|:-------|
+| 1. Is there a protection order or other no-contact order? | Go to 2 | Read it. If it does not clearly allow mediation, stop (gate 7) until a lawyer or the court says how. If it does, go to 2. |
+| 2. Did I screen each person alone, in the same way? | Do that now. Include the person who is accused. | Go to 3 |
+| 3. Is anyone afraid, or could someone be at risk? | Go to 4 | Use guide A. A denial does not lower the risk. |
+| 4. Does the accusation involve a child? | Go to 5 | Use guide B. Your duty to report does not depend on whom you believe. Then go to 5. |
+| 5. Is someone using an order, a charge or a report to get a deal? | Go to 6 | Stop. Meet with each person alone. If the pressure goes on, suspend or end. |
+| 6. Can they settle other topics without deciding what happened? | Suspend or end. Refer both people to lawyers and the court. | Go on with those topics only. Check in with each person alone, every session. |
+
+**Never mediate whether abuse happened, or whether an order, charge or report will be dropped.** [Michigan's court protocol](https://www.courts.michigan.gov/Administration/SCAO/Resources/Documents/standards/odr/Domestic%20Violence%20Screening%20Protocol%20for%20Mediators.pdf) (section E) tells mediators not to judge if statements of abuse are true, and never to mediate the abuse itself. Never ask anyone to hold back a report of danger.
+
+**Misuse can come from either person.** Someone may ask for an order to gain the home, money or time with children. An abusive person may [file against the one who asked for help first](https://nnedv.org/reach-update/litigation-abuse), or [file again and again](https://www.womenslaw.org/laws/general/litigation-abuse). You do not have to sort out which it is. Standard XI(A) lists using mediation for harassment or delay, or to gain an advantage, as reasons to suspend or end.
+
+**Do not assume either way.**
+
+- **"Not proven" is not "false."** [Tennessee's dismissal form](https://www.tncourts.gov/docs/forms/order-protection/dismissal-order-protection-petition-pdf-english) has one box for a request that was not proven. A finding that the person knew the claim was false is separate.
+- **False reports do happen.** In a [national study in Canada](https://pubmed.ncbi.nlm.nih.gov/16293307/), child welfare workers judged 4% of child abuse and neglect cases to be false on purpose. The rate was 12% when there was a custody or access dispute. The data is from 1998, and it does not cover protection orders.
+- **Do not guess who.** In that study, [most came from](https://cwrp.ca/sites/default/files/publications/en/FalseAllegs13E.pdf) relatives, neighbors, anonymous callers and parents without custody.
+- **People drop requests for many reasons.** [Kentucky's card for judges](https://www.kycourts.gov/Court-Initiatives/Documents/Bench_Card_Request_to_Terminate_PO.pdf) says to ask if anyone pressured the person.
+
+**Say:** "I cannot decide what happened. A judge can. My job is to see if we can talk safely about the rest."
+
+**Write** what each person said, such as "Parent A said." Do not use labels such as liar, abuser, victim or alienator.
 
 ## Agreement rubric
 

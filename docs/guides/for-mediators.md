@@ -24,7 +24,7 @@ Try the whole path once with made-up names.
 
 **Getting around:** the site opens on a start page for people getting ready for mediation. To reach your tools, press **Menu**, then **For mediators**, or bookmark [Mediator Dashboard](https://mediation.dougdevitre.org/#mediator-dashboard). On the dashboard, choose a phase, then press a tool's name. To return, press **Back to Mediator Dashboard** at the top. Your browser's own Back button leaves the site. The files it lists are in the [templates](../../templates) and [references](../../references) folders.
 
-**For the people you serve:** six short pages walk them through safety, how mediation works, getting ready, the day itself, offers and what comes after. You can send a link, such as [mediation.dougdevitre.org/#step-2](https://mediation.dougdevitre.org/#step-2), or print steps 2 to 6. First, ask each person in private for a safe way to share it. Step 1 is about safety, so it has no print button.
+**For the people you serve:** six short pages walk them through safety, how mediation works, getting ready, the day itself, offers and what comes after. You can send a link, such as [mediation.dougdevitre.org/#step-2](https://mediation.dougdevitre.org/#step-2), or print steps 2 to 6. First, ask each person in private for a safe way to share it. Step 1 and the page on protection orders are about safety, so they have no print button.
 
 ## 1. Check for conflicts
 
@@ -72,6 +72,8 @@ Screen each party **separately and privately** before asking for consent to medi
 > **A result is not a safety clearance.** If any item is blank, the tool shows "Incomplete" or "At least" a level, because a blank is not a "No." Even "Low Risk" with all 30 answered is not proof of safety. A person may not be ready to tell you. Your training and judgment decide, not the score.
 
 Never share one party's answers with the other. The downloaded file has sensitive details, so store it securely. Privilege, record requests and mandatory reporting depend on your state and license. Check them before you rely on the word "confidential."
+
+**Does one person say an accusation is false, or that a protection order is being misused?** Do not decide who is right. Use [decision guide H](risks-and-decisions.md#h-an-accusation-is-disputed-or-an-order-is-being-misused).
 
 If mediation is not safe, do not mediate. Give referrals: 911 for danger now, and the National Domestic Violence Hotline at 1-800-799-7233.
 
