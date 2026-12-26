@@ -15,7 +15,7 @@ These are working aids, not a case management system. Know these limits first.
 |:-------------|:-----------|
 | Entries are saved only in this browser, on this device. There is no backup or sync. | Download a copy after each work session and store it where you keep client files. |
 | **Quick exit** and **Clear saved data** delete the records from every tool. Quick exit does not ask first. | Press **Quick exit**, or Shift 3 times, only when you mean it. |
-| Intake Workflow, Parenting Plan Builder, Agreement Generator and Decision Engine each hold **one case at a time**. | Download, then press **Clear All** (in Decision Engine, **Start a new case**) before the next case. |
+| Intake Workflow, Parenting Plan Builder, Agreement Generator and Decision Engine each hold **one case at a time**. | Download, then press **Clear All** and **Erase** (in Decision Engine, **Start a new case**) before the next case. |
 | **Risk Assessment** saves nothing. Switching tools, reloading or closing the page erases the answers. | Finish it and press **Download** before you open anything else. |
 | **Session Timer** keeps counting if you open another tool or close the page. | Press **Stop & Save** when the session ends. |
 | Anyone who uses this browser can see what is saved. | Use a private work device. Use initials or roles where you can. |
@@ -64,7 +64,7 @@ Screen each party **separately and privately** before asking for consent to medi
 1. Talk with the party using open-ended questions. Use the tool as your own framework. Do not hand it to the party.
 2. Answer all 30 items. Check that the counter says **30/30 answered**.
 3. Press **View Results** and add your notes.
-4. Press **Download** before you leave the page. Then press **Back** and **Clear All** before you screen the other party.
+4. Press **Download** before you leave the page. Then press **Back**, **Clear All** and **Erase** before you screen the other party.
 
 > [!WARNING]
 > **A result is not a safety clearance.** If any item is blank, the tool shows "Incomplete" or "At least" a level, because a blank is not a "No." Even "Low Risk" with all 30 answered is not proof of safety. A person may not be ready to tell you. Your training and judgment decide, not the score.
@@ -133,5 +133,5 @@ These are starting points. Confirm every citation with the current statute and y
 ## If something goes wrong
 
 - **My records are gone.** Check that you are on the same device and browser. If **Quick exit** or **Clear saved data** was used, they cannot be recovered. Use your downloads.
-- **A tool still shows the last case.** Download what you need, then press **Clear All**.
+- **A tool still shows the last case.** Download what you need, then press **Clear All** and **Erase**. There is no undo.
 - **I found a mistake.** [Open an issue](https://github.com/dougdevitre/access-to-mediation/issues). Never include client details.
