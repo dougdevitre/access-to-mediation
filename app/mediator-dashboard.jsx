@@ -57,7 +57,7 @@ const CASE_PHASES = [
     label: "Practice Management",
     desc: "Training, compliance, ethics, and professional development",
     tools: [
-      { name: "CE Training Tracker", app: "ce-tracker", desc: "Track CE hours against required topics" },
+      { name: "CE Training Tracker", app: "ce-tracker", desc: "Log CE hours and see time on core topics" },
       { name: "Ethics & Compliance Dashboard", app: "compliance-dashboard", desc: "Quarterly self-audit" },
       { name: "Training Simulator", app: "training-simulator", desc: "Practice 12 situations with feedback" },
       { name: "Case Analytics", app: "case-analytics", desc: "Log closed cases and see trends" },
