@@ -65,6 +65,12 @@ const btnSecondary = { padding: "6px 12px", background: "#f1f5f9", color: "#3341
 const btnDanger = { minHeight: 24, padding: "4px 10px", background: "#fee2e2", color: "#b91c1c", border: "1px solid #fca5a5", borderRadius: 6, fontSize: 12, cursor: "pointer", fontFamily: "inherit" };
 const tabBtn = (active) => ({ padding: "8px 16px", background: active ? "#2563eb" : "#f1f5f9", color: active ? "#fff" : "#334155", border: "none", borderRadius: 6, fontSize: 14, cursor: "pointer", fontFamily: "inherit", fontWeight: active ? 600 : 400 });
 
+/** The day a check was run, on this device's own clock. toISOString() uses UTC, where a US evening is already tomorrow. */
+function localDay(when) {
+  const d = new Date(when);
+  return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+}
+
 export default function ConflictCheck() {
   // Ties each label to its field, so the field has a name for screen readers.
   const fieldId = useId();
@@ -135,7 +141,7 @@ export default function ConflictCheck() {
       lines.push(`DETAILS:`);
       r.matches.forEach((m, i) => { lines.push(`  ${i + 1}. "${m.queryName}" (${m.queryRole}) matched "${m.matchedName}" — ${m.conflictType} (${m.matchType} match)`, `     Case: ${m.client.caseNumber || "N/A"} | Type: ${m.client.caseType || "N/A"} | Role: ${roleLabel(m.client.role)} | Status: ${m.client.status}`); });
     }
-    download(lines.join("\n"), `conflict-check-${new Date(r.date).toISOString().slice(0, 10)}.txt`);
+    download(lines.join("\n"), `conflict-check-${localDay(r.date)}.txt`);
   };
 
   const filtered = clients.filter(c => {

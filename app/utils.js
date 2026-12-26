@@ -56,9 +56,11 @@ export function formatCurrency(n) {
 }
 
 /**
- * Get today's date as YYYY-MM-DD string.
+ * Get today's date as YYYY-MM-DD string, on this device's own clock.
+ * toISOString() uses UTC, where a US evening is already tomorrow.
  * @returns {string}
  */
 export function todayISO() {
-  return new Date().toISOString().slice(0, 10);
+  const d = new Date();
+  return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
 }
