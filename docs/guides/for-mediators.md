@@ -15,7 +15,7 @@ These are working aids, not a case management system. Know these limits first.
 |:-------------|:-----------|
 | Entries are saved only in this browser, on this device. There is no backup or sync. | Download a copy after each work session and store it where you keep client files. |
 | **Quick exit** and **Clear saved data** delete the records from every tool. Quick exit does not ask first. | Press **Quick exit**, or Shift 3 times, only when you mean it. |
-| Intake Workflow, Parenting Plan Builder and Agreement Generator each hold **one case at a time**. | Download, then press **Clear All** (or clear your entries) before the next case. |
+| Intake Workflow, Parenting Plan Builder, Agreement Generator and Decision Engine each hold **one case at a time**. | Download, then press **Clear All** (in Decision Engine, **Start a new case**) before the next case. |
 | **Risk Assessment** saves nothing. Switching tools, reloading or closing the page erases the answers. | Finish it and press **Download** before you open anything else. |
 | **Session Timer** keeps counting if you open another tool or close the page. | Press **Stop & Save** when the session ends. |
 | Anyone who uses this browser can see what is saved. | Use a private work device. Use initials or roles where you can. |
@@ -87,7 +87,7 @@ Send each party the [guide for parties](for-parties.md). It starts with safety a
 | Send a bill | Session Timer: **Billing > Export Invoice** |
 | Build a parenting plan | [Parenting Plan Builder](https://mediation.dougdevitre.org/#parenting-plan-builder). Check provisions, add notes, then press **View Summary** to see recommended categories you have not covered. |
 | Show a schedule on a calendar | [Schedule Visualizer](https://mediation.dougdevitre.org/#schedule-visualizer) |
-| Think through an ethics question | [Decision Engine](https://mediation.dougdevitre.org/#decision-engine) |
+| Think through an ethics question | [Decision Engine](https://mediation.dougdevitre.org/#decision-engine). Press **Start a new case** for each family. |
 | Handle a hard moment | [Scenario library](../../scenarios/scenario-library.md) |
 | Keep notes | [Session notes template](../../templates/session-notes.md) |
 

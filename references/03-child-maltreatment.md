@@ -56,7 +56,7 @@ If a disclosure or observation raises child maltreatment concerns:
 1. **Do not ignore it.** Acknowledge the disclosure without judgment.
 2. **Assess immediacy.** Is there an immediate safety risk to a child?
 3. **Consult your jurisdiction's mandatory reporting law.** Determine whether you are a mandatory reporter and whether the disclosure meets the reporting threshold.
-4. **If reporting is required**: Inform the parties that you have a legal obligation to report. Do not promise confidentiality that conflicts with mandatory reporting duties.
+4. **If reporting is required**: Report right away. Think about safety before you tell anyone. Do not tell a parent first if that could put the child at more risk; ask the hotline how to handle it. Do not promise confidentiality that conflicts with mandatory reporting duties.
 5. **Provide referrals**: Child protective services, counseling, legal advocacy, family support services.
 6. **Assess mediation appropriateness**: Consider whether to suspend or terminate mediation.
 
@@ -66,9 +66,9 @@ If a disclosure or observation raises child maltreatment concerns:
 |---|---|
 | Allegation made; no immediate risk; mediator is trained | Continue with heightened awareness. Provide referrals. Monitor. |
 | Allegation made; mediator lacks required training | Suspend mediation on child-related issues. Refer to qualified mediator or alternative process. |
-| Immediate safety risk to child | Suspend mediation. Comply with mandatory reporting. Provide safety referrals. |
+| Immediate safety risk to child | Call 911, whether or not you are a mandatory reporter. Suspend mediation. Report to the child abuse hotline. Provide safety referrals. |
 | Ongoing concerns about child wellbeing | Consider suspension or termination. Provide referrals. Document concerns (within confidentiality limits). |
-| Disclosure triggers mandatory reporting | Report as required by law. Inform parties of the report. Assess whether mediation can continue. |
+| Disclosure triggers mandatory reporting | Report as required by law. Tell the parties only if that is safe for the child. Assess whether mediation can continue. |
 
 ---
 
@@ -81,11 +81,14 @@ If a disclosure or observation raises child maltreatment concerns:
 **Am I a mandatory reporter?**
 In many jurisdictions, mediators are mandatory reporters — especially those who are also licensed attorneys, therapists, social workers, or counselors. Some jurisdictions make all adults mandatory reporters. Check your state law.
 
+**What if I am not a mandatory reporter?**
+You may still report. The federal Child Welfare Information Gateway's 2019 summary of state laws counted about 18 states that require any person who suspects abuse or neglect to report it. In the others, any person may. Check your state in the [current edition](https://www.childwelfare.gov/topics/systemwide/laws-policies/statutes/manda/). Check how your state's mediation confidentiality rule treats these reports. Do not wait on that question if a child is in immediate danger: call 911.
+
 **Does mediation confidentiality override mandatory reporting?**
 Generally, **no.** Mandatory reporting statutes typically override mediation confidentiality protections. However, this varies by jurisdiction. Some mediation confidentiality statutes include explicit exceptions for mandatory reporting; others are silent.
 
 **When should I tell the parties about reporting?**
-Inform parties **before mediation begins** that confidentiality has limits, including mandatory reporting. If a report becomes necessary, inform the parties that you are making a report.
+Inform parties **before mediation begins** that confidentiality has limits, including mandatory reporting. If a report becomes necessary, decide what to say with the child's safety first. Connecticut's child welfare agency, for example, says that in most cases you should not talk with parents before you report serious physical abuse or sexual abuse, because it may put the child at greater risk and interfere with a criminal investigation ([Notifying parents](https://portal.ct.gov/dcf/knowledge-base/articles/supports-for-children-and-families/child-abuse-and-neglect/notifying-parents)). Ask the hotline what to say and when.
 
 **Can I continue mediating after making a report?**
 This depends on the case, the parties, and the nature of the report. Consider whether the mediation process remains safe and productive. Suspension may be appropriate.
