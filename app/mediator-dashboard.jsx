@@ -85,6 +85,12 @@ function saveToStorage(s) {
 // Opens another tool on the tools page. src/main.jsx follows these links without adding to the browser's history.
 const toolLink = { display: "inline-block", minHeight: 24, lineHeight: "24px", color: "#1d4ed8" };
 
+/** Today on this device's own clock. toISOString() uses UTC, where a US evening is already tomorrow. */
+function localDay() {
+  const d = new Date();
+  return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+}
+
 export default function MediatorDashboard() {
   const stored = loadFromStorage();
   const [activePhase, setActivePhase] = useState(stored?.activePhase || null);
@@ -95,7 +101,7 @@ export default function MediatorDashboard() {
 
   const addRecentCase = () => {
     if (!caseLabel.trim()) return;
-    const entry = { label: caseLabel.trim(), date: new Date().toISOString().slice(0, 10), phase: "intake" };
+    const entry = { label: caseLabel.trim(), date: localDay(), phase: "intake" };
     setRecentCases([entry, ...recentCases.slice(0, 9)]);
     setCaseLabel("");
     setActivePhase("intake");

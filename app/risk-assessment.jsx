@@ -212,6 +212,12 @@ function downloadFile(content, filename) {
   URL.revokeObjectURL(url);
 }
 
+/** Today on this device's own clock. toISOString() uses UTC, where a US evening is already tomorrow. */
+function localDay() {
+  const d = new Date();
+  return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+}
+
 export default function RiskAssessment() {
   const [responses, setResponses] = useState({});
   const [showResults, setShowResults] = useState(false);
@@ -262,7 +268,7 @@ export default function RiskAssessment() {
     steps.forEach((m) => lines.push(`  - ${m}`));
     if (notes) lines.push("", "MEDIATOR NOTES:", "-".repeat(30), `  ${notes}`);
     lines.push("", "This assessment is a CONFIDENTIAL mediator work product.", "Do NOT share with parties or the court.", "Per 2025 Standard V (Domestic Abuse).");
-    downloadFile(lines.join("\n"), `risk-assessment-${new Date().toISOString().slice(0, 10)}.txt`);
+    downloadFile(lines.join("\n"), `risk-assessment-${localDay()}.txt`);
   };
 
   const cardStyle = { padding: 16, marginBottom: 12, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0" };
