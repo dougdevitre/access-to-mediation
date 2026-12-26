@@ -151,7 +151,7 @@
 1. Acknowledge the seriousness of the allegation without judging its validity.
 2. Move to separate sessions immediately.
 3. Review your mandatory reporting obligations for your jurisdiction.
-4. If the allegation meets reporting thresholds, inform the parties that you have a legal obligation to report.
+4. If a child is in immediate danger, call 911. If the allegation meets reporting thresholds, report it. Do not tell a parent first if that could put the child at more risk.
 5. Provide referrals to child protective services, counseling, and legal advocacy.
 6. Assess whether mediation should be suspended.
 7. If you lack specific training in child maltreatment cases, do not continue mediating child-related issues. Refer to a qualified mediator.

@@ -60,6 +60,21 @@ Standard XI(A) says the mediator **should** suspend or terminate mediation when:
 
 ---
 
+### When a person may not be safe
+
+Use these steps instead when abuse, threats or fear are part of the reason.
+
+1. If anyone is in immediate danger, call 911. If not, let the person at risk decide whether to involve the police.
+2. Talk with each person alone. Start with the person at risk. Ask what they need to leave safely, such as a ride or a safe place to stay.
+3. Do not tell the other person that abuse came up, or who raised it. Give a neutral reason, such as "I have decided to end mediation in this case."
+4. Let the person at risk leave first. Leave a gap before the other person goes.
+5. Offer a private phone, and the National Domestic Violence Hotline: 1-800-799-7233.
+6. Tell the court only that mediation ended, unless your court's rules ask for more.
+
+These steps follow Section H, "Safely Concluding Mediation," of the Michigan courts' [Domestic Violence Screening Protocol for Mediators](https://www.courts.michigan.gov/Administration/SCAO/Resources/Documents/standards/odr/Domestic%20Violence%20Screening%20Protocol%20for%20Mediators.pdf) (October 2023). Your own court may have its own protocol. Ask a local domestic violence advocate to review your plan.
+
+---
+
 ## What NOT to Say or Document
 
 - Do not state which party "caused" the termination

@@ -137,7 +137,7 @@ Each guide asks questions in order. Stop at the first answer that gives you an a
 | 5. Can safeguards truly address the risk, during and after sessions? | Do not mediate. Refer. | Go to 6 |
 | 6. Does the person want to go on with those safeguards? | Respect that. End neutrally. | Modify. Check again every session. |
 
-Never tell the other person why you changed or ended the process if that could reveal what someone told you. Never ask a person to face the other to "test" safety.
+Never tell the other person why you changed or ended the process if that could reveal what someone told you. When you end it, talk with the person at risk first, alone, and let them leave first. Never ask a person to face the other to "test" safety.
 
 ### B. There is a concern about a child
 

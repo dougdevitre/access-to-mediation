@@ -73,12 +73,12 @@ flowchart TD
     B -->|No| C[Do NOT Mediate Child Issues]
     C --> D[Refer to Qualified Mediator]
     B -->|Yes| E{Immediate Safety Risk?}
-    E -->|Yes| F[Suspend Mediation]
-    F --> G[Comply with Mandatory Reporting]
+    E -->|Yes| F[Call 911 and Suspend Mediation]
+    F --> G[Report to Child Abuse Hotline]
     F --> H[Provide Safety Referrals]
     E -->|No| I{Meets Reporting Threshold?}
     I -->|Yes| J[Report to CPS/Authorities]
-    J --> K[Inform Parties of Report]
+    J --> K[Tell Parties Only if Safe for Child]
     K --> L{Can Mediation Continue?}
     I -->|No| M[Monitor and Document]
     M --> L
