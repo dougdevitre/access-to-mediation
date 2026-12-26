@@ -88,7 +88,7 @@ Who to call: **911** in an emergency, the National Domestic Violence Hotline at 
 6. Write your questions for the mediator.
 7. Press **Download** on the **Summary** page to save a copy.
 
-This summary is for you. It lists what you marked **Flexible**, so think before you show it to the other person.
+This summary is for you. It lists what you marked **Flexible** and your notes about your children, so think before you show it to the other person. Tell the mediator about any safety concern in private.
 
 ### 2. List your money: [Financial Disclosure](https://mediation.dougdevitre.org/#financial-disclosure)
 
