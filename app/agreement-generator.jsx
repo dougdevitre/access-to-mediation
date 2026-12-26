@@ -128,6 +128,17 @@ export default function AgreementGenerator() {
 
   const clearAll = () => { setStep(0); setActiveSections(new Set(["parties", "dispute", "general"])); setVars({}); setSelectedClauses(new Set()); setCustomClauses({}); };
 
+  // A browser can refuse to copy, or have no clipboard at all, as inside some apps.
+  const [copyNote, setCopyNote] = useState("");
+  const copyAgreement = async (text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopyNote("Copied.");
+    } catch {
+      setCopyNote("The copy did not work. Press Download instead.");
+    }
+  };
+
   const generateAgreement = () => {
     const lines = [];
     lines.push("MEDIATION SETTLEMENT AGREEMENT");
@@ -208,9 +219,9 @@ export default function AgreementGenerator() {
           ))}
         </div>
 
-        <div style={{ display: "flex", gap: 8 }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
           <button onClick={() => setStep(1)} style={{ padding: "8px 20px", borderRadius: 6, border: "none", background: "#2563eb", color: "#fff", cursor: "pointer", fontSize: 13 }}>Next: Select Clauses</button>
-          <button onClick={clearAll} style={{ padding: "8px 20px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 13, color: "#475569" }}>Clear All</button>
+          <EraseButton label="Clear All" what="everything in this agreement" onErase={clearAll} style={{ padding: "8px 20px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 13, color: "#475569" }} />
         </div>
       </div>
     );
@@ -278,16 +289,35 @@ export default function AgreementGenerator() {
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
         <h2 style={{ margin: 0, fontSize: 20, color: "#1e293b" }}>Draft Agreement Preview</h2>
         <div style={{ display: "flex", gap: 8 }}>
-          <button onClick={() => setStep(1)} style={{ padding: "6px 14px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 13 }}>Edit</button>
-          <button onClick={() => { navigator.clipboard.writeText(agreement); }} style={{ padding: "6px 14px", borderRadius: 6, border: "none", background: "#2563eb", color: "#fff", cursor: "pointer", fontSize: 13 }}>Copy</button>
+          <button onClick={() => { setStep(1); setCopyNote(""); }} style={{ padding: "6px 14px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 13 }}>Edit</button>
+          <button onClick={() => copyAgreement(agreement)} style={{ padding: "6px 14px", borderRadius: 6, border: "none", background: "#2563eb", color: "#fff", cursor: "pointer", fontSize: 13 }}>Copy</button>
           <button onClick={handleDownload} style={{ padding: "6px 14px", borderRadius: 6, border: "none", background: "#15803d", color: "#fff", cursor: "pointer", fontSize: 13 }}>Download</button>
         </div>
+        <div role="status" style={{ flexBasis: "100%", fontSize: 13, color: "#334155" }}>{copyNote}</div>
       </div>
       <EducationalNotice />
       <pre tabIndex={0} role="region" aria-label="Draft agreement text" style={{ padding: 16, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0", fontSize: 13, color: "#334155", lineHeight: 1.6, whiteSpace: "pre-wrap", overflowWrap: "anywhere", fontFamily: "inherit", overflow: "auto" }}>{agreement}</pre>
       <div style={{ marginTop: 12, padding: 10, background: "#fef3c7", borderRadius: 8, fontSize: 12, color: "#92400e" }}>
         This is a draft generated for mediation purposes. Items shown as [BRACKETS] still need values. Each party should have this agreement reviewed by independent legal counsel before signing.
       </div>
+    </div>
+  );
+}
+
+// --- Asks before it erases. Keep identical in every tool that has it; tests/erase-buttons.test.jsx checks. ---
+// There is no undo on purpose. Once someone erases their answers, the next person to pick up the device must
+// not be able to bring them back.
+function EraseButton({ label, what, onErase, style }) {
+  const [asking, setAsking] = useState(false);
+  const [answered, setAnswered] = useState(false); // Then this button gets the focus back.
+  const answer = (erase) => { setAsking(false); setAnswered(true); if (erase) onErase(); };
+  if (!asking) return <button type="button" autoFocus={answered} onClick={() => setAsking(true)} style={style}>{label}</button>;
+  const choice = { minHeight: 32, padding: "5px 16px", borderRadius: 6, fontSize: 13, cursor: "pointer" };
+  return (
+    <div role="group" aria-label={`Erase ${what}?`} style={{ width: "100%", maxWidth: 360, boxSizing: "border-box", display: "flex", flexWrap: "wrap", gap: 8, marginTop: 8, padding: 10, background: "#fef2f2", border: "1px solid #b91c1c", borderRadius: 8, fontSize: 13, color: "#7f1d1d", textAlign: "left" }}>
+      <span style={{ flex: "1 1 100%" }}>Erase {what}? You cannot undo this.</span>
+      <button type="button" autoFocus onClick={() => answer(false)} style={{ ...choice, border: "1px solid #64748b", background: "#fff", color: "#1e293b" }}>Keep</button>
+      <button type="button" onClick={() => answer(true)} style={{ ...choice, border: "1px solid #b91c1c", background: "#b91c1c", color: "#fff" }}>Erase</button>
     </div>
   );
 }
