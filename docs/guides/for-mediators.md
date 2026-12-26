@@ -84,6 +84,8 @@ Send each party the [guide for parties](for-parties.md). It starts with safety a
 - Send it to each person separately.
 - If you have a safety concern, ask that person first about a safe way to send links.
 - You cannot see what a party types. They choose what to download and bring.
+- If the person reads Spanish, send the [six steps in Spanish](https://mediation.dougdevitre.org/#es-start). The tools are in English.
+- If the person needs an interpreter, arrange a qualified one early. Do not ask a child, a relative or the other party to interpret. See [barriers and changes to the process](../../references/10-barriers-modifications.md).
 
 ## 5. Run sessions
 

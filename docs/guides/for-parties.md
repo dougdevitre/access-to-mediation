@@ -2,6 +2,8 @@
 
 Use this guide with the free pages and tools at [mediation.dougdevitre.org](https://mediation.dougdevitre.org). You do not need an account, and there is nothing to install. You can use a phone or a computer.
 
+**¿Prefiere español?** Abra [mediation.dougdevitre.org](https://mediation.dougdevitre.org/#es-start) y elija **No. Continuar en español.** Los seis pasos están en español. Las herramientas están en inglés.
+
 > [!IMPORTANT]
 > **Educational information only.** Access to Mediation is not legal, medical, mental health, financial or safety advice, and using it creates no professional relationship. **In danger now? Call 911. For crisis support, call or text 988.** Confirm anything important with the official source or a licensed professional. Read the full [disclaimer](../../DISCLAIMER.md).
 
