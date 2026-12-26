@@ -92,7 +92,7 @@ All tools feature **file download/export**, **form validation**, and **ARIA acce
 | **Parenting Plan Builder** | `app/parenting-plan-builder.jsx` | 50+ provisions across 8 categories, per-provision notes, copy-to-clipboard and file download, completeness hints for recommended categories |
 | **Ethics & Compliance Dashboard** | `app/compliance-dashboard.jsx` | 59 audit items across 12 standards areas (incl. ODR Standards & AI Use), progress bar, overall and per-section scoring, separate non-compliant vs. partial gap analysis, downloadable audit report |
 | **CE Training Tracker** | `app/ce-tracker.jsx` | Log and edit training entries, 18 topics mapped to 2025 standards, required vs. optional distinction, gap alerts, downloadable training log |
-| **Agreement Clause Library** | `app/clause-library.jsx` | 38 searchable pre-written clause templates across 8 categories, copy-to-clipboard, "My Clauses" collection, downloadable clause set for agreement drafting |
+| **Agreement Clause Library** | `app/clause-library.jsx` | 39 searchable pre-written clause templates across 8 categories, copy-to-clipboard, "My Clauses" collection, downloadable clause set for agreement drafting |
 | **Intake Workflow** | `app/intake-workflow.jsx` | 8-step guided intake process (conflict check through case-ready), substep tracking, template links, progress bar, notes per step, exportable checklist |
 | **Session Timer & Billing** | `app/session-timer.jsx` | Start/stop/pause timer that keeps a running session when you switch tools or reload, running cost display, session log with case labels, per-case billing summaries, downloadable invoice |
 | **Agreement Generator** | `app/agreement-generator.jsx` | Build complete draft agreements from selected clauses with auto-filled party names, customizable variables, preview, and download |
@@ -166,7 +166,7 @@ For step-by-step help, use the [guide for parties](docs/guides/for-parties.md) o
 ### For Mediators
 1. **Try the tools**: see [Live Demo](#live-demo) above
 2. **Run the Intake Workflow** to ensure every new case follows the complete screening process
-3. **Draft agreements faster** using the Agreement Clause Library's 38 pre-written templates
+3. **Draft agreements faster** using the Agreement Clause Library's 39 pre-written templates
 4. **Track your time** with the Session Timer for accurate billing
 5. **Run the ethics self-audit** quarterly using the Compliance Dashboard
 6. **Browse** `references/` for standards-based guidance on any mediation task

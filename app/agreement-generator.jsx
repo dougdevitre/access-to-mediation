@@ -14,9 +14,10 @@ const SECTIONS = [
   { id: "general", label: "General Provisions", required: true },
 ];
 
-const PARENTING_OPTIONS = [
+export const PARENTING_OPTIONS = [
   { id: "schedule_alt", label: "Alternating Weeks", text: "The children shall reside with {parentA} during odd-numbered weeks and with {parentB} during even-numbered weeks, with transitions on {transitionDay} at {transitionTime}." },
-  { id: "schedule_223", label: "2-2-3 Rotation", text: "The children shall reside with {parentA} on Monday and Tuesday, with {parentB} on Wednesday and Thursday, and alternate weekends (Friday through Sunday) between parents." },
+  { id: "schedule_223", label: "2-2-3 Rotation", text: "Beginning Monday, {rotationStart}, the children shall follow a two-week rotation. In the first week, the children shall reside with {parentA} on Monday and Tuesday, with {parentB} on Wednesday and Thursday, and with {parentA} from Friday through Sunday. In the second week, the parents shall switch: the children shall reside with {parentB} on Monday and Tuesday, with {parentA} on Wednesday and Thursday, and with {parentB} from Friday through Sunday. The rotation shall then repeat." },
+  { id: "schedule_2255", label: "2-2-5-5 Rotation", text: "The children shall reside with {parentA} on Monday and Tuesday, with {parentB} on Wednesday and Thursday, and shall alternate weekends (Friday through Sunday) between parents, beginning with {firstWeekendParent} on {firstWeekendDate}." },
   { id: "schedule_primary", label: "Primary Residence with Visitation", text: "The children shall primarily reside with {parentA}. {parentB} shall have parenting time every other weekend from Friday at {transitionTime} to Sunday at {transitionTime}, and one midweek overnight on {midweekDay}." },
   { id: "holiday_alternate", label: "Alternating Holidays", text: "In even-numbered years, {parentA} shall have the children for Thanksgiving, Christmas Eve, and Spring Break. {parentB} shall have them for Christmas Day, New Year's, and Winter Break. In odd-numbered years, the assignments shall reverse." },
   { id: "decision_joint", label: "Joint Decision-Making", text: "The parties shall share joint legal custody and make major decisions together regarding the children's education, non-emergency healthcare, mental health treatment, religious upbringing, and extracurricular activities." },
@@ -64,9 +65,23 @@ function downloadFile(content, filename) {
   URL.revokeObjectURL(url);
 }
 
+/** "transitionDay" -> "transition day" */
+const words = (key) => key.replace(/([A-Z])/g, " $1").toLowerCase();
+
 function fillTemplate(text, vars) {
-  return text.replace(/\{(\w+)\}/g, (match, key) => vars[key] || `[${key.toUpperCase()}]`);
+  return text.replace(/\{(\w+)\}/g, (match, key) => vars[key] || `[${words(key).toUpperCase()}]`);
 }
+
+// Asked once, on the first screen, so they are not asked again under every clause.
+const CASE_INFO = [
+  ["parentA", "Parent A Name"], ["parentB", "Parent B Name"],
+  ["caseNumber", "Case Number"], ["state", "State"],
+  ["agreementDate", "Agreement Date"], ["childrenNames", "Children (names & ages)"],
+];
+const CASE_KEYS = CASE_INFO.map(([key]) => key);
+
+/** The blanks a clause needs, filled or not. A blank must stay on screen while it is typed in, and after. */
+const blanksIn = (text) => [...new Set([...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]))].filter((key) => !CASE_KEYS.includes(key));
 
 export default function AgreementGenerator() {
   const stored = loadFromStorage();
@@ -188,11 +203,7 @@ export default function AgreementGenerator() {
         <div style={cardStyle}>
           <h3 style={{ margin: "0 0 12px", fontSize: 15, color: "#0f172a" }}>Case Information</h3>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
-            {[
-              ["parentA", "Parent A Name"], ["parentB", "Parent B Name"],
-              ["caseNumber", "Case Number"], ["state", "State"],
-              ["agreementDate", "Agreement Date"], ["childrenNames", "Children (names & ages)"],
-            ].map(([key, label]) => (
+            {CASE_INFO.map(([key, label]) => (
               <div key={key}>
                 <label htmlFor={`var-${key}`} style={{ display: "block", fontSize: 12, fontWeight: 600, color: "#475569", marginBottom: 2 }}>{label}</label>
                 <input id={`var-${key}`} value={vars[key] || ""} onChange={(e) => setVar(key, e.target.value)} style={inputStyle} />
@@ -234,6 +245,9 @@ export default function AgreementGenerator() {
         <h2 style={{ margin: "0 0 4px", fontSize: 20, color: "#1e293b" }}>Select Clauses & Fill Details</h2>
         <EducationalNotice />
         <p style={{ margin: "0 0 16px", fontSize: 13, color: "#475569" }}>Check the clauses to include. Fill in bracketed values as you go.</p>
+        {(!vars.parentA || !vars.parentB) && (
+          <p style={{ margin: "0 0 16px", fontSize: 13, color: "#854d0e" }}>A parent's name is blank. Press Back to add it.</p>
+        )}
 
         {allOptions.map((group) => (
           <div key={group.section} style={{ marginBottom: 16 }}>
@@ -241,7 +255,7 @@ export default function AgreementGenerator() {
             {group.options.map((opt) => {
               const selected = selectedClauses.has(opt.id);
               const preview = fillTemplate(opt.text, vars);
-              const blanks = [...new Set((opt.text.match(/\{(\w+)\}/g) || []).map((m) => m.slice(1, -1)))].filter((k) => !vars[k]);
+              const blanks = blanksIn(opt.text);
               return (
                 <div key={opt.id} style={{ ...cardStyle, borderLeft: selected ? "4px solid #2563eb" : "4px solid transparent" }}>
                   <label htmlFor={`clause-${opt.id}`} style={{ display: "flex", alignItems: "flex-start", gap: 8, cursor: "pointer" }}>
@@ -255,8 +269,8 @@ export default function AgreementGenerator() {
                     <div style={{ marginTop: 8, paddingTop: 8, borderTop: "1px solid #e2e8f0", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
                       {blanks.map((key) => (
                         <div key={key}>
-                          <label htmlFor={`var-${key}`} style={{ display: "block", fontSize: 11, fontWeight: 600, color: "#475569", marginBottom: 1 }}>{key.replace(/_/g, " ")}</label>
-                          <input id={`var-${key}`} value={vars[key] || ""} onChange={(e) => setVar(key, e.target.value)} placeholder={key} style={{ ...inputStyle, fontSize: 12 }} />
+                          <label htmlFor={`var-${opt.id}-${key}`} style={{ display: "block", fontSize: 11, fontWeight: 600, color: "#475569", marginBottom: 1 }}>{words(key)}</label>
+                          <input id={`var-${opt.id}-${key}`} value={vars[key] || ""} onChange={(e) => setVar(key, e.target.value)} style={{ ...inputStyle, fontSize: 12 }} />
                         </div>
                       ))}
                     </div>
