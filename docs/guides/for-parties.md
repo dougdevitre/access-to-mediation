@@ -95,6 +95,8 @@ This summary is for you. It lists what you marked **Flexible**, so think before 
 Fill in **Monthly Income**, **Monthly Expenses**, **Assets** and **Debts**. Then open **Summary** and press **Download**.
 
 - Use real numbers from pay stubs, bills and statements.
+- Enter income for one month, **before taxes**. Then enter your taxes at the top of **Monthly Expenses**, or 0 if you pay none. It does not show what you have left each month until you do.
+- Type one number in each box, like 1200. A box marked **Not counted** is left out of every total until you fix it.
 - Leave out account numbers and Social Security numbers.
 - This is a worksheet. It does not replace a financial form your court requires.
 
