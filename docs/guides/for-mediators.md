@@ -114,7 +114,7 @@ Treat it as a first draft. Check it against your state's rules and your own scop
 ## Keep your practice in shape
 
 - **Every quarter:** run the self-audit in [Compliance Dashboard](https://mediation.dougdevitre.org/#compliance-dashboard) (59 items).
-- **After training:** log hours in [CE Tracker](https://mediation.dougdevitre.org/#ce-tracker). It shows the time spent on each core topic. Your state or court sets what counts, and how much is enough.
+- **After training:** log hours in [CE Tracker](https://mediation.dougdevitre.org/#ce-tracker). Your state or court sets what counts.
 - **To practice:** try [Training Simulator](https://mediation.dougdevitre.org/#training-simulator) (12 situations).
 - **To see trends:** log closed cases in [Case Analytics](https://mediation.dougdevitre.org/#case-analytics).
 
