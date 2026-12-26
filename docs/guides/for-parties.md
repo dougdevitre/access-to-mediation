@@ -108,6 +108,8 @@ Pick a start date and a schedule type, such as **Alternating Weeks** or **2-2-3 
 
 Ask the mediator for the hourly rate and session length, then type them in. Check your issues to see a range. It is a rough guess, not a quote.
 
+If you say there has been abuse, it shows you where to get help. That answer does not change the price. It is not saved, and it is not in the download.
+
 ### 5. Look at child support: [Child Support Calc](https://mediation.dougdevitre.org/#child-support-calc)
 
 Use this only to start a conversation. It is **not your state's official worksheet**.
