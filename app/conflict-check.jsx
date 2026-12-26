@@ -16,7 +16,7 @@ function load() {
   } catch { return { clients: [], history: [] }; }
 }
 function save(data) {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch {}
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); reportSave(true); } catch { reportSave(false); }
 }
 function download(content, filename) {
   const b = new Blob([content], { type: "text/plain;charset=utf-8" });
@@ -277,7 +277,20 @@ export default function ConflictCheck() {
 // --- Standard educational notice. Keep identical in every tool in app/;
 // scripts/check-notice.mjs fails CI if it is missing. ---
 const NOTICE_STORAGE_PREFIX = "mediation-";
+const SAVE_EVENT = "mediation-save";
+let lastSaveWorked = true; // kept here because each screen of a tool has its own notice
+/** Tells the notice whether the last save worked, so it never says "saved" when nothing was. */
+function reportSave(worked) {
+  lastSaveWorked = worked;
+  window.dispatchEvent(new CustomEvent(SAVE_EVENT, { detail: worked }));
+}
 function EducationalNotice() {
+  const [saveFailed, setSaveFailed] = useState(!lastSaveWorked);
+  useEffect(() => {
+    const onSave = (e) => setSaveFailed(!e.detail);
+    window.addEventListener(SAVE_EVENT, onSave);
+    return () => window.removeEventListener(SAVE_EVENT, onSave);
+  }, []);
   const clearSavedData = () => {
     if (!window.confirm("Delete everything these mediation tools have saved in this browser on this device? This cannot be undone.")) return;
     try {
@@ -291,10 +304,15 @@ function EducationalNotice() {
   };
   return (
     <div role="note" data-educational-notice style={{ margin: "0 0 14px", padding: "8px 12px", background: "#f1f5f9", borderLeft: "4px solid #475569", borderRadius: 6, fontSize: 12, color: "#334155", lineHeight: 1.5 }}>
-      <strong>Educational information only.</strong> Not legal advice; using this tool creates no attorney-client or other professional relationship. What you enter is saved only in this browser on this device. In danger now? Call 911. Crisis support: call or text 988. National Domestic Violence Hotline: 1-800-799-7233.{" "}
+      <strong>Educational information only.</strong> Not legal advice; using this tool creates no attorney-client or other professional relationship. {saveFailed ? "What you enter is not being saved." : "What you enter is saved only in this browser on this device."} In danger now? Call 911. Crisis support: call or text 988. National Domestic Violence Hotline: 1-800-799-7233.{" "}
       <button type="button" onClick={clearSavedData} style={{ marginLeft: 4, padding: "1px 8px", fontSize: 12, border: "1px solid #94a3b8", borderRadius: 4, background: "#fff", color: "#334155", cursor: "pointer" }}>
         Clear saved data
       </button>
+      {saveFailed && (
+        <p role="alert" style={{ margin: "8px 0 0", padding: "8px 10px", background: "#fef3c7", border: "1px solid #b45309", borderRadius: 6, color: "#78350f", fontSize: 14 }}>
+          <strong>Your entries are not being saved.</strong> This browser is blocking storage, or its storage is full. They will be gone when you close or reload this page or open another tool. If it is safe to keep a copy, download or write down what you need first.
+        </p>
+      )}
     </div>
   );
 }

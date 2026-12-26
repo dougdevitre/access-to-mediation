@@ -244,7 +244,7 @@ The tools do not send it to anyone. It stays in your browser. Anyone who uses th
 Press **Clear saved data** in the grey box near the top of any tool. This clears every tool. Then delete any files you downloaded.
 
 **My answers are gone. What happened?**
-You may be using a different device or browser, or a private window that was closed. **Quick exit** and **Clear saved data** also delete answers, and they cannot be brought back. Download a copy when it is safe to keep one.
+You may be using a different device or browser, or a private window that was closed. Some browsers block saving. If yours does, a yellow box near the top of the tool says **Your entries are not being saved**. **Quick exit** and **Clear saved data** also delete answers, and they cannot be brought back. Download a copy when it is safe to keep one.
 
 **Is there a tool I should skip?**
 Yes. The menu has a part called **For mediators**. One of those tools, **Risk Assessment**, is made for a trained mediator. Do not use it to decide whether you are safe. Call the hotline above and talk to a trained advocate.
