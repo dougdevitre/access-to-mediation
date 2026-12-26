@@ -41,7 +41,9 @@ Use with: [conflict-of-interest disclosure](../../templates/conflict-of-interest
 
 Tool: [Intake Workflow](https://mediation.dougdevitre.org/#intake-workflow)
 
-Open the 8 steps in order. Check each substep, add notes, then press **Mark Step Complete**. For in-person cases, use **Skip (In-Person)** on step 6. Press **Export Checklist** when you finish.
+Open the 8 steps in order. Check each substep, add notes, then press **Mark Step Complete**. If a substep does not apply, such as a waiver when there is no conflict, check **Not needed** under it. For in-person cases, use **Skip (In-Person)** on step 6. Press **Export Checklist** when you finish.
+
+Step 7 stays locked until steps 2 to 4 are done, because screening comes before consent to mediate. Step 8 stays locked until every other step is done.
 
 | Step | Template |
 |:-----|:---------|
@@ -113,10 +115,10 @@ Treat it as a first draft. Check it against your state's rules and your own scop
 
 ## Keep your practice in shape
 
-- **Every quarter:** run the self-audit in [Compliance Dashboard](https://mediation.dougdevitre.org/#compliance-dashboard) (59 items).
+- **Every quarter:** run the self-audit in [Compliance Dashboard](https://mediation.dougdevitre.org/#compliance-dashboard) (59 items). One No on a "shall" item makes the result **Action required**.
 - **After training:** log hours in [CE Tracker](https://mediation.dougdevitre.org/#ce-tracker). Your state or court sets what counts.
 - **To practice:** try [Training Simulator](https://mediation.dougdevitre.org/#training-simulator) (12 situations).
-- **To see trends:** log closed cases in [Case Analytics](https://mediation.dougdevitre.org/#case-analytics).
+- **To see trends:** log closed cases in [Case Analytics](https://mediation.dougdevitre.org/#case-analytics). Choose the outcome and the screening answer yourself. A blank shows as **Not recorded**.
 
 ## Check your state
 
