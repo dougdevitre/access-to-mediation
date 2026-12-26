@@ -234,14 +234,14 @@ Abuse disclosed in joint session, financial disclosure refusal, child refusing a
 | Tool | File | Description |
 |---|---|---|
 | Parenting Plan Builder | `app/parenting-plan-builder.jsx` | 50+ provisions across 8 categories with notes and export |
-| Compliance Dashboard | `app/compliance-dashboard.jsx` | Self-audit with scoring, gap analysis, and corrective actions |
+| Compliance Dashboard | `app/compliance-dashboard.jsx` | Self-audit rated by the lowest answer, with gap analysis and corrective actions |
 | CE Training Tracker | `app/ce-tracker.jsx` | Track hours against 2025 required topics with gap alerts |
 | Agreement Clause Library | `app/clause-library.jsx` | 40+ searchable, copyable clause templates for agreement drafting |
-| Intake Workflow | `app/intake-workflow.jsx` | Step-by-step intake process with compliance tracking and template links |
+| Intake Workflow | `app/intake-workflow.jsx` | Step-by-step intake process with template links; a case is not ready until screening is done |
 | Session Timer & Billing | `app/session-timer.jsx` | Time tracking, per-case billing, and invoice export |
 | Agreement Generator | `app/agreement-generator.jsx` | Assemble complete draft agreements from clauses with auto-filled variables |
 | Risk Assessment | `app/risk-assessment.jsx` | Scored DV/safety screening with 30+ indicators, risk levels, and process recommendations |
-| Case Analytics | `app/case-analytics.jsx` | Practice metrics: agreement rates, case types, revenue, DV compliance, filtered reports |
+| Case Analytics | `app/case-analytics.jsx` | Practice metrics: agreement rates, case types, revenue, cases screened for abuse, filtered reports |
 | Ethical Decision Engine | `app/decision-engine.jsx` | Interactive decision trees for ethical dilemmas with standards-based recommendations |
 | Conflict Check Database | `app/conflict-check.jsx` | Track past clients, auto-detect conflicts on new cases |
 | Training Simulator | `app/training-simulator.jsx` | 12 interactive training scenarios with multiple-choice feedback and scoring |
