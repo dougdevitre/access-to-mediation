@@ -13,7 +13,7 @@ const words = (el) => el.textContent.replace(/\s+/g, " ").trim();
 
 describe("the pages", () => {
   it("are the files in pages/, and the places in the menu", () => {
-    const files = readdirSync(new URL("../pages/", import.meta.url)).filter((f) => f.endsWith(".html") && f !== "icons.html").map((f) => f.replace(".html", ""));
+    const files = readdirSync(new URL("../pages/", import.meta.url)).filter((f) => f.endsWith(".html") && !["icons.html", "support.html"].includes(f)).map((f) => f.replace(".html", ""));
     expect([...PAGE_IDS].sort()).toEqual(files.sort());
     expect(PAGES.map((p) => p.id)).toEqual(PAGE_IDS);
     expect([...site.querySelectorAll("#pages [data-page]")].map((p) => p.id)).toEqual(PAGE_IDS);

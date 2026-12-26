@@ -1,7 +1,7 @@
 import { StrictMode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import Menu, { Icon } from "./menu.jsx";
-import { backName, isPage, stepOf } from "./places.js";
+import { ABOUT_SAFETY, backName, isPage, stepOf } from "./places.js";
 import "../app/print-styles.css";
 
 // Every app/*.jsx default export is a standalone tool. They are all loaded with the page, in one
@@ -89,6 +89,12 @@ function Site() {
     if (!pagesBox) return;
     pagesBox.hidden = !isPage(id);
     for (const page of pagesBox.querySelectorAll("[data-page]")) page.hidden = page.id !== id;
+  }, [id]);
+
+  // Never ask for support beside a question about abuse, danger or a protection order.
+  useLayoutEffect(() => {
+    const support = document.querySelector("[data-support]");
+    if (support) support.hidden = ABOUT_SAFETY.includes(id);
   }, [id]);
 
   // The link or button that was pressed is gone, so put focus somewhere useful: on the title of the new

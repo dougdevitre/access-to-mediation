@@ -61,7 +61,7 @@ export default function Menu({ place }) {
     if (!open) return undefined;
     const follow = () => document.documentElement.style.setProperty("--am-menu-top", `${top.current.getBoundingClientRect().bottom}px`);
     const onKey = (event) => { if (event.key === "Escape") close(); };
-    const behind = [...document.querySelectorAll("#app main")];
+    const behind = [...document.querySelectorAll("#app :is(main, footer)")];
     const wide = window.matchMedia?.(WIDE);
     const onWide = () => { if (wide.matches) setOpen(false); };
     follow();
