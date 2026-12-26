@@ -1,8 +1,8 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect } from "react";
 
 const STORAGE_KEY = "mediation-compliance-audit";
 
-const AUDIT_SECTIONS = [
+export const AUDIT_SECTIONS = [
   {
     title: "Self-Determination",
     standard: "2025-I, 2005-I",
@@ -148,6 +148,41 @@ const AUDIT_SECTIONS = [
   },
 ];
 
+/**
+ * One rating for a list of { level, answer }. The lowest answer decides, and a blank is never a pass. It was
+ * once an average of the answered items, so a practice that never screened for abuse was "92%, Strong".
+ */
+export function rateItems(items) {
+  const some = (test) => items.some(test);
+  if (!some((i) => i.answer)) return "Not assessed";
+  if (some((i) => i.level === "SHALL" && i.answer === "no")) return "Action required";
+  if (some((i) => !i.answer)) return "Not finished";
+  if (some((i) => i.answer !== "yes")) return "Needs attention";
+  return "All items met";
+}
+
+const RATING_COLORS = {
+  "Action required": { text: "#b91c1c", background: "#fef2f2", border: "#fecaca" },
+  "Needs attention": { text: "#854d0e", background: "#fefce8", border: "#fde68a" },
+  "All items met": { text: "#166534", background: "#f0fdf4", border: "#bbf7d0" },
+  "Not finished": { text: "#334155", background: "#f8fafc", border: "#cbd5e1" },
+  "Not assessed": { text: "#475569", background: "#f8fafc", border: "#e2e8f0" },
+};
+
+const RATING_REASONS = {
+  "Action required": "At least one item the standards say you SHALL do is marked No. Yes answers elsewhere do not make up for it.",
+  "Needs attention": "Every item is answered. At least one is marked Partial, or is a SHOULD item marked No.",
+  "All items met": "Every item is marked Yes. This is your own rating. Nobody else has checked it.",
+  "Not finished": "Some items are blank, so there is no rating yet. A blank is not a Yes.",
+  "Not assessed": "Nothing is answered yet.",
+};
+
+/** Today on this device's own clock. toISOString() uses UTC, where a US evening is already tomorrow. */
+function localDay() {
+  const d = new Date();
+  return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+}
+
 function loadFromStorage() {
   try {
     const data = localStorage.getItem(STORAGE_KEY);
@@ -190,26 +225,16 @@ export default function ComplianceDashboard() {
 
   const getResponse = (sectionIdx, itemIdx) => responses[`${sectionIdx}-${itemIdx}`];
 
-  const { totalItems, answeredItems, yesItems, noItems, partialItems, score, progressPct } = useMemo(() => {
-    const totalItems = AUDIT_SECTIONS.reduce((sum, s) => sum + s.items.length, 0);
-    const answeredItems = Object.keys(responses).length;
-    const yesItems = Object.values(responses).filter((v) => v === "yes").length;
-    const noItems = Object.values(responses).filter((v) => v === "no").length;
-    const partialItems = Object.values(responses).filter((v) => v === "partial").length;
-    const score = answeredItems > 0 ? Math.round((yesItems / answeredItems) * 100) : 0;
-    const progressPct = Math.round((answeredItems / totalItems) * 100);
-    return { totalItems, answeredItems, yesItems, noItems, partialItems, score, progressPct };
-  }, [responses]);
-
-  const getSectionScore = (sectionIdx) => {
-    const section = AUDIT_SECTIONS[sectionIdx];
-    let yes = 0, answered = 0;
-    section.items.forEach((_, itemIdx) => {
-      const r = getResponse(sectionIdx, itemIdx);
-      if (r) { answered++; if (r === "yes") yes++; }
-    });
-    return answered > 0 ? Math.round((yes / answered) * 100) : null;
+  /** The rating and the count of each answer, for one section or for all of them. */
+  const summarize = (sectionIdxs) => {
+    const items = sectionIdxs.flatMap((s) => AUDIT_SECTIONS[s].items.map((_, i) => ({ level: AUDIT_SECTIONS[s].level, answer: getResponse(s, i) })));
+    const count = (answer) => items.filter((i) => i.answer === answer).length;
+    return { rating: rateItems(items), total: items.length, yes: count("yes"), partial: count("partial"), no: count("no"), blank: count(undefined) };
   };
+  const overall = summarize(AUDIT_SECTIONS.map((_, i) => i));
+  const totalItems = overall.total;
+  const answeredItems = totalItems - overall.blank;
+  const progressPct = Math.round((answeredItems / totalItems) * 100);
 
   const getSectionProgress = (sectionIdx) => {
     const section = AUDIT_SECTIONS[sectionIdx];
@@ -219,9 +244,6 @@ export default function ComplianceDashboard() {
     });
     return { answered, total: section.items.length };
   };
-
-  const scoreColor = (s) => (s >= 90 ? "#166534" : s >= 70 ? "#854d0e" : "#b91c1c");
-  const scoreLabel = (s) => (s >= 90 ? "Strong" : s >= 70 ? "Needs attention" : "Action required");
 
   const getGaps = () => {
     const gaps = [];
@@ -247,18 +269,17 @@ export default function ComplianceDashboard() {
       "ETHICS & COMPLIANCE SELF-AUDIT REPORT",
       "=".repeat(50),
       `Date: ${new Date().toLocaleDateString()}`,
-      `Overall Score: ${score}% (${scoreLabel(score)})`,
-      `Items Assessed: ${answeredItems}/${totalItems}`,
-      `Compliant: ${yesItems} | Partial: ${partialItems} | Non-compliant: ${noItems}`,
+      `Overall: ${overall.rating}`,
+      RATING_REASONS[overall.rating],
+      `${overall.yes} Yes | ${overall.partial} Partial | ${overall.no} No | ${overall.blank} not answered`,
       "",
-      "SECTION SCORES:",
+      "SECTIONS:",
       "-".repeat(50),
     ];
 
     AUDIT_SECTIONS.forEach((section, sIdx) => {
-      const s = getSectionScore(sIdx);
-      const prog = getSectionProgress(sIdx);
-      lines.push(`  ${section.title} (${section.standard}, ${section.level}): ${s !== null ? `${s}% (${scoreLabel(s)})` : "Not assessed"} [${prog.answered}/${prog.total} answered]`);
+      const s = summarize([sIdx]);
+      lines.push(`  ${section.title} (${section.standard}, ${section.level}): ${s.rating} [${s.yes} of ${s.total} Yes, ${s.blank} not answered]`);
     });
 
     if (gaps.length > 0) {
@@ -276,8 +297,7 @@ export default function ComplianceDashboard() {
     lines.push("Recommended audit frequency: quarterly or after every 10 cases.");
     lines.push("Based on 2025 AFCC/ABA Model Standards, 2005 ABA/AAA/ACR Model Standards of Conduct, & NCTDR/ICODR ODR Standards (2022) / AI Guidance (2026).");
 
-    const date = new Date().toISOString().slice(0, 10);
-    downloadFile(lines.join("\n"), `compliance-audit-${date}.txt`);
+    downloadFile(lines.join("\n"), `compliance-audit-${localDay()}.txt`);
   };
 
   if (showResults) {
@@ -296,43 +316,44 @@ export default function ComplianceDashboard() {
           </div>
         </div>
         <EducationalNotice />
+        <div role="status" style={{ padding: 16, marginBottom: 12, background: RATING_COLORS[overall.rating].background, border: `1px solid ${RATING_COLORS[overall.rating].border}`, borderRadius: 8 }}>
+          <h3 style={{ margin: "0 0 4px", fontSize: 20, color: RATING_COLORS[overall.rating].text }}>Overall: {overall.rating}</h3>
+          <div style={{ fontSize: 13, color: "#334155", lineHeight: 1.5 }}>{RATING_REASONS[overall.rating]}</div>
+        </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(max(110px, 22%), 1fr))", gap: 12, marginBottom: 20 }}>
-          <div style={{ textAlign: "center", padding: 16, background: "#f0fdf4", borderRadius: 8, border: "1px solid #bbf7d0" }} role="status">
-            <div style={{ fontSize: 32, fontWeight: 700, color: scoreColor(score) }}>{score}%</div>
-            <div style={{ fontSize: 12, color: scoreColor(score), fontWeight: 600 }}>{scoreLabel(score)}</div>
+          <div style={{ textAlign: "center", padding: 16, background: "#f0fdf4", borderRadius: 8, border: "1px solid #bbf7d0" }}>
+            <div style={{ fontSize: 32, fontWeight: 700, color: "#166534" }}>{overall.yes}</div>
+            <div style={{ fontSize: 12, color: "#166534" }}>Yes</div>
           </div>
-          <div style={{ textAlign: "center", padding: 16, background: "#fef2f2", borderRadius: 8, border: "1px solid #fecaca" }} role="status">
-            <div style={{ fontSize: 32, fontWeight: 700, color: "#b91c1c" }}>{noGaps.length}</div>
-            <div style={{ fontSize: 12, color: "#991b1b" }}>Non-compliant</div>
+          <div style={{ textAlign: "center", padding: 16, background: "#fef2f2", borderRadius: 8, border: "1px solid #fecaca" }}>
+            <div style={{ fontSize: 32, fontWeight: 700, color: "#b91c1c" }}>{overall.no}</div>
+            <div style={{ fontSize: 12, color: "#991b1b" }}>No</div>
           </div>
-          <div style={{ textAlign: "center", padding: 16, background: "#fefce8", borderRadius: 8, border: "1px solid #fde68a" }} role="status">
-            <div style={{ fontSize: 32, fontWeight: 700, color: "#854d0e" }}>{partialGaps.length}</div>
+          <div style={{ textAlign: "center", padding: 16, background: "#fefce8", borderRadius: 8, border: "1px solid #fde68a" }}>
+            <div style={{ fontSize: 32, fontWeight: 700, color: "#854d0e" }}>{overall.partial}</div>
             <div style={{ fontSize: 12, color: "#854d0e" }}>Partial</div>
           </div>
-          <div style={{ textAlign: "center", padding: 16, background: "#eff6ff", borderRadius: 8, border: "1px solid #bfdbfe" }} role="status">
-            <div style={{ fontSize: 32, fontWeight: 700, color: "#1d4ed8" }}>{answeredItems}/{totalItems}</div>
-            <div style={{ fontSize: 12, color: "#1e40af" }}>Assessed</div>
+          <div style={{ textAlign: "center", padding: 16, background: "#eff6ff", borderRadius: 8, border: "1px solid #bfdbfe" }}>
+            <div style={{ fontSize: 32, fontWeight: 700, color: "#1d4ed8" }}>{overall.blank}</div>
+            <div style={{ fontSize: 12, color: "#1e40af" }}>Not answered</div>
           </div>
         </div>
-        <h3 style={{ fontSize: 16, color: "#0f172a", marginBottom: 8 }}>Section Scores</h3>
+        <h3 style={{ fontSize: 16, color: "#0f172a", marginBottom: 8 }}>Sections</h3>
         {AUDIT_SECTIONS.map((section, sIdx) => {
-          const s = getSectionScore(sIdx);
-          const prog = getSectionProgress(sIdx);
+          const s = summarize([sIdx]);
           return (
-            <div key={sIdx} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "8px 12px", marginBottom: 4, background: "#f8fafc", borderRadius: 6 }}>
+            <div key={sIdx} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, padding: "8px 12px", marginBottom: 4, background: "#f8fafc", borderRadius: 6 }}>
               <span style={{ fontSize: 14 }}>
                 {section.title}{" "}
-                <span style={{ fontSize: 11, color: "#475569" }}>({section.level} · {prog.answered}/{prog.total})</span>
+                <span style={{ fontSize: 11, color: "#475569" }}>({section.level} · {s.yes} of {s.total} Yes)</span>
               </span>
-              <span style={{ fontSize: 14, fontWeight: 600, color: s !== null ? scoreColor(s) : "#475569" }}>
-                {s !== null ? `${s}% — ${scoreLabel(s)}` : "Not assessed"}
-              </span>
+              <span style={{ fontSize: 14, fontWeight: 600, textAlign: "right", color: RATING_COLORS[s.rating].text }}>{s.rating}</span>
             </div>
           );
         })}
         {noGaps.length > 0 && (
           <>
-            <h3 style={{ fontSize: 16, color: "#b91c1c", marginTop: 20, marginBottom: 8 }}>Non-Compliant — Immediate Action Required</h3>
+            <h3 style={{ fontSize: 16, color: "#b91c1c", marginTop: 20, marginBottom: 8 }}>{noGaps.some((g) => g.level === "SHALL") ? "Marked No: fix the SHALL items before your next case" : "Marked No"}</h3>
             {noGaps.map((g) => (
               <div key={`no-${g.section}-${g.item.slice(0, 30)}`} style={{ padding: 12, marginBottom: 8, background: "#fef2f2", borderRadius: 8, borderLeft: "4px solid #dc2626" }}>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "#0f172a" }}>{g.item}</div>
@@ -343,7 +364,7 @@ export default function ComplianceDashboard() {
         )}
         {partialGaps.length > 0 && (
           <>
-            <h3 style={{ fontSize: 16, color: "#854d0e", marginTop: 20, marginBottom: 8 }}>Partially Compliant — Improvement Needed</h3>
+            <h3 style={{ fontSize: 16, color: "#854d0e", marginTop: 20, marginBottom: 8 }}>Marked Partial</h3>
             {partialGaps.map((g) => (
               <div key={`partial-${g.section}-${g.item.slice(0, 30)}`} style={{ padding: 12, marginBottom: 8, background: "#fffbeb", borderRadius: 8, borderLeft: "4px solid #ca8a04" }}>
                 <div style={{ fontSize: 13, fontWeight: 600, color: "#0f172a" }}>{g.item}</div>
@@ -351,11 +372,6 @@ export default function ComplianceDashboard() {
               </div>
             ))}
           </>
-        )}
-        {gaps.length === 0 && (
-          <div style={{ marginTop: 20, padding: 16, background: "#f0fdf4", borderRadius: 8, textAlign: "center", color: "#166534", fontSize: 14, fontWeight: 600 }} role="status">
-            Full compliance achieved on all assessed items.
-          </div>
         )}
         <div style={{ marginTop: 16, padding: 12, background: "#f1f5f9", borderRadius: 8, fontSize: 12, color: "#475569" }}>
           Recommended frequency: quarterly or after every 10 cases. Audit date: {new Date().toLocaleDateString()}
@@ -374,13 +390,11 @@ export default function ComplianceDashboard() {
 
       {/* Progress bar */}
       <div style={{ marginBottom: 12 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>
+        <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>
           <span style={{ fontSize: 13, color: "#475569" }}>Progress: {answeredItems}/{totalItems} items ({progressPct}%)</span>
           <div style={{ display: "flex", gap: 8 }}>
             {answeredItems > 0 && (
-              <button onClick={clearAll} style={{ minHeight: 24, padding: "4px 10px", borderRadius: 4, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 11, color: "#475569" }} aria-label="Clear all responses">
-                Clear all
-              </button>
+              <EraseButton label="Clear all" what="every answer in this self-audit" onErase={clearAll} style={{ minHeight: 24, padding: "4px 10px", borderRadius: 4, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 11, color: "#475569" }} />
             )}
           </div>
         </div>
@@ -435,6 +449,25 @@ export default function ComplianceDashboard() {
           </div>
         );
       })}
+    </div>
+  );
+}
+
+// --- Asks before it erases. Keep identical in every tool that has it; tests/erase-buttons.test.jsx checks. ---
+// There is no undo on purpose. Once someone erases their answers, the next person to pick up the device must
+// not be able to bring them back.
+function EraseButton({ label, what, onErase, style }) {
+  const [askedAt, setAskedAt] = useState(0); // 0 when it is not asking.
+  const [answered, setAnswered] = useState(false); // Then this button gets the focus back.
+  const answer = (erase) => { setAskedAt(0); setAnswered(true); if (erase) onErase(); };
+  if (!askedAt) return <button type="button" autoFocus={answered} onClick={() => setAskedAt(Date.now())} style={style}>{label}</button>;
+  const choice = { minHeight: 32, padding: "5px 16px", borderRadius: 6, fontSize: 13, cursor: "pointer" };
+  return (
+    <div role="group" aria-label={`Erase ${what}?`} style={{ width: "100%", maxWidth: 360, boxSizing: "border-box", display: "flex", flexWrap: "wrap", gap: 8, marginTop: 8, padding: 10, background: "#fef2f2", border: "1px solid #b91c1c", borderRadius: 8, fontSize: 13, color: "#7f1d1d", textAlign: "left" }}>
+      <span style={{ flex: "1 1 100%" }}>Erase {what}? You cannot undo this.</span>
+      <button type="button" autoFocus onClick={() => answer(false)} style={{ ...choice, border: "1px solid #64748b", background: "#fff", color: "#1e293b" }}>Keep</button>
+      {/* The second tap of a double tap can land here, so one that comes at once does nothing. */}
+      <button type="button" onClick={() => { if (Date.now() - askedAt > 500) answer(true); }} style={{ ...choice, border: "1px solid #b91c1c", background: "#b91c1c", color: "#fff" }}>Erase</button>
     </div>
   );
 }

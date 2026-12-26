@@ -95,7 +95,31 @@ const CATEGORIES = [
   },
 ];
 
+// Choices that cannot all be true at once, unless the notes say which part each one covers.
+const OPPOSITES = [
+  { ids: ["joint_major", "sole_major", "split_major"], same: "decisions", fix: "which decisions each one covers" },
+  { ids: ["alternating", "2_2_3", "5_2"], same: "weeks", fix: "when each one applies, such as summer" },
+];
+
+/** The opposite choices in a plan, with what to do about each. A note on every one of them settles it. */
+export function findOpposites(selected, notes) {
+  const provisions = CATEGORIES.flatMap((c) => c.provisions);
+  return OPPOSITES.flatMap(({ ids, same, fix }) => {
+    const chosen = provisions.filter((p) => ids.includes(p.id) && selected.has(p.id));
+    if (chosen.length < 2 || chosen.every((p) => notes[p.id]?.trim())) return [];
+    const labels = chosen.map((p) => p.label);
+    const names = `${labels.slice(0, -1).join(", ")} and ${labels[labels.length - 1]}`;
+    return [{ ids: chosen.map((p) => p.id), text: `${names} cannot ${chosen.length === 2 ? "both" : "all"} apply to the same ${same}. Keep one, or write in the notes ${fix}.` }];
+  });
+}
+
 const RECOMMENDED_CATEGORIES = ["Residential Schedule", "Decision-Making", "Communication"];
+
+/** Today on this device's own clock. toISOString() uses UTC, where a US evening is already tomorrow. */
+function localDay() {
+  const d = new Date();
+  return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+}
 
 function loadFromStorage() {
   try {
@@ -132,7 +156,7 @@ export default function ParentingPlanBuilder() {
   const [notes, setNotes] = useState(stored?.notes || {});
   const [expandedCat, setExpandedCat] = useState(new Set(["Residential Schedule"]));
   const [view, setView] = useState("builder");
-  const [copied, setCopied] = useState(false);
+  const [copyNote, setCopyNote] = useState("");
 
   useEffect(() => {
     saveToStorage(selected, notes);
@@ -172,12 +196,15 @@ export default function ParentingPlanBuilder() {
     }
   );
 
+  const opposites = findOpposites(selected, notes);
+
   const exportText = () => {
     const summary = getSummary();
     let text = "PARENTING PLAN — SELECTED PROVISIONS\n";
     text += "=".repeat(50) + "\n\n";
     text += `Generated: ${new Date().toLocaleDateString()}\n`;
     text += `Total provisions selected: ${selected.size}\n\n`;
+    if (opposites.length > 0) text += `CHECK THESE FIRST:\n${opposites.map((o) => `  - ${o.text}\n`).join("")}\n`;
     summary.forEach((s) => {
       text += `\n## ${s.category}\n${"—".repeat(40)}\n`;
       s.items.forEach((item) => {
@@ -197,15 +224,18 @@ export default function ParentingPlanBuilder() {
     return text;
   };
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(exportText());
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  // A browser can refuse to copy, or have no clipboard at all, as inside some apps.
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(exportText());
+      setCopyNote("Copied.");
+    } catch {
+      setCopyNote("The copy did not work. Press Download instead.");
+    }
   };
 
   const handleDownload = () => {
-    const date = new Date().toISOString().slice(0, 10);
-    downloadFile(exportText(), `parenting-plan-${date}.txt`);
+    downloadFile(exportText(), `parenting-plan-${localDay()}.txt`);
   };
 
   if (view === "summary") {
@@ -215,16 +245,23 @@ export default function ParentingPlanBuilder() {
         <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
           <h2 style={{ margin: 0, fontSize: 20, color: "#1e293b" }}>Plan Summary — {selected.size} Provisions</h2>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-            <button onClick={() => setView("builder")} style={{ padding: "6px 14px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 13 }}>Back</button>
+            <button onClick={() => { setView("builder"); setCopyNote(""); }} style={{ padding: "6px 14px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 13 }}>Back</button>
             <button onClick={handleCopy} style={{ padding: "6px 14px", borderRadius: 6, border: "none", background: "#2563eb", color: "#fff", cursor: "pointer", fontSize: 13 }} aria-label="Copy plan to clipboard">
-              {copied ? "Copied" : "Copy"}
+              Copy
             </button>
             <button onClick={handleDownload} style={{ padding: "6px 14px", borderRadius: 6, border: "none", background: "#15803d", color: "#fff", cursor: "pointer", fontSize: 13 }} aria-label="Download plan as text file">
               Download
             </button>
           </div>
+          <div role="status" style={{ flexBasis: "100%", fontSize: 13, color: "#334155" }}>{copyNote}</div>
         </div>
         <EducationalNotice />
+        {opposites.length > 0 && (
+          <div style={{ padding: 12, background: "#fef2f2", borderRadius: 8, borderLeft: "4px solid #dc2626", marginBottom: 16, fontSize: 13, color: "#991b1b", lineHeight: 1.5 }}>
+            <strong>Check these first:</strong>
+            {opposites.map((o) => <div key={o.text}>{o.text}</div>)}
+          </div>
+        )}
         {summary.length === 0 && <p style={{ color: "#475569" }}>No provisions selected yet. Go back and select provisions to include in the plan.</p>}
         {summary.map((s) => (
           <div key={s.category} style={{ marginBottom: 20, background: "#f8fafc", borderRadius: 8, padding: 16, border: "1px solid #e2e8f0" }}>
@@ -264,9 +301,7 @@ export default function ParentingPlanBuilder() {
         <div>
           <span style={{ fontSize: 14, fontWeight: 600, color: "#1e40af" }}>{selected.size} provisions selected</span>
           {selected.size > 0 && (
-            <button onClick={clearAll} style={{ marginLeft: 8, minHeight: 24, padding: "2px 8px", borderRadius: 4, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 11, color: "#475569" }} aria-label="Clear all selections">
-              Clear all
-            </button>
+            <EraseButton label="Clear all" what="every choice and note in this plan" onErase={clearAll} style={{ marginLeft: 8, minHeight: 24, padding: "2px 8px", borderRadius: 4, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 11, color: "#475569" }} />
           )}
         </div>
         <button onClick={() => setView("summary")} disabled={selected.size === 0} style={{ padding: "6px 14px", borderRadius: 6, border: "none", background: selected.size > 0 ? "#2563eb" : "#94a3b8", color: "#fff", cursor: selected.size > 0 ? "pointer" : "default", fontSize: 13 }} aria-label={`View summary of ${selected.size} selected provisions`}>
@@ -301,6 +336,9 @@ export default function ParentingPlanBuilder() {
                         <div style={{ fontSize: 12, color: "#475569" }}>{p.detail}</div>
                       </div>
                     </label>
+                    {opposites.filter((o) => o.ids.includes(p.id)).map((o) => (
+                      <div key={o.text} role={p.id === o.ids[o.ids.length - 1] ? "status" : undefined} style={{ marginTop: 6, padding: 8, background: "#fef2f2", borderRadius: 6, fontSize: 13, color: "#991b1b", lineHeight: 1.5 }}>{o.text}</div>
+                    ))}
                     {selected.has(p.id) && (
                       <textarea
                         value={notes[p.id] || ""}
@@ -320,6 +358,25 @@ export default function ParentingPlanBuilder() {
       <div style={{ marginTop: 16, padding: 12, background: "#fef3c7", borderRadius: 8, fontSize: 12, color: "#92400e" }}>
         This is a mediation working tool, not a legal document. Any final parenting plan should be reviewed by each party's independent attorney.
       </div>
+    </div>
+  );
+}
+
+// --- Asks before it erases. Keep identical in every tool that has it; tests/erase-buttons.test.jsx checks. ---
+// There is no undo on purpose. Once someone erases their answers, the next person to pick up the device must
+// not be able to bring them back.
+function EraseButton({ label, what, onErase, style }) {
+  const [askedAt, setAskedAt] = useState(0); // 0 when it is not asking.
+  const [answered, setAnswered] = useState(false); // Then this button gets the focus back.
+  const answer = (erase) => { setAskedAt(0); setAnswered(true); if (erase) onErase(); };
+  if (!askedAt) return <button type="button" autoFocus={answered} onClick={() => setAskedAt(Date.now())} style={style}>{label}</button>;
+  const choice = { minHeight: 32, padding: "5px 16px", borderRadius: 6, fontSize: 13, cursor: "pointer" };
+  return (
+    <div role="group" aria-label={`Erase ${what}?`} style={{ width: "100%", maxWidth: 360, boxSizing: "border-box", display: "flex", flexWrap: "wrap", gap: 8, marginTop: 8, padding: 10, background: "#fef2f2", border: "1px solid #b91c1c", borderRadius: 8, fontSize: 13, color: "#7f1d1d", textAlign: "left" }}>
+      <span style={{ flex: "1 1 100%" }}>Erase {what}? You cannot undo this.</span>
+      <button type="button" autoFocus onClick={() => answer(false)} style={{ ...choice, border: "1px solid #64748b", background: "#fff", color: "#1e293b" }}>Keep</button>
+      {/* The second tap of a double tap can land here, so one that comes at once does nothing. */}
+      <button type="button" onClick={() => { if (Date.now() - askedAt > 500) answer(true); }} style={{ ...choice, border: "1px solid #b91c1c", background: "#b91c1c", color: "#fff" }}>Erase</button>
     </div>
   );
 }

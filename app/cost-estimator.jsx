@@ -15,14 +15,20 @@ const ISSUE_COMPLEXITY = [
   { id: "communication", label: "Parent communication issues", sessions: 0.5, category: "Other" },
 ];
 
+// Abuse is not on this list. It once nearly doubled the price and said nothing about safety.
 const COMPLEXITY_FACTORS = [
   { id: "high_conflict", label: "High-conflict relationship", multiplier: 1.5 },
-  { id: "dv_history", label: "History of domestic abuse (may require shuttle mediation)", multiplier: 1.75 },
   { id: "multiple_children", label: "Multiple children with different needs", multiplier: 1.25 },
   { id: "self_represented", label: "One or both parties without attorneys", multiplier: 1.15 },
   { id: "interstate", label: "Interstate / long-distance co-parenting", multiplier: 1.3 },
   { id: "language", label: "Interpreter needed", multiplier: 1.2 },
 ];
+
+/** Today on this device's own clock. toISOString() uses UTC, where a US evening is already tomorrow. */
+function localDay() {
+  const d = new Date();
+  return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+}
 
 function loadFromStorage() {
   try { const d = localStorage.getItem(STORAGE_KEY); return d ? JSON.parse(d) : null; } catch { return null; }
@@ -40,7 +46,9 @@ function downloadFile(content, filename) {
 export default function CostEstimator() {
   const stored = loadFromStorage();
   const [issues, setIssues] = useState(new Set(stored?.issues || []));
-  const [factors, setFactors] = useState(new Set(stored?.factors || []));
+  const [factors, setFactors] = useState(new Set((stored?.factors || []).filter((id) => COMPLEXITY_FACTORS.some((f) => f.id === id))));
+  // Never saved and never in the download. The other person may use this device, or be sent the estimate.
+  const [afraid, setAfraid] = useState(false);
   const [hourlyRate, setHourlyRate] = useState(stored?.hourlyRate || "250");
   const [sessionLength, setSessionLength] = useState(stored?.sessionLength || "1.5");
   const [splitMethod, setSplitMethod] = useState(stored?.splitMethod || "equal");
@@ -96,7 +104,7 @@ export default function CostEstimator() {
       "Actual costs depend on cooperation, preparation, complexity, and mediator rates.",
       "Parties who arrive prepared (with financial documents and clear priorities) typically need fewer sessions.",
     ];
-    downloadFile(lines.join("\n"), `mediation-cost-estimate-${new Date().toISOString().slice(0, 10)}.txt`);
+    downloadFile(lines.join("\n"), `mediation-cost-estimate-${localDay()}.txt`);
   };
 
   const cardStyle = { padding: 16, marginBottom: 16, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0" };
@@ -151,6 +159,24 @@ export default function CostEstimator() {
             <span style={{ fontSize: 13, color: "#1e293b" }}>{f.label}</span>
           </label>
         ))}
+      </div>
+
+      <div style={cardStyle}>
+        <h3 style={{ margin: "0 0 8px", fontSize: 15, color: "#0f172a" }}>Your safety</h3>
+        <label htmlFor="afraid" style={{ display: "flex", alignItems: "center", gap: 8, padding: "3px 0", cursor: "pointer" }}>
+          <input id="afraid" type="checkbox" checked={afraid} onChange={(e) => setAfraid(e.target.checked)} style={{ accentColor: "#2563eb" }} />
+          <span style={{ fontSize: 13, color: "#1e293b" }}>There has been abuse, or I am afraid of the other person</span>
+        </label>
+        <p style={{ margin: "4px 0 0", fontSize: 12, color: "#475569" }}>This does not change the estimate. It is not saved, and it is not in the download.</p>
+        <div role="status">
+          {afraid && (
+            <div style={{ marginTop: 12, padding: 12, background: "#fff", border: "2px solid #b91c1c", borderRadius: 8, fontSize: 14, color: "#1e293b", lineHeight: 1.6 }}>
+              <strong>Get help before you agree to mediate.</strong> Call the National Domestic Violence Hotline at <a href="tel:18007997233" style={{ color: "#1d4ed8", fontWeight: 600, whiteSpace: "nowrap" }}>1-800-799-7233</a>, or text START to 88788. It is free and open 24 hours a day. In danger now? Call <a href="tel:911" style={{ color: "#b91c1c", fontWeight: 600 }}>911</a>.
+              <p style={{ margin: "8px 0 0" }}>You may have other choices, even if a court ordered mediation. Ask an advocate or a lawyer.</p>
+              <p style={{ margin: "8px 0 0" }}>If you do mediate, tell the mediator in private. Ask about separate rooms, separate arrival times and a support person. These can take longer, so ask what they cost and whether a lower fee is available.</p>
+            </div>
+          )}
+        </div>
       </div>
 
       {issues.size > 0 && (

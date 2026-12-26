@@ -12,7 +12,21 @@ const INCOME_FIELDS = [
   { id: "other_income", label: "Other income (monthly)", placeholder: "$0.00" },
 ];
 
+// First, because the income above is before taxes. Without these, the worksheet once called money that
+// goes to taxes a surplus.
+const TAXES = {
+  name: "Taxes & Paycheck Deductions",
+  hint: "Your income is before taxes, so list what comes out of it in one month. A pay stub shows the amounts for one paycheck. Paid every 2 weeks? Multiply by 26, then divide by 12. If you pay no tax, enter 0. Health insurance and retirement have their own lines below.",
+  items: [
+    { id: "tax_federal", label: "Federal income tax" },
+    { id: "tax_state_local", label: "State and local income tax" },
+    { id: "tax_fica", label: "Social Security and Medicare, or self-employment tax" },
+    { id: "paycheck_other", label: "Union dues and other required deductions" },
+  ],
+};
+
 const EXPENSE_CATEGORIES = [
+  TAXES,
   {
     name: "Housing",
     items: [
@@ -134,16 +148,29 @@ function saveToStorage(state) {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
 }
 
-function parseMoney(val) {
-  const cleaned = (val || "").replace(/[^0-9.]/g, "");
-  const parts = cleaned.split(".");
-  const normalized = parts.length > 2 ? parts[0] + "." + parts.slice(1).join("") : cleaned;
-  const n = parseFloat(normalized);
-  return isNaN(n) ? 0 : Math.max(0, n);
+/**
+ * Reads one amount, such as "1200", "$1,200.50" or "5k", to the cent. Anything else is not guessed at: ok is
+ * false, and the amount is left out and marked. It once kept only the digits, so "1200 every 2 weeks" became
+ * $12,002. "1.200" is not guessed at either, because it means 1,200 to many people.
+ */
+export function readMoney(typed) {
+  const value = (typed ?? "").trim();
+  if (!value) return { amount: 0, ok: true };
+  const m = /^\$?\s*(\d{1,3}(?:,\d{3})+|\d*)(\.\d*)?(k)?$/i.exec(value);
+  if (!m || !/\d/.test(value) || /^\$?\s*\d{1,3}\.\d{3}$/.test(value)) return { amount: 0, ok: false };
+  const amount = Number(m[1].replace(/,/g, "") + (m[2] ?? "")) * (m[3] ? 1000 : 1);
+  return { amount: Math.round(amount * 100) / 100, ok: true };
 }
 
 function fmt(n) {
-  return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  const cents = Math.round(n * 100) % 100 !== 0;
+  return (n < 0 ? "-$" : "$") + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: 2 });
+}
+
+/** Today on this device's own clock. toISOString() uses UTC, where a US evening is already tomorrow. */
+function localDay() {
+  const d = new Date();
+  return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
 }
 
 // A tile that holds an amount. Two sit side by side when both amounts fit, and each takes its own
@@ -160,6 +187,30 @@ function downloadFile(content, filename) {
   URL.revokeObjectURL(url);
 }
 
+/** Stands in for a total that would mislead. It is a sentence, not an amount, so it takes a whole line. */
+function HeldBack({ title, why }) {
+  return (
+    <div style={{ ...amountTile, flexBasis: "100%", padding: 16, background: "#fffbeb", borderRadius: 8, border: "1px solid #fde68a", fontSize: 14, color: "#92400e", lineHeight: 1.5 }}>
+      <strong>{title}:</strong> {why}
+    </div>
+  );
+}
+
+/** One amount. One that cannot be read is marked when the person leaves the box, not while they type. */
+function AmountRow({ id, label, value, onChange, width = 120, fontSize = 14 }) {
+  const [editing, setEditing] = useState(false);
+  const unread = !editing && !readMoney(value).ok;
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "2px 8px", padding: "6px 0", borderBottom: "1px solid #f1f5f9" }}>
+      <label htmlFor={id} style={{ flex: "1 1 0", minWidth: 0, fontSize, color: "#1e293b" }}>{label}</label>
+      <input id={id} type="text" inputMode="decimal" value={value} onChange={(e) => onChange(e.target.value)} onFocus={() => setEditing(true)} onBlur={() => setEditing(false)}
+        aria-invalid={unread || undefined} aria-describedby={unread ? `${id}-note` : undefined} placeholder="$0"
+        style={{ padding: "6px 10px", border: `1px solid ${unread ? "#b91c1c" : "#cbd5e1"}`, borderRadius: 6, fontSize, width, textAlign: "right", boxSizing: "border-box" }} />
+      {unread && <div id={`${id}-note`} role="alert" style={{ flexBasis: "100%", fontSize: 12, color: "#b91c1c", textAlign: "right" }}>Not counted. Type one number, like 1200.</div>}
+    </div>
+  );
+}
+
 export default function FinancialDisclosure() {
   const [values, setValues] = useState(() => loadFromStorage());
   const [section, setSection] = useState(0);
@@ -168,14 +219,23 @@ export default function FinancialDisclosure() {
 
   const set = (id, val) => setValues({ ...values, [id]: val });
   const get = (id) => values[id] || "";
-  const getNum = (id) => parseMoney(values[id]);
+  const getNum = (id) => readMoney(values[id]).amount;
 
   const totalIncome = INCOME_FIELDS.reduce((s, f) => s + getNum(f.id), 0);
   const totalExpenses = EXPENSE_CATEGORIES.reduce((s, cat) => s + cat.items.reduce((s2, i) => s2 + getNum(i.id), 0), 0);
   const totalAssets = ASSET_CATEGORIES.reduce((s, a) => s + getNum(a.id), 0);
   const totalDebts = DEBT_ITEMS.reduce((s, d) => s + getNum(d.id), 0);
-  const netWorth = totalAssets - totalDebts;
-  const monthlyBalance = totalIncome - totalExpenses;
+
+  // A total that would mislead is held back, with the reason. null means it is not shown.
+  const unreadIn = (items) => items.filter((i) => !readMoney(values[i.id]).ok);
+  const unreadMonthly = unreadIn([...INCOME_FIELDS, ...EXPENSE_CATEGORIES.flatMap((cat) => cat.items)]);
+  const unreadWorth = unreadIn([...ASSET_CATEGORIES, ...DEBT_ITEMS]);
+  const unread = [...unreadMonthly, ...unreadWorth].map((i) => `${i.label}: "${values[i.id].trim()}"`);
+  const needsTaxes = totalIncome > 0 && !TAXES.items.some((i) => (values[i.id] ?? "").trim());
+  const monthlyBalance = unreadMonthly.length > 0 || needsTaxes ? null : totalIncome - totalExpenses;
+  const netWorth = unreadWorth.length > 0 ? null : totalAssets - totalDebts;
+  const FIX_FIRST = "Fix the amounts that could not be read first.";
+  const whyNoBalance = unreadMonthly.length > 0 ? FIX_FIRST : "Add your taxes first, at the top of Monthly Expenses. Your income is before taxes, so this cannot show what is left. If you pay no tax, enter 0.";
 
   const clearAll = () => { setValues({}); setSection(0); };
 
@@ -186,7 +246,8 @@ export default function FinancialDisclosure() {
       "Generated: " + new Date().toLocaleDateString(),
       "CONFIDENTIAL — For mediation preparation only",
       "",
-      "MONTHLY INCOME: " + fmt(totalIncome),
+      ...(unread.length > 0 ? ["NOT COUNTED BELOW, BECAUSE THEY COULD NOT BE READ:", ...unread.map((u) => "  - " + u), ""] : []),
+      "MONTHLY INCOME, BEFORE TAXES: " + fmt(totalIncome),
       "-".repeat(30),
     ];
     INCOME_FIELDS.forEach((f) => {
@@ -207,7 +268,9 @@ export default function FinancialDisclosure() {
       }
     });
     lines.push("");
-    lines.push("MONTHLY BALANCE: " + fmt(monthlyBalance));
+    lines.push("MONTHLY BALANCE: " + (monthlyBalance !== null ? fmt(monthlyBalance) + (monthlyBalance >= 0 ? " (surplus)" : " (deficit)")
+      : unreadMonthly.length > 0 ? "not shown. Some amounts could not be read."
+        : "not shown. The income above is before taxes, and taxes were left blank."));
     lines.push("");
     lines.push("ASSETS: " + fmt(totalAssets));
     lines.push("-".repeat(30));
@@ -223,18 +286,16 @@ export default function FinancialDisclosure() {
       if (v > 0) lines.push("  " + d.label + ": " + fmt(v));
     });
     lines.push("");
-    lines.push("NET WORTH: " + fmt(netWorth));
+    lines.push("NET WORTH: " + (netWorth !== null ? fmt(netWorth) : "not shown. Some amounts could not be read."));
     lines.push("");
     lines.push("NOTE: This worksheet is for your personal mediation preparation.");
     lines.push("Accuracy matters — incomplete or inaccurate financial disclosure");
     lines.push("can delay mediation and increase costs. Consult your attorney");
     lines.push("about any required formal financial disclosures in your jurisdiction.");
-    const date = new Date().toISOString().slice(0, 10);
-    downloadFile(lines.join("\n"), "financial-disclosure-" + date + ".txt");
+    downloadFile(lines.join("\n"), "financial-disclosure-" + localDay() + ".txt");
   };
 
   const cardStyle = { padding: 16, marginBottom: 16, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0" };
-  const inputStyle = { padding: "6px 10px", border: "1px solid #cbd5e1", borderRadius: 6, fontSize: 14, width: 120, textAlign: "right", boxSizing: "border-box" };
   const btnPrimary = { padding: "8px 20px", borderRadius: 6, border: "none", background: "#2563eb", color: "#fff", cursor: "pointer", fontSize: 13 };
   const btnSecondary = { padding: "8px 20px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 13, color: "#475569" };
 
@@ -260,7 +321,7 @@ export default function FinancialDisclosure() {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(max(110px, 22%), 1fr))", gap: 8, marginBottom: 16 }}>
         <div style={{ textAlign: "center", padding: 10, background: "#f0fdf4", borderRadius: 8, border: "1px solid #bbf7d0" }}>
           <div style={{ fontSize: 16, fontWeight: 700, color: "#166534", overflowWrap: "break-word" }}>{fmt(totalIncome)}</div>
-          <div style={{ fontSize: 11, color: "#166534" }}>Monthly Income</div>
+          <div style={{ fontSize: 11, color: "#166534" }}>Income Before Taxes</div>
         </div>
         <div style={{ textAlign: "center", padding: 10, background: "#fef2f2", borderRadius: 8, border: "1px solid #fecaca" }}>
           <div style={{ fontSize: 16, fontWeight: 700, color: "#b91c1c", overflowWrap: "break-word" }}>{fmt(totalExpenses)}</div>
@@ -281,13 +342,8 @@ export default function FinancialDisclosure() {
         <div>
           <div style={cardStyle}>
             <h3 style={{ margin: "0 0 12px", fontSize: 16, color: "#0f172a" }}>Monthly Income</h3>
-            <p style={{ margin: "0 0 12px", fontSize: 13, color: "#475569" }}>Enter gross (before-tax) monthly amounts. Use average for irregular income.</p>
-            {INCOME_FIELDS.map((f) => (
-              <div key={f.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "6px 0", borderBottom: "1px solid #f1f5f9" }}>
-                <label htmlFor={"inc-" + f.id} style={{ fontSize: 14, color: "#1e293b" }}>{f.label}</label>
-                <input id={"inc-" + f.id} type="text" inputMode="decimal" value={get(f.id)} onChange={(e) => set(f.id, e.target.value)} placeholder="$0" style={inputStyle} />
-              </div>
-            ))}
+            <p style={{ margin: "0 0 12px", fontSize: 13, color: "#475569", lineHeight: 1.5 }}>Enter gross (before-tax) amounts for one month. Use an average for irregular income. Paid every 2 weeks? Multiply one paycheck by 26, then divide by 12. Paid every week? Multiply by 52, then divide by 12.</p>
+            {INCOME_FIELDS.map((f) => <AmountRow key={f.id} id={"inc-" + f.id} label={f.label} value={get(f.id)} onChange={(v) => set(f.id, v)} />)}
             <div style={{ display: "flex", justifyContent: "space-between", padding: "10px 0 0", fontWeight: 700, fontSize: 15, color: "#0f172a" }}>
               <span>Total Monthly Income</span>
               <span>{fmt(totalIncome)}</span>
@@ -310,19 +366,17 @@ export default function FinancialDisclosure() {
                   <h3 style={{ margin: 0, fontSize: 15, color: "#0f172a" }}>{cat.name}</h3>
                   {catTotal > 0 && <span style={{ fontSize: 13, fontWeight: 600, color: "#475569" }}>{fmt(catTotal)}</span>}
                 </div>
-                {cat.items.map((item) => (
-                  <div key={item.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "5px 0", borderBottom: "1px solid #f1f5f9" }}>
-                    <label htmlFor={"exp-" + item.id} style={{ fontSize: 13, color: "#334155" }}>{item.label}</label>
-                    <input id={"exp-" + item.id} type="text" inputMode="decimal" value={get(item.id)} onChange={(e) => set(item.id, e.target.value)} placeholder="$0" style={{ ...inputStyle, width: 100, fontSize: 13 }} />
-                  </div>
-                ))}
+                {cat.hint && <p style={{ margin: "0 0 8px", fontSize: 13, color: "#475569", lineHeight: 1.5 }}>{cat.hint}</p>}
+                {cat.items.map((item) => <AmountRow key={item.id} id={"exp-" + item.id} label={item.label} value={get(item.id)} onChange={(v) => set(item.id, v)} width={100} fontSize={13} />)}
               </div>
             );
           })}
-          <div style={{ display: "flex", justifyContent: "space-between", padding: 12, background: monthlyBalance >= 0 ? "#f0fdf4" : "#fef2f2", borderRadius: 8, marginBottom: 16, fontWeight: 700 }}>
-            <span style={{ color: "#0f172a" }}>Monthly Balance (Income - Expenses)</span>
-            <span style={{ color: monthlyBalance >= 0 ? "#166534" : "#b91c1c" }}>{fmt(monthlyBalance)} {monthlyBalance >= 0 ? "(surplus)" : "(deficit)"}</span>
-          </div>
+          {monthlyBalance === null ? <div style={{ marginBottom: 16 }}><HeldBack title="Monthly Balance" why={whyNoBalance} /></div> : (
+            <div style={{ display: "flex", justifyContent: "space-between", gap: 8, padding: 12, background: monthlyBalance >= 0 ? "#f0fdf4" : "#fef2f2", borderRadius: 8, marginBottom: 16, fontWeight: 700 }}>
+              <span style={{ color: "#0f172a" }}>Monthly Balance (Income - Expenses)</span>
+              <span style={{ color: monthlyBalance >= 0 ? "#166534" : "#b91c1c" }}>{fmt(monthlyBalance)} {monthlyBalance >= 0 ? "(surplus)" : "(deficit)"}</span>
+            </div>
+          )}
           <div style={{ display: "flex", justifyContent: "space-between" }}>
             <button onClick={() => setSection(0)} style={btnSecondary}>Back</button>
             <button onClick={() => setSection(2)} style={btnPrimary}>Next: Assets</button>
@@ -341,12 +395,7 @@ export default function FinancialDisclosure() {
               return (
                 <div key={cat} style={{ marginBottom: 12 }}>
                   <div style={{ fontSize: 12, fontWeight: 600, color: "#475569", marginBottom: 4 }}>{cat}</div>
-                  {items.map((a) => (
-                    <div key={a.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "5px 0", borderBottom: "1px solid #f1f5f9" }}>
-                      <label htmlFor={"asset-" + a.id} style={{ fontSize: 14, color: "#1e293b" }}>{a.label}</label>
-                      <input id={"asset-" + a.id} type="text" inputMode="decimal" value={get(a.id)} onChange={(e) => set(a.id, e.target.value)} placeholder="$0" style={inputStyle} />
-                    </div>
-                  ))}
+                  {items.map((a) => <AmountRow key={a.id} id={"asset-" + a.id} label={a.label} value={get(a.id)} onChange={(v) => set(a.id, v)} />)}
                 </div>
               );
             })}
@@ -373,12 +422,7 @@ export default function FinancialDisclosure() {
               return (
                 <div key={cat} style={{ marginBottom: 12 }}>
                   <div style={{ fontSize: 12, fontWeight: 600, color: "#475569", marginBottom: 4 }}>{cat} Debt</div>
-                  {items.map((d) => (
-                    <div key={d.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "5px 0", borderBottom: "1px solid #f1f5f9" }}>
-                      <label htmlFor={"debt-" + d.id} style={{ fontSize: 14, color: "#1e293b" }}>{d.label}</label>
-                      <input id={"debt-" + d.id} type="text" inputMode="decimal" value={get(d.id)} onChange={(e) => set(d.id, e.target.value)} placeholder="$0" style={inputStyle} />
-                    </div>
-                  ))}
+                  {items.map((d) => <AmountRow key={d.id} id={"debt-" + d.id} label={d.label} value={get(d.id)} onChange={(v) => set(d.id, v)} />)}
                 </div>
               );
             })}
@@ -399,30 +443,41 @@ export default function FinancialDisclosure() {
         <div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
             <h3 style={{ margin: 0, fontSize: 18, color: "#0f172a" }}>Financial Summary</h3>
-            <div style={{ display: "flex", gap: 8 }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
               <button onClick={exportReport} style={{ ...btnPrimary, background: "#15803d" }} aria-label="Download financial summary">Download</button>
-              <button onClick={clearAll} style={{ ...btnSecondary, fontSize: 12 }}>Start Over</button>
+              <EraseButton label="Start Over" what="every amount you entered" onErase={clearAll} style={{ ...btnSecondary, fontSize: 12 }} />
             </div>
           </div>
 
           <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginBottom: 16 }}>
             <div style={{ ...amountTile, padding: 16, background: "#f0fdf4", borderRadius: 8, border: "1px solid #bbf7d0" }}>
               <div style={{ fontSize: 22, fontWeight: 700, color: "#166534", overflowWrap: "break-word" }}>{fmt(totalIncome)}</div>
-              <div style={{ fontSize: 12, color: "#166534" }}>Monthly Income</div>
+              <div style={{ fontSize: 12, color: "#166534" }}>Monthly Income, Before Taxes</div>
             </div>
             <div style={{ ...amountTile, padding: 16, background: "#fef2f2", borderRadius: 8, border: "1px solid #fecaca" }}>
               <div style={{ fontSize: 22, fontWeight: 700, color: "#b91c1c", overflowWrap: "break-word" }}>{fmt(totalExpenses)}</div>
               <div style={{ fontSize: 12, color: "#991b1b" }}>Monthly Expenses</div>
             </div>
-            <div style={{ ...amountTile, padding: 16, background: monthlyBalance >= 0 ? "#f0fdf4" : "#fef2f2", borderRadius: 8, border: "1px solid " + (monthlyBalance >= 0 ? "#bbf7d0" : "#fecaca") }}>
-              <div style={{ fontSize: 22, fontWeight: 700, color: monthlyBalance >= 0 ? "#166534" : "#b91c1c", overflowWrap: "break-word" }}>{fmt(monthlyBalance)}</div>
-              <div style={{ fontSize: 12, color: monthlyBalance >= 0 ? "#166534" : "#991b1b" }}>Monthly Balance {monthlyBalance >= 0 ? "(surplus)" : "(deficit)"}</div>
-            </div>
-            <div style={{ ...amountTile, padding: 16, background: netWorth >= 0 ? "#eff6ff" : "#fef2f2", borderRadius: 8, border: "1px solid " + (netWorth >= 0 ? "#bfdbfe" : "#fecaca") }}>
-              <div style={{ fontSize: 22, fontWeight: 700, color: netWorth >= 0 ? "#1d4ed8" : "#b91c1c", overflowWrap: "break-word" }}>{fmt(netWorth)}</div>
-              <div style={{ fontSize: 12, color: netWorth >= 0 ? "#1e40af" : "#991b1b" }}>Net Worth {netWorth >= 0 ? "(positive)" : "(negative)"}</div>
-            </div>
+            {monthlyBalance === null ? <HeldBack title="Monthly Balance" why={whyNoBalance} /> : (
+              <div style={{ ...amountTile, padding: 16, background: monthlyBalance >= 0 ? "#f0fdf4" : "#fef2f2", borderRadius: 8, border: "1px solid " + (monthlyBalance >= 0 ? "#bbf7d0" : "#fecaca") }}>
+                <div style={{ fontSize: 22, fontWeight: 700, color: monthlyBalance >= 0 ? "#166534" : "#b91c1c", overflowWrap: "break-word" }}>{fmt(monthlyBalance)}</div>
+                <div style={{ fontSize: 12, color: monthlyBalance >= 0 ? "#166534" : "#991b1b" }}>Monthly Balance {monthlyBalance >= 0 ? "(surplus)" : "(deficit)"}</div>
+              </div>
+            )}
+            {netWorth === null ? <HeldBack title="Net Worth" why={FIX_FIRST} /> : (
+              <div style={{ ...amountTile, padding: 16, background: netWorth >= 0 ? "#eff6ff" : "#fef2f2", borderRadius: 8, border: "1px solid " + (netWorth >= 0 ? "#bfdbfe" : "#fecaca") }}>
+                <div style={{ fontSize: 22, fontWeight: 700, color: netWorth >= 0 ? "#1d4ed8" : "#b91c1c", overflowWrap: "break-word" }}>{fmt(netWorth)}</div>
+                <div style={{ fontSize: 12, color: netWorth >= 0 ? "#1e40af" : "#991b1b" }}>Net Worth {netWorth >= 0 ? "(positive)" : "(negative)"}</div>
+              </div>
+            )}
           </div>
+
+          {unread.length > 0 && (
+            <div style={{ padding: 12, marginBottom: 16, background: "#fef2f2", border: "1px solid #fecaca", borderRadius: 8, fontSize: 13, color: "#991b1b", lineHeight: 1.5 }}>
+              <strong>Not counted, because they could not be read:</strong>
+              <ul style={{ margin: "4px 0 0", paddingLeft: 18 }}>{unread.map((u) => <li key={u}>{u}</li>)}</ul>
+            </div>
+          )}
 
           {/* Expense breakdown */}
           <div style={cardStyle}>
@@ -450,6 +505,25 @@ export default function FinancialDisclosure() {
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+// --- Asks before it erases. Keep identical in every tool that has it; tests/erase-buttons.test.jsx checks. ---
+// There is no undo on purpose. Once someone erases their answers, the next person to pick up the device must
+// not be able to bring them back.
+function EraseButton({ label, what, onErase, style }) {
+  const [askedAt, setAskedAt] = useState(0); // 0 when it is not asking.
+  const [answered, setAnswered] = useState(false); // Then this button gets the focus back.
+  const answer = (erase) => { setAskedAt(0); setAnswered(true); if (erase) onErase(); };
+  if (!askedAt) return <button type="button" autoFocus={answered} onClick={() => setAskedAt(Date.now())} style={style}>{label}</button>;
+  const choice = { minHeight: 32, padding: "5px 16px", borderRadius: 6, fontSize: 13, cursor: "pointer" };
+  return (
+    <div role="group" aria-label={`Erase ${what}?`} style={{ width: "100%", maxWidth: 360, boxSizing: "border-box", display: "flex", flexWrap: "wrap", gap: 8, marginTop: 8, padding: 10, background: "#fef2f2", border: "1px solid #b91c1c", borderRadius: 8, fontSize: 13, color: "#7f1d1d", textAlign: "left" }}>
+      <span style={{ flex: "1 1 100%" }}>Erase {what}? You cannot undo this.</span>
+      <button type="button" autoFocus onClick={() => answer(false)} style={{ ...choice, border: "1px solid #64748b", background: "#fff", color: "#1e293b" }}>Keep</button>
+      {/* The second tap of a double tap can land here, so one that comes at once does nothing. */}
+      <button type="button" onClick={() => { if (Date.now() - askedAt > 500) answer(true); }} style={{ ...choice, border: "1px solid #b91c1c", background: "#b91c1c", color: "#fff" }}>Erase</button>
     </div>
   );
 }

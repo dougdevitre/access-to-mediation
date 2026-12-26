@@ -89,15 +89,15 @@ All tools feature **file download/export**, **form validation**, and **ARIA acce
 
 | Tool | File | Key Features |
 |------|------|-------------|
-| **Parenting Plan Builder** | `app/parenting-plan-builder.jsx` | 50+ provisions across 8 categories, per-provision notes, copy-to-clipboard and file download, completeness hints for recommended categories |
-| **Ethics & Compliance Dashboard** | `app/compliance-dashboard.jsx` | 59 audit items across 12 standards areas (incl. ODR Standards & AI Use), progress bar, overall and per-section scoring, separate non-compliant vs. partial gap analysis, downloadable audit report |
-| **CE Training Tracker** | `app/ce-tracker.jsx` | Log and edit training entries, 18 topics mapped to 2025 standards, required vs. optional distinction, gap alerts, downloadable training log |
+| **Parenting Plan Builder** | `app/parenting-plan-builder.jsx` | 50+ provisions across 8 categories, per-provision notes, copy-to-clipboard and file download, completeness hints for recommended categories, and a warning when choices contradict each other |
+| **Ethics & Compliance Dashboard** | `app/compliance-dashboard.jsx` | 59 audit items across 12 standards areas (incl. ODR Standards & AI Use), progress bar, overall and per-section ratings set by the lowest answer (a blank is never a pass), separate non-compliant vs. partial gap analysis, downloadable audit report |
+| **CE Training Tracker** | `app/ce-tracker.jsx` | Log and edit training entries, 18 topics, with the core ones tied to duties in the 2025 standards, time logged on each core topic, gap alerts, downloadable training log. The standards set no hours, so it never says "complete" |
 | **Agreement Clause Library** | `app/clause-library.jsx` | 39 searchable pre-written clause templates across 8 categories, copy-to-clipboard, "My Clauses" collection, downloadable clause set for agreement drafting |
-| **Intake Workflow** | `app/intake-workflow.jsx` | 8-step guided intake process (conflict check through case-ready), substep tracking, template links, progress bar, notes per step, exportable checklist |
+| **Intake Workflow** | `app/intake-workflow.jsx` | 8-step guided intake process (conflict check through case-ready), "Case Ready" locked until screening and every other step is done, "Not needed" answers where a substep does not apply, template links, progress bar, notes per step, exportable checklist |
 | **Session Timer & Billing** | `app/session-timer.jsx` | Start/stop/pause timer that keeps a running session when you switch tools or reload, running cost display, session log with case labels, per-case billing summaries, downloadable invoice |
 | **Agreement Generator** | `app/agreement-generator.jsx` | Build complete draft agreements from selected clauses with auto-filled party names, customizable variables, preview, and download |
 | **Risk Assessment** | `app/risk-assessment.jsx` | Scored DV/safety screening across 6 domains (30+ indicators), weighted risk calculation, process modification recommendations, confidential export |
-| **Case Analytics** | `app/case-analytics.jsx` | Practice-wide metrics: agreement rates, case types, referral sources, revenue, DV screening compliance, children served, time-filtered reports |
+| **Case Analytics** | `app/case-analytics.jsx` | Practice-wide metrics: agreement rates, case types, referral sources, revenue, cases screened for abuse, children served, time-filtered reports. Nothing is filled in for you, and blanks show as not recorded |
 | **Ethical Decision Engine** | `app/decision-engine.jsx` | Interactive decision trees for 6 common ethical dilemmas — answer questions, get standards-based recommendations with citations, document and export decisions |
 | **Conflict Check Database** | `app/conflict-check.jsx` | Track past clients, auto-detect conflicts when opening new cases, document conflict checks with downloadable reports |
 | **Training Simulator** | `app/training-simulator.jsx` | Interactive scenario-based training with 12 multiple-choice situations, immediate feedback with standards citations, score tracking |
@@ -107,9 +107,9 @@ All tools feature **file download/export**, **form validation**, and **ARIA acce
 | Tool | File | Key Features |
 |------|------|-------------|
 | **Mediation Readiness** | `app/mediation-prep.jsx` | 7-step guided preparation: what to expect, issue identification, priority ranking (must-have/important/flexible), children's needs reflection, personalized document checklist, questions for the mediator, downloadable summary |
-| **Financial Disclosure** | `app/financial-disclosure.jsx` | Income (7 sources), expenses (7 categories / 40+ line items), assets (11 categories), debts (9 categories), real-time totals, expense breakdown percentages, net worth, downloadable report |
+| **Financial Disclosure** | `app/financial-disclosure.jsx` | Income before taxes (7 sources), expenses (8 categories / 40+ line items, taxes first), assets (11 categories), debts (9 categories), real-time totals, expense breakdown percentages, net worth, downloadable report |
 | **Schedule Visualizer** | `app/schedule-visualizer.jsx` | See custody schedules on a real calendar — 7 preset patterns (alternating weeks, 2-2-3, 5-2, etc.) plus custom builder, time-split percentages, month navigation, downloadable schedule |
-| **Cost Estimator** | `app/cost-estimator.jsx` | Estimate mediation cost based on issues, complexity factors, hourly rate, and fee split — shows session count, hour estimate, and cost range per party |
+| **Cost Estimator** | `app/cost-estimator.jsx` | Estimate mediation cost based on issues, complexity factors, hourly rate, and fee split — shows session count, hour estimate, and cost range per party. Saying there has been abuse shows where to get help and never changes the price |
 | **Compliance Tracker** | `app/compliance-tracker.jsx` | Track whether agreement terms are being followed post-mediation — categorized items, due dates, recurring obligations, overdue alerts, compliance percentage, downloadable report |
 | **Child Support Estimator** | `app/child-support-calc.jsx` | Rough estimate of who pays and how much, following the published rules of Missouri, California, New York, Florida and Texas (checked December 2026). Any other state gets a range, or no payer when states would not agree |
 

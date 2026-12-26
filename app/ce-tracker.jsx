@@ -2,6 +2,7 @@ import { useState, useEffect, useId } from "react";
 
 const STORAGE_KEY = "mediation-ce-tracker";
 
+// The topics marked required are the core ones: each is tied to a duty in the 2025 Model Standards.
 const REQUIRED_TOPICS = [
   { id: "dv_dynamics", label: "Domestic abuse dynamics & coercive control", required: true, standard: "2025-V(C)" },
   { id: "dv_parenting", label: "Impact of domestic abuse on parenting/children", required: true, standard: "2025-V(C)" },
@@ -23,6 +24,26 @@ const REQUIRED_TOPICS = [
   { id: "bias", label: "Implicit bias awareness", required: false },
 ];
 
+// One 30-minute webinar once marked all seven core topics "Complete".
+const ENOUGH_NOTE = "The 2025 Model Standards set no hours, so this page cannot say you are done. Your state, court or program decides what counts.";
+const SPLIT_NOTE = "When one training covers several topics, its time is split evenly between them.";
+
+/** Time logged on one topic. It says "about" when any of it comes from a training that covered other topics too. */
+export function timeOnTopic(trainings, topicId) {
+  const covering = trainings.filter((t) => t.topics.includes(topicId));
+  const hours = covering.reduce((sum, t) => sum + t.hours / t.topics.length, 0);
+  if (hours === 0) return "none";
+  const rounded = Number(hours.toFixed(1));
+  const amount = hours < 1 ? `${Math.max(1, Math.round(hours * 60))} minutes` : `${rounded} ${rounded === 1 ? "hour" : "hours"}`;
+  return (covering.some((t) => t.topics.length > 1) ? "about " : "") + amount;
+}
+
+/** Today on this device's own clock. toISOString() uses UTC, where a US evening is already tomorrow. */
+function localDay() {
+  const d = new Date();
+  return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+}
+
 function loadFromStorage() {
   try {
     const data = localStorage.getItem(STORAGE_KEY);
@@ -40,20 +61,28 @@ function saveToStorage(trainings) {
   }
 }
 
-function exportTrainingLog(trainings, totalHours, coveredTopics, missingRequired) {
+function exportTrainingLog(trainings, totalHours, coveredTopics, coveredRequired, missingRequired) {
   const lines = [
     "CONTINUING EDUCATION TRAINING LOG",
     "=".repeat(50),
     `Generated: ${new Date().toLocaleDateString()}`,
     `Total CE Hours: ${totalHours}`,
-    `Topics Covered: ${coveredTopics.size}/${REQUIRED_TOPICS.length}`,
-    `Required Topics Missing: ${missingRequired.length}`,
+    `Topics with training logged: ${coveredTopics.size}/${REQUIRED_TOPICS.length}`,
+    `Core topics with training logged: ${coveredRequired.length}/${coveredRequired.length + missingRequired.length}`,
+    ENOUGH_NOTE,
     "",
   ];
 
   if (missingRequired.length > 0) {
-    lines.push("MISSING REQUIRED TRAINING:");
+    lines.push("CORE TOPICS WITH NO TRAINING LOGGED:");
     missingRequired.forEach((t) => lines.push(`  - ${t.label} (${t.standard})`));
+    lines.push("");
+  }
+
+  if (coveredRequired.length > 0) {
+    lines.push("TIME ON CORE TOPICS:");
+    coveredRequired.forEach((t) => lines.push(`  - ${t.label} (${t.standard}): ${timeOnTopic(trainings, t.id)}`));
+    lines.push(`  ${SPLIT_NOTE}`);
     lines.push("");
   }
 
@@ -108,10 +137,7 @@ export default function CETracker() {
     } else if (hours > 40) {
       errs.hours = "Hours per training should not exceed 40";
     }
-    if (form.date) {
-      const d = new Date(form.date);
-      if (d > new Date()) errs.date = "Date cannot be in the future";
-    }
+    if (form.date > localDay()) errs.date = "Date cannot be in the future";
     if (form.topics.length === 0) errs.topics = "Select at least one topic";
     setErrors(errs);
     return Object.keys(errs).length === 0;
@@ -168,49 +194,59 @@ export default function CETracker() {
   const missingRequired = requiredTopics.filter((t) => !coveredTopics.has(t.id));
 
   const handleExport = () => {
-    const content = exportTrainingLog(trainings, totalHours, coveredTopics, missingRequired);
-    const date = new Date().toISOString().slice(0, 10);
-    downloadFile(content, `ce-training-log-${date}.txt`);
+    const content = exportTrainingLog(trainings, totalHours, coveredTopics, coveredRequired, missingRequired);
+    downloadFile(content, `ce-training-log-${localDay()}.txt`);
   };
 
   return (
     <div style={{ fontFamily: "system-ui, sans-serif", maxWidth: 700, margin: "0 auto", padding: 16 }}>
       <h2 style={{ margin: "0 0 4px", fontSize: 20, color: "#1e293b" }}>Continuing Education Tracker</h2>
       <EducationalNotice />
-      <p style={{ margin: "0 0 16px", fontSize: 13, color: "#475569" }}>Track training hours against 2025 AFCC/ABA Model Standards requirements</p>
+      <p style={{ margin: "0 0 16px", fontSize: 13, color: "#475569" }}>Log your training hours, and see how much time went to the core topics in the 2025 AFCC/ABA Model Standards</p>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(max(130px, 30%), 1fr))", gap: 12, marginBottom: 20 }}>
         <div style={{ textAlign: "center", padding: 16, background: "#f0fdf4", borderRadius: 8, border: "1px solid #bbf7d0" }} role="status" aria-label={`${totalHours} total CE hours`}>
           <div style={{ fontSize: 28, fontWeight: 700, color: "#166534" }}>{totalHours}</div>
           <div style={{ fontSize: 12, color: "#166534" }}>Total CE Hours</div>
         </div>
-        <div style={{ textAlign: "center", padding: 16, background: missingRequired.length === 0 ? "#f0fdf4" : "#fef2f2", borderRadius: 8, border: `1px solid ${missingRequired.length === 0 ? "#bbf7d0" : "#fecaca"}` }} role="status" aria-label={`${coveredRequired.length} of ${requiredTopics.length} required topics covered`}>
-          <div style={{ fontSize: 28, fontWeight: 700, color: missingRequired.length === 0 ? "#166534" : "#b91c1c" }}>{coveredRequired.length}/{requiredTopics.length}</div>
-          <div style={{ fontSize: 12, color: missingRequired.length === 0 ? "#166534" : "#991b1b" }}>Required Topics {missingRequired.length === 0 ? "(Complete)" : "(Incomplete)"}</div>
+        <div style={{ textAlign: "center", padding: 16, background: missingRequired.length === 0 ? "#f8fafc" : "#fef2f2", borderRadius: 8, border: `1px solid ${missingRequired.length === 0 ? "#cbd5e1" : "#fecaca"}` }} role="status" aria-label={`${coveredRequired.length} of ${requiredTopics.length} core topics with training logged`}>
+          <div style={{ fontSize: 28, fontWeight: 700, color: missingRequired.length === 0 ? "#334155" : "#b91c1c" }}>{coveredRequired.length}/{requiredTopics.length}</div>
+          <div style={{ fontSize: 12, color: missingRequired.length === 0 ? "#334155" : "#991b1b" }}>Core Topics With Training Logged</div>
         </div>
-        <div style={{ textAlign: "center", padding: 16, background: "#eff6ff", borderRadius: 8, border: "1px solid #bfdbfe" }} role="status" aria-label={`${coveredTopics.size} of ${REQUIRED_TOPICS.length} total topics covered`}>
+        <div style={{ textAlign: "center", padding: 16, background: "#eff6ff", borderRadius: 8, border: "1px solid #bfdbfe" }} role="status" aria-label={`${coveredTopics.size} of ${REQUIRED_TOPICS.length} topics with training logged`}>
           <div style={{ fontSize: 28, fontWeight: 700, color: "#1d4ed8" }}>{coveredTopics.size}/{REQUIRED_TOPICS.length}</div>
-          <div style={{ fontSize: 12, color: "#1e40af" }}>All Topics Covered</div>
+          <div style={{ fontSize: 12, color: "#1e40af" }}>All Topics With Training Logged</div>
         </div>
       </div>
 
       {missingRequired.length > 0 && (
         <div style={{ padding: 12, marginBottom: 16, background: "#fef2f2", borderRadius: 8, borderLeft: "4px solid #dc2626" }} role="alert">
-          <div style={{ fontSize: 14, fontWeight: 600, color: "#991b1b", marginBottom: 4 }}>Missing Required Training</div>
+          <div style={{ fontSize: 14, fontWeight: 600, color: "#991b1b", marginBottom: 4 }}>Core topics with no training logged</div>
           {missingRequired.map((t) => (
             <div key={t.id} style={{ fontSize: 13, color: "#7f1d1d", padding: "2px 0" }}>- {t.label} <span style={{ color: "#475569" }}>({t.standard})</span></div>
           ))}
         </div>
       )}
 
+      {coveredRequired.length > 0 && (
+        <div style={{ padding: 12, marginBottom: 16, background: "#f8fafc", borderRadius: 8, border: "1px solid #cbd5e1", fontSize: 13, color: "#334155" }}>
+          <h3 style={{ margin: "0 0 4px", fontSize: 14, color: "#0f172a" }}>Time on core topics</h3>
+          {coveredRequired.map((t) => (
+            <div key={t.id} style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "2px 0" }}>
+              <span>{t.label} <span style={{ color: "#475569" }}>({t.standard})</span></span>
+              <span style={{ fontWeight: 600, textAlign: "right", flexShrink: 0, maxWidth: "40%" }}>{timeOnTopic(trainings, t.id)}</span>
+            </div>
+          ))}
+          <div style={{ marginTop: 6, fontSize: 12, color: "#475569", lineHeight: 1.5 }}>{SPLIT_NOTE} {ENOUGH_NOTE}</div>
+        </div>
+      )}
+
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
         <h3 style={{ margin: 0, fontSize: 16, color: "#0f172a" }}>Training Log ({trainings.length} entries)</h3>
-        <div style={{ display: "flex", gap: 8 }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
           {trainings.length > 0 && (
             <>
-              <button onClick={clearAll} style={{ padding: "6px 14px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 13, color: "#475569" }} aria-label="Clear all training entries">
-                Clear All
-              </button>
+              <EraseButton label="Clear All" what="every training in this log" onErase={clearAll} style={{ padding: "6px 14px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 13, color: "#475569" }} />
               <button onClick={handleExport} style={{ padding: "6px 14px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 13, color: "#475569" }} aria-label="Download log as a text file">
                 Download Log
               </button>
@@ -236,7 +272,7 @@ export default function CETracker() {
             </div>
             <div>
               <label htmlFor={`${formId}-date`} style={{ display: "block", fontSize: 12, fontWeight: 600, color: "#475569", marginBottom: 2 }}>Date</label>
-              <input id={`${formId}-date`} type="date" value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} max={new Date().toISOString().slice(0, 10)} style={{ width: "100%", padding: 8, border: `1px solid ${errors.date ? "#dc2626" : "#cbd5e1"}`, borderRadius: 6, fontSize: 13, boxSizing: "border-box" }} aria-invalid={!!errors.date} />
+              <input id={`${formId}-date`} type="date" value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} max={localDay()} style={{ width: "100%", padding: 8, border: `1px solid ${errors.date ? "#dc2626" : "#cbd5e1"}`, borderRadius: 6, fontSize: 13, boxSizing: "border-box" }} aria-invalid={!!errors.date} />
               {errors.date && <div style={{ fontSize: 11, color: "#b91c1c", marginTop: 2 }} role="alert">{errors.date}</div>}
             </div>
             <div>
@@ -260,7 +296,7 @@ export default function CETracker() {
                 </button>
               ))}
             </div>
-            <div style={{ fontSize: 11, color: "#475569", marginTop: 4 }}>* = required by 2025 standards</div>
+            <div style={{ fontSize: 11, color: "#475569", marginTop: 4 }}>* = core topic, tied to a duty in the 2025 Model Standards</div>
           </fieldset>
           <button onClick={addTraining} style={{ padding: "8px 20px", borderRadius: 6, border: "none", background: "#15803d", color: "#fff", cursor: "pointer", fontSize: 13 }}>
             {editingId ? "Update Training" : "Save Training"}
@@ -292,6 +328,25 @@ export default function CETracker() {
           </div>
         </div>
       ))}
+    </div>
+  );
+}
+
+// --- Asks before it erases. Keep identical in every tool that has it; tests/erase-buttons.test.jsx checks. ---
+// There is no undo on purpose. Once someone erases their answers, the next person to pick up the device must
+// not be able to bring them back.
+function EraseButton({ label, what, onErase, style }) {
+  const [askedAt, setAskedAt] = useState(0); // 0 when it is not asking.
+  const [answered, setAnswered] = useState(false); // Then this button gets the focus back.
+  const answer = (erase) => { setAskedAt(0); setAnswered(true); if (erase) onErase(); };
+  if (!askedAt) return <button type="button" autoFocus={answered} onClick={() => setAskedAt(Date.now())} style={style}>{label}</button>;
+  const choice = { minHeight: 32, padding: "5px 16px", borderRadius: 6, fontSize: 13, cursor: "pointer" };
+  return (
+    <div role="group" aria-label={`Erase ${what}?`} style={{ width: "100%", maxWidth: 360, boxSizing: "border-box", display: "flex", flexWrap: "wrap", gap: 8, marginTop: 8, padding: 10, background: "#fef2f2", border: "1px solid #b91c1c", borderRadius: 8, fontSize: 13, color: "#7f1d1d", textAlign: "left" }}>
+      <span style={{ flex: "1 1 100%" }}>Erase {what}? You cannot undo this.</span>
+      <button type="button" autoFocus onClick={() => answer(false)} style={{ ...choice, border: "1px solid #64748b", background: "#fff", color: "#1e293b" }}>Keep</button>
+      {/* The second tap of a double tap can land here, so one that comes at once does nothing. */}
+      <button type="button" onClick={() => { if (Date.now() - askedAt > 500) answer(true); }} style={{ ...choice, border: "1px solid #b91c1c", background: "#b91c1c", color: "#fff" }}>Erase</button>
     </div>
   );
 }

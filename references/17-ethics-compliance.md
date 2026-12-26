@@ -150,7 +150,7 @@ Document your self-audit results and corrective actions. Retain for at least 3 y
 
 ## Related Resources
 
-→ See `app/compliance-dashboard.jsx` for an interactive self-audit tool with scoring and gap analysis.
+→ See `app/compliance-dashboard.jsx` for an interactive self-audit tool with ratings and gap analysis.
 → See `templates/mediator-training-log.md` for documenting ongoing training that supports compliance.
 → See `references/15-qualifications-training.md` for training requirements referenced in the audit.
 → See `references/19-odr-standards.md` for the full NCTDR/ICODR ODR Standards and AI Guidance.

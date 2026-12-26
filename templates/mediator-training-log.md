@@ -36,7 +36,7 @@
 
 ### Topic Categories (check training coverage)
 
-**Required by 2025 Standards:**
+**Core topics, tied to duties in the 2025 Standards** (the Standards set no hours; your state, court or program may):
 - [ ] Domestic abuse dynamics including coercive control
 - [ ] Impact of domestic abuse on parenting and children
 - [ ] Domestic abuse screening

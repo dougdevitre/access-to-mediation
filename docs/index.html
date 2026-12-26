@@ -213,7 +213,7 @@ footer a{color:#93bbfc;text-decoration:none}
   <h2 class="sec-title">Interactive Practice Tools</h2>
   <div class="cards">
     <div class="card" style="cursor:pointer" onclick="showTab('planner')"><h3>Parenting Plan Builder</h3><p>Select from 50+ provisions across 8 categories, add notes, and export a formatted plan. Saves your progress automatically.</p></div>
-    <div class="card" style="cursor:pointer" onclick="showTab('compliance')"><h3>Compliance Dashboard</h3><p>Self-audit your practice against 59 compliance items across 12 standards areas (incl. NCTDR/ICODR ODR Standards &amp; AI Use). Get scores, gap analysis, and corrective actions.</p></div>
+    <div class="card" style="cursor:pointer" onclick="showTab('compliance')"><h3>Compliance Dashboard</h3><p>Self-audit your practice against 59 compliance items across 12 standards areas (incl. NCTDR/ICODR ODR Standards &amp; AI Use). Get a rating for each section, gap analysis, and corrective actions.</p></div>
     <div class="card" style="cursor:pointer" onclick="showTab('ce')"><h3>CE Training Tracker</h3><p>Log training hours, tag topics, and track coverage against the 7 required training areas in the 2025 standards.</p></div>
   </div>
   <h2 class="sec-title">For Parties &mdash; Save Time &amp; Money</h2>
@@ -495,25 +495,35 @@ function ppCopy(){
 }
 
 // ==================== COMPLIANCE DASHBOARD ====================
+// Same rule as rateItems in app/compliance-dashboard.jsx: the lowest answer decides, and a blank is never a pass.
+function cdRate(items){
+  if(!items.some(i=>i.answer)) return "Not assessed";
+  if(items.some(i=>i.level==="SHALL"&&i.answer==="no")) return "Action required";
+  if(items.some(i=>!i.answer)) return "Not finished";
+  if(items.some(i=>i.answer!=="yes")) return "Needs attention";
+  return "All items met";
+}
+function cdItems(si){ return AUDIT_SECTIONS[si].items.map((_,ii)=>({level:AUDIT_SECTIONS[si].level,answer:cdResponses[`${si}-${ii}`]})); }
 function renderCompliance(){
   const el = document.getElementById("sec-compliance");
   const totalItems = AUDIT_SECTIONS.reduce((s,sec)=>s+sec.items.length,0);
   const answered = Object.keys(cdResponses).length;
   const yesN = Object.values(cdResponses).filter(v=>v==="yes").length;
-  const score = answered>0?Math.round((yesN/answered)*100):0;
+  const rating = cdRate(AUDIT_SECTIONS.flatMap((_,si)=>cdItems(si)));
 
   // Check if showing results
   if(el.dataset.showResults==="1"){
     const gaps=[];
     AUDIT_SECTIONS.forEach((sec,si)=>sec.items.forEach((item,ii)=>{const r=cdResponses[`${si}-${ii}`];if(r==="no"||r==="partial")gaps.push({section:sec.title,standard:sec.standard,level:sec.level,item,status:r})}));
-    const scoreColor = s=>s>=90?"#16a34a":s>=70?"#ca8a04":"#dc2626";
+    const ratingColor = r=>({"Action required":"#b91c1c","Needs attention":"#854d0e","All items met":"#166534"})[r]||"#475569";
     let h = `<div class="tool-header"><h2>Compliance Results</h2><button class="btn btn-outline" onclick="document.getElementById('sec-compliance').dataset.showResults='0';renderCompliance()">&larr; Back to Audit</button></div>`;
-    h += `<div class="score-grid"><div class="score-card" style="background:#f0fdf4;border-color:#bbf7d0"><div class="val" style="color:${scoreColor(score)}">${score}%</div><div class="slbl" style="color:#166534">Overall Score</div></div>`;
+    h += `<p style="font-size:1.1rem;font-weight:700;color:${ratingColor(rating)};margin-bottom:4px">Overall: ${rating}</p><p style="font-size:.82rem;color:#475569;margin-bottom:12px">The lowest answer decides. Yes answers elsewhere do not make up for a No, and a blank is not a Yes. This is your own rating.</p>`;
+    h += `<div class="score-grid"><div class="score-card" style="background:#f0fdf4;border-color:#bbf7d0"><div class="val" style="color:#166534">${yesN}</div><div class="slbl" style="color:#166534">Yes</div></div>`;
     h += `<div class="score-card" style="background:#fefce8;border-color:#fde68a"><div class="val" style="color:#ca8a04">${gaps.length}</div><div class="slbl" style="color:#854d0e">Gaps Found</div></div>`;
     h += `<div class="score-card" style="background:#eff6ff;border-color:#bfdbfe"><div class="val" style="color:#1d4ed8">${answered}/${totalItems}</div><div class="slbl" style="color:#1e40af">Items Assessed</div></div></div>`;
-    h += `<h3 style="font-size:.95rem;color:#0f172a;margin-bottom:8px">Section Scores</h3>`;
-    AUDIT_SECTIONS.forEach((sec,si)=>{let y=0,a=0;sec.items.forEach((_,ii)=>{const r=cdResponses[`${si}-${ii}`];if(r){a++;if(r==="yes")y++}});const ss=a>0?Math.round((y/a)*100):null;
-      h+=`<div style="display:flex;justify-content:space-between;padding:6px 12px;margin-bottom:3px;background:#f8fafc;border-radius:6px"><span style="font-size:.85rem">${sec.title} <span style="font-size:.7rem;color:#94a3b8">(${sec.level})</span></span><span style="font-size:.85rem;font-weight:600;color:${ss!==null?scoreColor(ss):'#94a3b8'}">${ss!==null?ss+'%':'\u2014'}</span></div>`;
+    h += `<h3 style="font-size:.95rem;color:#0f172a;margin-bottom:8px">Sections</h3>`;
+    AUDIT_SECTIONS.forEach((sec,si)=>{const ss=cdRate(cdItems(si));
+      h+=`<div style="display:flex;justify-content:space-between;padding:6px 12px;margin-bottom:3px;background:#f8fafc;border-radius:6px"><span style="font-size:.85rem">${sec.title} <span style="font-size:.7rem;color:#94a3b8">(${sec.level})</span></span><span style="font-size:.85rem;font-weight:600;color:${ratingColor(ss)}">${ss}</span></div>`;
     });
     if(gaps.length){
       h+=`<h3 style="font-size:.95rem;color:#dc2626;margin:16px 0 8px">Corrective Actions Needed</h3>`;
@@ -553,13 +563,14 @@ function renderCE(){
   const missingReq = reqTopics.filter(t=>!covered.has(t.id));
 
   let h = `<div class="tool-header"><h2>Continuing Education Tracker</h2></div>`;
-  h += `<p style="font-size:.82rem;color:#64748b;margin-bottom:12px">Track training hours against 2025 AFCC/ABA Model Standards requirements</p>`;
+  h += `<p style="font-size:.82rem;color:#64748b;margin-bottom:12px">Log your training hours and the core topics in the 2025 AFCC/ABA Model Standards</p>`;
   h += `<div class="score-grid"><div class="score-card" style="background:#f0fdf4;border-color:#bbf7d0"><div class="val" style="color:#16a34a">${totalHours}</div><div class="slbl" style="color:#166534">Total CE Hours</div></div>`;
-  h += `<div class="score-card" style="background:${missingReq.length===0?"#f0fdf4":"#fef2f2"};border-color:${missingReq.length===0?"#bbf7d0":"#fecaca"}"><div class="val" style="color:${missingReq.length===0?"#16a34a":"#dc2626"}">${coveredReq.length}/${reqTopics.length}</div><div class="slbl" style="color:${missingReq.length===0?"#166534":"#991b1b"}">Required Topics</div></div>`;
-  h += `<div class="score-card" style="background:#eff6ff;border-color:#bfdbfe"><div class="val" style="color:#1d4ed8">${covered.size}/${CE_TOPICS.length}</div><div class="slbl" style="color:#1e40af">All Topics Covered</div></div></div>`;
+  h += `<div class="score-card" style="background:${missingReq.length===0?"#f8fafc":"#fef2f2"};border-color:${missingReq.length===0?"#cbd5e1":"#fecaca"}"><div class="val" style="color:${missingReq.length===0?"#334155":"#dc2626"}">${coveredReq.length}/${reqTopics.length}</div><div class="slbl" style="color:${missingReq.length===0?"#334155":"#991b1b"}">Core Topics With Training Logged</div></div>`;
+  h += `<div class="score-card" style="background:#eff6ff;border-color:#bfdbfe"><div class="val" style="color:#1d4ed8">${covered.size}/${CE_TOPICS.length}</div><div class="slbl" style="color:#1e40af">All Topics With Training Logged</div></div></div>`;
+  h += `<p style="font-size:.82rem;color:#475569;margin-bottom:12px">The 2025 Model Standards set no hours, so this page cannot say you are done. Your state, court or program decides what counts.</p>`;
 
   if(missingReq.length){
-    h += `<div class="gap-alert"><h4>Missing Required Training</h4>`;
+    h += `<div class="gap-alert"><h4>Core topics with no training logged</h4>`;
     missingReq.forEach(t=>{h+=`<div class="g-item">\u2022 ${t.label} <span style="color:#9ca3af">(${t.standard})</span></div>`});
     h += `</div>`;
   }

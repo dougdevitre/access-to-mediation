@@ -15,6 +15,15 @@ function downloadFile(content, filename) {
   URL.revokeObjectURL(url);
 }
 
+/** Today on this device's own clock. toISOString() uses UTC, where a US evening is already tomorrow. */
+function localDay() {
+  const d = new Date();
+  return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+}
+
+// notNeeded: the reason a substep may not apply. Without one, a mediator with no conflict had to check
+// "Obtain written waiver" to finish. Abuse screening never has one.
+// needs: steps that must be done first.
 const STEPS = [
   {
     id: "conflict-check",
@@ -24,8 +33,8 @@ const STEPS = [
     optional: false,
     substeps: [
       { id: "run-check", label: "Run conflict check against current/past cases" },
-      { id: "document-conflicts", label: "Document any actual or potential conflicts" },
-      { id: "obtain-waiver", label: "Obtain written waiver if proceeding with disclosed conflict" },
+      { id: "document-conflicts", label: "Document any actual or potential conflicts", notNeeded: "no conflict found" },
+      { id: "obtain-waiver", label: "Obtain written waiver if proceeding with disclosed conflict", notNeeded: "no conflict to waive" },
     ],
   },
   {
@@ -37,7 +46,7 @@ const STEPS = [
     substeps: [
       { id: "intake-questionnaire-a", label: "Complete intake questionnaire" },
       { id: "dv-screening-a", label: "Conduct domestic abuse screening" },
-      { id: "child-maltreatment-a", label: "Conduct child maltreatment screening" },
+      { id: "child-maltreatment-a", label: "Conduct child maltreatment screening", notNeeded: "no children involved" },
       { id: "barriers-a", label: "Assess barriers to participation" },
     ],
   },
@@ -50,7 +59,7 @@ const STEPS = [
     substeps: [
       { id: "intake-questionnaire-b", label: "Complete intake questionnaire" },
       { id: "dv-screening-b", label: "Conduct domestic abuse screening" },
-      { id: "child-maltreatment-b", label: "Conduct child maltreatment screening" },
+      { id: "child-maltreatment-b", label: "Conduct child maltreatment screening", notNeeded: "no children involved" },
       { id: "barriers-b", label: "Assess barriers to participation" },
     ],
   },
@@ -60,10 +69,11 @@ const STEPS = [
     reference: "references/02-domestic-abuse-screening.md",
     template: "safety-plan.md",
     optional: false,
+    needs: ["pre-med-party-a", "pre-med-party-b"],
     substeps: [
       { id: "review-screenings", label: "Review both screening results" },
-      { id: "determine-appropriate", label: "Determine if mediation is appropriate" },
-      { id: "safety-plan", label: "If DV indicators: create safety plan" },
+      { id: "determine-appropriate", label: "Decide that mediation is appropriate (if it is not, do not go on)" },
+      { id: "safety-plan", label: "If DV indicators: create safety plan", notNeeded: "no signs of abuse in either screening" },
       { id: "session-format", label: "Decide session format (joint, shuttle, caucus-only)" },
     ],
   },
@@ -75,7 +85,7 @@ const STEPS = [
     optional: false,
     substeps: [
       { id: "provide-fee-info", label: "Provide fee information to both parties" },
-      { id: "sliding-scale", label: "Discuss sliding scale if applicable" },
+      { id: "sliding-scale", label: "Discuss sliding scale if applicable", notNeeded: "no sliding scale offered" },
       { id: "fee-acknowledge", label: "Both parties acknowledge fee structure" },
     ],
   },
@@ -97,6 +107,8 @@ const STEPS = [
     reference: "references/05-agreement-to-mediate.md",
     template: "agreement-to-mediate.md",
     optional: false,
+    needs: ["pre-med-party-a", "pre-med-party-b", "safety-assessment"],
+    why: "Screen each person before you ask for consent to mediate (Standard V(A)).",
     substeps: [
       { id: "review-terms", label: "Review agreement terms with both parties" },
       { id: "explain-confidentiality", label: "Explain confidentiality and exceptions" },
@@ -110,8 +122,9 @@ const STEPS = [
     reference: null,
     template: null,
     optional: false,
+    needs: ["conflict-check", "pre-med-party-a", "pre-med-party-b", "safety-assessment", "fee-disclosure", "technology-consent", "agreement-to-mediate"],
     substeps: [
-      { id: "prerequisites-done", label: "All prerequisites completed" },
+      { id: "prerequisites-done", label: "Steps 1 to 7 are complete (checked for you)", automatic: true },
       { id: "schedule-session", label: "Schedule first mediation session" },
       { id: "prepare-agenda", label: "Prepare session agenda" },
     ],
@@ -123,7 +136,7 @@ function buildInitialState() {
   STEPS.forEach((step) => {
     const checked = {};
     step.substeps.forEach((s) => { checked[s.id] = false; });
-    steps[step.id] = { checked, completed: false, skipped: false, notes: "" };
+    steps[step.id] = { checked, notNeeded: {}, completed: false, skipped: false, notes: "" };
   });
   return steps;
 }
@@ -145,7 +158,15 @@ export default function IntakeWorkflow() {
     setSteps((prev) => {
       const step = prev[stepId];
       const checked = { ...step.checked, [substepId]: !step.checked[substepId] };
-      return { ...prev, [stepId]: { ...step, checked } };
+      return { ...prev, [stepId]: { ...step, checked, notNeeded: { ...step.notNeeded, [substepId]: false } } };
+    });
+  };
+
+  const toggleNotNeeded = (stepId, substepId) => {
+    setSteps((prev) => {
+      const step = prev[stepId];
+      const notNeeded = { ...step.notNeeded, [substepId]: !step.notNeeded?.[substepId] };
+      return { ...prev, [stepId]: { ...step, notNeeded, checked: { ...step.checked, [substepId]: false } } };
     });
   };
 
@@ -174,22 +195,29 @@ export default function IntakeWorkflow() {
     setExpandedStep(null);
   };
 
+  // A step counts as complete only while the steps it needs are too, so reopening the screening also takes
+  // back "Case Ready".
+  const unmet = (step) => STEPS.filter((s) => step.needs?.includes(s.id) && !steps[s.id].skipped && !isComplete(s));
+  const isComplete = (step) => steps[step.id].completed && unmet(step).length === 0;
+  const isChecked = (step, sub) => (sub.automatic ? unmet(step).length === 0 : steps[step.id].checked[sub.id]);
+  const isAnswered = (step, sub) => isChecked(step, sub) || Boolean(steps[step.id].notNeeded?.[sub.id]);
+
   // Compute progress
   const activeSteps = STEPS.filter((s) => !steps[s.id].skipped);
-  const completedCount = activeSteps.filter((s) => steps[s.id].completed).length;
+  const completedCount = activeSteps.filter(isComplete).length;
   const totalActive = activeSteps.length;
   const progressPct = totalActive > 0 ? Math.round((completedCount / totalActive) * 100) : 0;
 
   const totalSubsteps = activeSteps.reduce((sum, s) => sum + s.substeps.length, 0);
   const checkedSubsteps = activeSteps.reduce((sum, s) => {
-    return sum + s.substeps.filter((sub) => steps[s.id].checked[sub.id]).length;
+    return sum + s.substeps.filter((sub) => isAnswered(s, sub)).length;
   }, 0);
 
   const getStepStatus = (step) => {
     const state = steps[step.id];
     if (state.skipped) return "skipped";
-    if (state.completed) return "completed";
-    const anyChecked = step.substeps.some((s) => state.checked[s.id]);
+    if (isComplete(step)) return "completed";
+    const anyChecked = step.substeps.some((s) => isAnswered(step, s) && !s.automatic);
     if (anyChecked) return "in-progress";
     return "not-started";
   };
@@ -201,10 +229,7 @@ export default function IntakeWorkflow() {
     skipped: { bg: "#f8fafc", border: "#e2e8f0", dot: "#cbd5e1", text: "#475569" },
   };
 
-  const allSubstepsChecked = (step) => {
-    const state = steps[step.id];
-    return step.substeps.every((s) => state.checked[s.id]);
-  };
+  const canComplete = (step) => unmet(step).length === 0 && step.substeps.every((s) => isAnswered(step, s));
 
   const exportChecklist = () => {
     const lines = [
@@ -230,8 +255,8 @@ export default function IntakeWorkflow() {
 
       if (status !== "skipped") {
         step.substeps.forEach((sub) => {
-          const mark = state.checked[sub.id] ? "[x]" : "[ ]";
-          lines.push(`  ${mark} ${sub.label}`);
+          if (state.notNeeded?.[sub.id]) lines.push(`  [not needed] ${sub.label} (${sub.notNeeded})`);
+          else lines.push(`  ${isChecked(step, sub) ? "[x]" : "[ ]"} ${sub.label}`);
         });
       }
 
@@ -242,7 +267,7 @@ export default function IntakeWorkflow() {
     });
 
     lines.push("Generated by Mediation Intake Workflow Tool");
-    downloadFile(lines.join("\n"), `intake-checklist-${new Date().toISOString().slice(0, 10)}.txt`);
+    downloadFile(lines.join("\n"), `intake-checklist-${localDay()}.txt`);
   };
 
   const btnBase = { padding: "5px 12px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 12, color: "#475569" };
@@ -311,9 +336,9 @@ export default function IntakeWorkflow() {
       </div>
 
       {/* Action buttons */}
-      <div style={{ display: "flex", justifyContent: "flex-end", gap: 6, marginBottom: 12 }}>
+      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "flex-end", gap: 6, marginBottom: 12 }}>
         <button onClick={exportChecklist} style={btnBase}>Export Checklist</button>
-        <button onClick={clearAll} style={btnBase}>Clear All</button>
+        <EraseButton label="Clear All" what="every check mark and note for this case" onErase={clearAll} style={btnBase} />
       </div>
 
       {/* Steps */}
@@ -322,6 +347,8 @@ export default function IntakeWorkflow() {
         const colors = statusColors[status];
         const state = steps[step.id];
         const isExpanded = expandedStep === step.id;
+        const done = status === "completed";
+        const first = unmet(step);
 
         return (
           <div
@@ -371,8 +398,8 @@ export default function IntakeWorkflow() {
                   {step.optional && <span style={{ fontSize: 11, fontWeight: 400, color: "#475569", marginLeft: 6 }}>(optional)</span>}
                 </span>
                 <span style={{ display: "block", fontSize: 11, color: "#475569", marginTop: 1 }}>
-                  {status === "completed" && "All substeps completed"}
-                  {status === "in-progress" && `${step.substeps.filter((s) => state.checked[s.id]).length}/${step.substeps.length} substeps`}
+                  {status === "completed" && "Complete"}
+                  {status === "in-progress" && `${step.substeps.filter((s) => isAnswered(step, s)).length}/${step.substeps.length} substeps`}
                   {status === "not-started" && `${step.substeps.length} substeps`}
                   {status === "skipped" && "Skipped"}
                 </span>
@@ -389,32 +416,43 @@ export default function IntakeWorkflow() {
                   {step.template && <div>Template: <span style={{ color: "#2563eb" }}>{step.template}</span></div>}
                 </div>
 
+                {first.length > 0 && (
+                  <div style={{ padding: 10, marginBottom: 8, background: "#fef3c7", borderRadius: 8, fontSize: 13, color: "#92400e", lineHeight: 1.5 }}>
+                    {step.why && <div>{step.why}</div>}
+                    <strong>Finish these first:</strong> {first.map((s) => s.title).join("; ")}.
+                  </div>
+                )}
+
                 {/* Substeps */}
-                {!state.skipped && step.substeps.map((sub) => (
-                  <label
-                    key={sub.id}
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: 8,
-                      padding: "6px 0",
-                      cursor: state.completed ? "default" : "pointer",
-                      fontSize: 13,
-                      color: state.checked[sub.id] ? "#166534" : "#1e293b",
-                    }}
-                  >
-                    <input
-                      type="checkbox"
-                      checked={state.checked[sub.id]}
-                      onChange={() => { if (!state.completed) toggleSubstep(step.id, sub.id); }}
-                      disabled={state.completed}
-                      style={{ accentColor: "#16a34a", width: 16, height: 16, flexShrink: 0 }}
-                    />
-                    <span style={{ textDecoration: state.checked[sub.id] ? "line-through" : "none" }}>
-                      {sub.label}
-                    </span>
-                  </label>
-                ))}
+                {!state.skipped && step.substeps.map((sub) => {
+                  const checked = isChecked(step, sub);
+                  return (
+                    <div key={sub.id}>
+                      <label style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 0", cursor: done || sub.automatic ? "default" : "pointer", fontSize: 13, color: checked ? "#166534" : "#1e293b" }}>
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          onChange={() => toggleSubstep(step.id, sub.id)}
+                          disabled={done || sub.automatic}
+                          style={{ accentColor: "#16a34a", width: 16, height: 16, flexShrink: 0 }}
+                        />
+                        <span style={{ textDecoration: checked ? "line-through" : "none" }}>{sub.label}</span>
+                      </label>
+                      {sub.notNeeded && (
+                        <label style={{ display: "flex", alignItems: "center", gap: 8, minHeight: 24, padding: "2px 0 6px 24px", cursor: done ? "default" : "pointer", fontSize: 12, color: "#475569" }}>
+                          <input
+                            type="checkbox"
+                            checked={Boolean(state.notNeeded?.[sub.id])}
+                            onChange={() => toggleNotNeeded(step.id, sub.id)}
+                            disabled={done}
+                            style={{ accentColor: "#475569", width: 14, height: 14, flexShrink: 0 }}
+                          />
+                          <span>Not needed: {sub.notNeeded}</span>
+                        </label>
+                      )}
+                    </div>
+                  );
+                })}
 
                 {/* Notes */}
                 {!state.skipped && (
@@ -442,25 +480,25 @@ export default function IntakeWorkflow() {
 
                 {/* Action buttons */}
                 <div style={{ display: "flex", gap: 6, marginTop: 10 }}>
-                  {!state.completed && !state.skipped && (
+                  {!done && !state.skipped && (
                     <button
                       onClick={() => markComplete(step.id)}
-                      disabled={!allSubstepsChecked(step)}
+                      disabled={!canComplete(step)}
                       style={{
                         ...btnSuccess,
-                        opacity: allSubstepsChecked(step) ? 1 : 0.5,
-                        cursor: allSubstepsChecked(step) ? "pointer" : "default",
+                        opacity: canComplete(step) ? 1 : 0.5,
+                        cursor: canComplete(step) ? "pointer" : "default",
                       }}
                     >
                       Mark Step Complete
                     </button>
                   )}
-                  {state.completed && (
+                  {done && (
                     <button onClick={() => markIncomplete(step.id)} style={btnBase}>
                       Reopen Step
                     </button>
                   )}
-                  {step.optional && !state.skipped && !state.completed && (
+                  {step.optional && !state.skipped && !done && (
                     <button onClick={() => skipStep(step.id)} style={btnBase}>
                       Skip (In-Person)
                     </button>
@@ -481,7 +519,7 @@ export default function IntakeWorkflow() {
         <div style={{ padding: 12, marginTop: 8, background: "#f0fdf4", borderRadius: 8, borderLeft: "4px solid #16a34a" }}>
           <div style={{ fontSize: 14, fontWeight: 600, color: "#166534" }}>Intake Complete</div>
           <div style={{ fontSize: 12, color: "#166534", marginTop: 2 }}>
-            All required steps have been completed. The case is ready for the first mediation session.
+            Every step is marked complete. Keep watching for abuse and safety concerns in every session.
           </div>
         </div>
       )}
@@ -491,6 +529,25 @@ export default function IntakeWorkflow() {
         Always exercise independent professional judgment. Screening results and safety assessments
         may require deviation from the standard workflow.
       </div>
+    </div>
+  );
+}
+
+// --- Asks before it erases. Keep identical in every tool that has it; tests/erase-buttons.test.jsx checks. ---
+// There is no undo on purpose. Once someone erases their answers, the next person to pick up the device must
+// not be able to bring them back.
+function EraseButton({ label, what, onErase, style }) {
+  const [askedAt, setAskedAt] = useState(0); // 0 when it is not asking.
+  const [answered, setAnswered] = useState(false); // Then this button gets the focus back.
+  const answer = (erase) => { setAskedAt(0); setAnswered(true); if (erase) onErase(); };
+  if (!askedAt) return <button type="button" autoFocus={answered} onClick={() => setAskedAt(Date.now())} style={style}>{label}</button>;
+  const choice = { minHeight: 32, padding: "5px 16px", borderRadius: 6, fontSize: 13, cursor: "pointer" };
+  return (
+    <div role="group" aria-label={`Erase ${what}?`} style={{ width: "100%", maxWidth: 360, boxSizing: "border-box", display: "flex", flexWrap: "wrap", gap: 8, marginTop: 8, padding: 10, background: "#fef2f2", border: "1px solid #b91c1c", borderRadius: 8, fontSize: 13, color: "#7f1d1d", textAlign: "left" }}>
+      <span style={{ flex: "1 1 100%" }}>Erase {what}? You cannot undo this.</span>
+      <button type="button" autoFocus onClick={() => answer(false)} style={{ ...choice, border: "1px solid #64748b", background: "#fff", color: "#1e293b" }}>Keep</button>
+      {/* The second tap of a double tap can land here, so one that comes at once does nothing. */}
+      <button type="button" onClick={() => { if (Date.now() - askedAt > 500) answer(true); }} style={{ ...choice, border: "1px solid #b91c1c", background: "#b91c1c", color: "#fff" }}>Erase</button>
     </div>
   );
 }

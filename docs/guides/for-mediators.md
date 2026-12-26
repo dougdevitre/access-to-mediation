@@ -15,7 +15,7 @@ These are working aids, not a case management system. Know these limits first.
 |:-------------|:-----------|
 | Entries are saved only in this browser, on this device. There is no backup or sync. | Download a copy after each work session and store it where you keep client files. |
 | **Quick exit** and **Clear saved data** delete the records from every tool. Quick exit does not ask first. | Press **Quick exit**, or Shift 3 times, only when you mean it. |
-| Intake Workflow, Parenting Plan Builder, Agreement Generator and Decision Engine each hold **one case at a time**. | Download, then press **Clear All** (in Decision Engine, **Start a new case**) before the next case. |
+| Intake Workflow, Parenting Plan Builder, Agreement Generator and Decision Engine each hold **one case at a time**. | Download, then press **Clear All** and **Erase** (in Decision Engine, **Start a new case**) before the next case. |
 | **Risk Assessment** saves nothing. Switching tools, reloading or closing the page erases the answers. | Finish it and press **Download** before you open anything else. |
 | **Session Timer** keeps counting if you open another tool or close the page. | Press **Stop & Save** when the session ends. |
 | Anyone who uses this browser can see what is saved. | Use a private work device. Use initials or roles where you can. |
@@ -41,7 +41,7 @@ Use with: [conflict-of-interest disclosure](../../templates/conflict-of-interest
 
 Tool: [Intake Workflow](https://mediation.dougdevitre.org/#intake-workflow)
 
-Open the 8 steps in order. Check each substep, add notes, then press **Mark Step Complete**. For in-person cases, use **Skip (In-Person)** on step 6. Press **Export Checklist** when you finish.
+Open the 8 steps in order. Check each substep, add notes, then press **Mark Step Complete**. If a substep does not apply, such as a waiver when there is no conflict, check **Not needed** under it. For in-person cases, use **Skip (In-Person)** on step 6. Press **Export Checklist** when you finish.
 
 | Step | Template |
 |:-----|:---------|
@@ -53,6 +53,8 @@ Open the 8 steps in order. Check each substep, add notes, then press **Mark Step
 | 7. Agreement to mediate | [Agreement to mediate](../../templates/agreement-to-mediate.md) |
 | 8. Case ready | None |
 
+Step 7 stays locked until steps 2 to 4 are done, because screening comes before consent to mediate. Step 8 stays locked until every other step is done.
+
 ## 3. Screen for safety
 
 Tool: [Risk Assessment](https://mediation.dougdevitre.org/#risk-assessment)
@@ -62,7 +64,7 @@ Screen each party **separately and privately** before asking for consent to medi
 1. Talk with the party using open-ended questions. Use the tool as your own framework. Do not hand it to the party.
 2. Answer all 30 items. Check that the counter says **30/30 answered**.
 3. Press **View Results** and add your notes.
-4. Press **Download** before you leave the page. Then press **Back** and **Clear All** before you screen the other party.
+4. Press **Download** before you leave the page. Then press **Back**, **Clear All** and **Erase** before you screen the other party.
 
 > [!WARNING]
 > **A result is not a safety clearance.** If any item is blank, the tool shows "Incomplete" or "At least" a level, because a blank is not a "No." Even "Low Risk" with all 30 answered is not proof of safety. A person may not be ready to tell you. Your training and judgment decide, not the score.
@@ -85,7 +87,7 @@ Send each party the [guide for parties](for-parties.md). It starts with safety a
 |:-----------|:----|
 | Track time | [Session Timer](https://mediation.dougdevitre.org/#session-timer). Set your rate and case label in **Settings**, press **Start Session**, then **Stop & Save**. After 4 hours, it asks you to check the minutes. |
 | Send a bill | Session Timer: **Billing > Export Invoice** |
-| Build a parenting plan | [Parenting Plan Builder](https://mediation.dougdevitre.org/#parenting-plan-builder). Check provisions, add notes, then press **View Summary** to see recommended categories you have not covered. |
+| Build a parenting plan | [Parenting Plan Builder](https://mediation.dougdevitre.org/#parenting-plan-builder). Check provisions, add notes, then press **View Summary** to see recommended categories you have not covered, and choices that contradict each other. |
 | Show a schedule on a calendar | [Schedule Visualizer](https://mediation.dougdevitre.org/#schedule-visualizer) |
 | Think through an ethics question | [Decision Engine](https://mediation.dougdevitre.org/#decision-engine). Press **Start a new case** for each family. |
 | Handle a hard moment | [Scenario library](../../scenarios/scenario-library.md) |
@@ -98,8 +100,8 @@ Child Support Calc is for discussion only. It follows the published rules for Mi
 Tool: [Agreement Generator](https://mediation.dougdevitre.org/#agreement-generator)
 
 1. Enter the case information and choose what the agreement covers. Press **Next: Select Clauses**.
-2. Check clauses and fill in the blanks. For more wording, search [Clause Library](https://mediation.dougdevitre.org/#clause-library).
-3. Press **Preview Agreement**. Search the draft for `[` to find blanks you missed.
+2. Check clauses and fill in the blanks. Type any extra terms in the box under each part. For more wording, search [Clause Library](https://mediation.dougdevitre.org/#clause-library).
+3. Press **Preview Agreement**. Search the draft for `[` to find blanks you missed, and check that your extra terms are there.
 4. Press **Copy** or **Download**.
 
 Treat it as a first draft. Check it against your state's rules and your own scope of practice. Give each party time for review by their own lawyer before anyone signs.
@@ -113,10 +115,10 @@ Treat it as a first draft. Check it against your state's rules and your own scop
 
 ## Keep your practice in shape
 
-- **Every quarter:** run the self-audit in [Compliance Dashboard](https://mediation.dougdevitre.org/#compliance-dashboard) (59 items).
-- **After training:** log hours in [CE Tracker](https://mediation.dougdevitre.org/#ce-tracker). Your state or court sets what counts.
+- **Every quarter:** run the self-audit in [Compliance Dashboard](https://mediation.dougdevitre.org/#compliance-dashboard) (59 items). One No on a "shall" item makes the result **Action required**.
+- **After training:** log hours in [CE Tracker](https://mediation.dougdevitre.org/#ce-tracker). It shows the time spent on each core topic. Your state or court sets what counts, and how much is enough.
 - **To practice:** try [Training Simulator](https://mediation.dougdevitre.org/#training-simulator) (12 situations).
-- **To see trends:** log closed cases in [Case Analytics](https://mediation.dougdevitre.org/#case-analytics).
+- **To see trends:** log closed cases in [Case Analytics](https://mediation.dougdevitre.org/#case-analytics). Choose the outcome and the screening answer yourself. A blank shows as **Not recorded**.
 
 ## Check your state
 
@@ -131,5 +133,5 @@ These are starting points. Confirm every citation with the current statute and y
 ## If something goes wrong
 
 - **My records are gone.** Check that you are on the same device and browser. If **Quick exit** or **Clear saved data** was used, they cannot be recovered. Use your downloads.
-- **A tool still shows the last case.** Download what you need, then press **Clear All**.
+- **A tool still shows the last case.** Download what you need, then press **Clear All** and **Erase**. There is no undo.
 - **I found a mistake.** [Open an issue](https://github.com/dougdevitre/access-to-mediation/issues). Never include client details.

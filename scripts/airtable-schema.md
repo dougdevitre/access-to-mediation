@@ -72,7 +72,7 @@ TR-001,Mediator Name,2026-01-15,Coercive Control in Family Mediation,AFCC,6.0,"d
 TR-002,Mediator Name,2026-03-01,ODR Best Practices,ACR,3.0,"technology_odr,data_security",yes
 ```
 
-### Required Topics (per 2025 Standards)
+### Core Topics (tied to duties in the 2025 Standards)
 
 | Topic ID | Topic | Standard |
 |---|---|---|
@@ -89,8 +89,8 @@ TR-002,Mediator Name,2026-03-01,ODR Best Practices,ACR,3.0,"technology_odr,data_
 ## Table: Compliance Audits
 
 ```csv
-audit_id,mediator_name,date,total_items,yes_count,partial_count,no_count,score_percent,gaps_identified,corrective_actions
-AUDIT-001,Mediator Name,2026-04-01,42,38,3,1,90,"missing_tech_consent_form","Create tech consent template by April 15"
+audit_id,mediator_name,date,total_items,yes_count,partial_count,no_count,not_answered,rating,gaps_identified,corrective_actions
+AUDIT-001,Mediator Name,2026-04-01,59,56,2,1,0,"Needs attention","missing_tech_consent_form","Create tech consent template by April 15"
 ```
 
 ---

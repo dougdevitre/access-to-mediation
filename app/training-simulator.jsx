@@ -10,15 +10,17 @@ const CATEGORIES = [
   { id: "Financial", color: "#854d0e", bg: "#fefce8", border: "#fef08a" },
 ];
 
-const SCENARIOS = [
+// The four answers to a question are about the same length, and the correct one moves around. It was once the
+// longest answer every time. No answer earns credit if the explanation says not to do it.
+export const SCENARIOS = [
   {
     id: 1, category: "Safety",
     situation: "During a joint mediation session, one party discloses that the other party has been physically abusive. The accused party becomes visibly agitated.",
     options: [
-      { text: "Immediately separate the parties, suspend the joint session, and conduct individual safety screening before deciding whether mediation can continue.", grade: "correct" },
-      { text: "Ask the disclosing party to elaborate on the abuse allegations so you can assess severity.", grade: "incorrect" },
-      { text: "Acknowledge the disclosure and suggest the parties take a break to calm down before continuing the joint session.", grade: "partial" },
-      { text: "Remind both parties that mediation is voluntary and ask if they want to continue.", grade: "incorrect" },
+      { text: "Ask the party who spoke up to say more about what happened, so you can judge how serious it is and what to do next.", grade: "incorrect" },
+      { text: "Acknowledge what was said, call a break so that both parties can calm down, and then go on with the joint session.", grade: "incorrect" },
+      { text: "Remind both parties that mediation is voluntary, and ask each of them whether they feel able to keep going today.", grade: "incorrect" },
+      { text: "Stop the joint session, meet with each party alone to screen for safety, and only then decide whether to go on.", grade: "correct" },
     ],
     explanation: "Standard 2025-V(A) requires separate, confidential screening and monitoring throughout mediation. V(B) requires asking each party separately whether they are safe and can decide freely. Stopping the joint session and meeting separately lets you do that before deciding whether to continue.",
     whatNotToDo: "Never ask a party to elaborate on abuse in front of the alleged abuser -- this creates immediate danger. Do not simply take a break and resume jointly, as the power dynamic has been fundamentally altered and safety is at risk.",
@@ -27,10 +29,10 @@ const SCENARIOS = [
     id: 2, category: "Ethics",
     situation: "One party pulls you aside during a break and says, 'You're the expert here. Just tell us what's fair -- I'll agree to whatever you recommend.'",
     options: [
-      { text: "Provide your professional recommendation since the party is asking for guidance.", grade: "incorrect" },
-      { text: "Explain that as a mediator you cannot make recommendations or decisions, and that your role is to facilitate their own agreement. Suggest they consult their attorney for legal advice.", grade: "correct" },
-      { text: "Offer some general guidelines about what courts typically decide in similar cases.", grade: "partial" },
-      { text: "Agree to provide a recommendation to help move the process along.", grade: "incorrect" },
+      { text: "Explain that your job is to help them reach their own agreement, and suggest asking a lawyer for legal advice.", grade: "correct" },
+      { text: "Say what you think is fair, since you were asked, and make it clear that they are still free to turn it down.", grade: "incorrect" },
+      { text: "Explain what courts in your area usually decide in cases like this one, without saying which result you prefer.", grade: "incorrect" },
+      { text: "Offer to give a recommendation, but only in the joint session, so that both parties hear it at the same time.", grade: "incorrect" },
     ],
     explanation: "Standard 2025-I supports the parties' own decisions and bars pressure to settle, and II(B) bars legal advice. The mediator's role is to facilitate self-determination. Providing recommendations crosses into advisory territory and compromises neutrality.",
     whatNotToDo: "Never recommend specific outcomes, even when asked. Do not share what courts 'usually do' as this can be perceived as a recommendation. Redirect parties to their own attorneys for legal advice.",
@@ -39,10 +41,10 @@ const SCENARIOS = [
     id: 3, category: "Ethics",
     situation: "Midway through a case, you realize one party is the cousin of your business partner. Neither party is aware of this connection.",
     options: [
-      { text: "Continue the mediation since neither party knows about the connection.", grade: "incorrect" },
-      { text: "Immediately disclose the conflict to both parties, offer to withdraw, and only continue if both parties provide informed written consent after full disclosure.", grade: "correct" },
-      { text: "Quietly recuse yourself and refer the case without explaining why.", grade: "partial" },
-      { text: "Disclose the relationship only to the connected party and let them decide.", grade: "incorrect" },
+      { text: "Keep going, because neither party knows about the connection and you are confident that you can stay neutral.", grade: "incorrect" },
+      { text: "Tell both parties promptly, and go on only if you can stay impartial and both sign an informed, written waiver.", grade: "correct" },
+      { text: "Withdraw at once and refer both parties to another mediator, but do not tell either one of them what the reason is.", grade: "partial" },
+      { text: "Tell the party who is related to your partner, and let that person decide whether the other one ought to be told.", grade: "incorrect" },
     ],
     explanation: "Standard 2025-VII(C) requires the mediator to withdraw or promptly disclose a conflict. VII(D) allows the mediator to go on only if impartiality can be maintained and all parties sign an informed, written waiver. If impartiality is compromised, the mediator must withdraw.",
     whatNotToDo: "Never continue without disclosure -- even if you believe you can remain impartial. Do not disclose to only one party, as this creates an information asymmetry that further compromises the process.",
@@ -51,10 +53,10 @@ const SCENARIOS = [
     id: 4, category: "Children",
     situation: "During a child-inclusive session, an 11-year-old tells you privately that they want to live with their mother and 'never see Dad again.' The father has no history of abuse.",
     options: [
-      { text: "Report the child's exact words to both parents in the next joint session.", grade: "incorrect" },
-      { text: "Acknowledge the child's feelings, explore what's behind the statement, and share only age-appropriate themes (not verbatim quotes) with parents, focusing on the child's needs rather than preferences.", grade: "correct" },
-      { text: "Tell the child you'll make sure they get to live with their mother.", grade: "incorrect" },
-      { text: "Let the parents know the child has strong feelings about the arrangement without sharing specifics.", grade: "partial" },
+      { text: "Repeat the child's exact words to both parents in the next joint session, so that neither can twist what was said.", grade: "incorrect" },
+      { text: "Tell the parents that the child has strong feelings about the schedule, and leave them to find out what those are.", grade: "partial" },
+      { text: "Explore what is behind the statement, and share only general themes about the child's needs, not the exact words.", grade: "correct" },
+      { text: "Tell the child you will do your best to see that they live with their mother, so that they feel they were heard.", grade: "incorrect" },
     ],
     explanation: "Standard 2025-X(D) requires telling parents about options for a child's input, and X(F) says to make clear that the child does not decide the parenting plan. Mediators should explore underlying needs, not amplify surface preferences. Sharing verbatim statements can put the child in the middle and create loyalty conflicts.",
     whatNotToDo: "Never share a child's exact words with parents -- this makes the child a messenger and can cause guilt or retaliation. Never promise outcomes to a child or position yourself as their advocate against a parent.",
@@ -63,10 +65,10 @@ const SCENARIOS = [
     id: 5, category: "Safety",
     situation: "A party arrives at the session and appears intoxicated -- slurred speech, unsteady gait, and the smell of alcohol.",
     options: [
-      { text: "Proceed but note the behavior and ask the party to confirm they understand what's being discussed.", grade: "incorrect" },
-      { text: "Suspend the session immediately, document your observations, ensure the party has safe transportation, and reschedule. Consider whether a substance abuse assessment is needed before resuming.", grade: "correct" },
-      { text: "Ask the other party if they're comfortable continuing.", grade: "incorrect" },
-      { text: "Take a 30-minute break and offer the party coffee, then reassess.", grade: "partial" },
+      { text: "Go ahead with the session, but stop often to check that the party understands what is being discussed and decided.", grade: "incorrect" },
+      { text: "Ask the other party in private whether they are comfortable going ahead today, and do whatever they would prefer.", grade: "incorrect" },
+      { text: "End the session, tell both parties that you will send a new date, and write down what you saw for your own file.", grade: "partial" },
+      { text: "Suspend the session, make sure the party has a safe way home, write down what you saw, and set a new date.", grade: "correct" },
     ],
     explanation: "Standard 2025-IV(D) says a mediator should not mediate when a party cannot meaningfully participate, and XI(A) lists substance use among the reasons to suspend or terminate. An intoxicated party cannot provide informed consent or make binding decisions. The session must be suspended to protect the integrity of any agreements reached.",
     whatNotToDo: "Never continue a session with an impaired party -- any agreement reached would be vulnerable to challenge. Do not defer the safety decision to the other party. Ensure safe transportation before the impaired party leaves.",
@@ -75,10 +77,10 @@ const SCENARIOS = [
     id: 6, category: "Process",
     situation: "One party quickly agrees to every proposal without negotiation, giving up significant financial and custodial rights. The other party seems pleased.",
     options: [
-      { text: "Accept the agreements since both parties appear to consent.", grade: "incorrect" },
-      { text: "Caucus privately with the agreeable party to explore whether they understand the implications, are acting under duress or pressure, and have received independent legal advice.", grade: "correct" },
-      { text: "Suggest the agreeable party might want to think about it overnight.", grade: "partial" },
-      { text: "Document the agreements quickly before anyone changes their mind.", grade: "incorrect" },
+      { text: "Accept the terms, because both parties have said yes and a mediator should respect what each of them decides.", grade: "incorrect" },
+      { text: "Meet alone with the party who keeps agreeing, and ask about pressure, understanding and independent legal advice.", grade: "correct" },
+      { text: "Suggest that both parties sleep on the proposals, and come back to sign only if they still feel the same tomorrow.", grade: "partial" },
+      { text: "Write up the terms while everyone agrees, and tell both parties that a lawyer can look at them after they sign.", grade: "incorrect" },
     ],
     explanation: "Standard 2025-I(B) requires mediators to address dynamics that could undermine participation, and I(E) bars pressure to settle. Rapid capitulation may signal coercion, fear, or lack of understanding. The mediator must assess whether the party is making genuinely voluntary, informed decisions.",
     whatNotToDo: "Never rush to finalize an agreement that shows signs of imbalance. Do not assume that because both parties say yes, the process is fair. A mediator has an obligation to ensure informed consent even when it slows down the process.",
@@ -87,10 +89,10 @@ const SCENARIOS = [
     id: 7, category: "Process",
     situation: "An attorney accompanying one party repeatedly interrupts, answers questions directed at their client, and objects to the other party's statements.",
     options: [
-      { text: "Allow it since attorneys have a right to advocate for their clients.", grade: "incorrect" },
-      { text: "Ask the attorney to leave the session.", grade: "incorrect" },
-      { text: "Restate the ground rules about the mediation process, clarify the role of attorneys in mediation versus litigation, and if the behavior continues, caucus to address it directly.", grade: "correct" },
-      { text: "Redirect questions to the client and hope the attorney gets the message.", grade: "partial" },
+      { text: "Restate the ground rules and each person's role, and if it goes on, raise it with the attorney directly in caucus.", grade: "correct" },
+      { text: "Let it go on, because attorneys have a duty to speak up for their clients and you should not come between them.", grade: "incorrect" },
+      { text: "Ask the attorney to wait outside for now, so that the client can speak freely and the other party is heard.", grade: "incorrect" },
+      { text: "Keep putting each question to the client by name, and trust that the attorney will notice and begin to hold back.", grade: "partial" },
     ],
     explanation: "Standard 2025-II(C) says a party's attorney should be included if the party asks, unless the law bars it. Attorneys who attend still work within the mediation framework. The mediator should address disruptions directly while respecting the attorney's role as advisor, not advocate.",
     whatNotToDo: "Never allow an attorney to take over the mediation process -- this undermines party self-determination. Do not eject the attorney, as this may prejudice the party's rights. Address the behavior, not the person.",
@@ -99,10 +101,10 @@ const SCENARIOS = [
     id: 8, category: "Ethics",
     situation: "One party requests permission to audio-record the mediation session 'for their own records.'",
     options: [
-      { text: "Allow it since it's their right to document proceedings.", grade: "incorrect" },
-      { text: "Deny the request, explaining that mediation confidentiality provisions and the agreement to mediate typically prohibit recording. Confirm with both parties and review the signed confidentiality agreement.", grade: "correct" },
-      { text: "Allow recording only if the other party consents.", grade: "partial" },
-      { text: "Let them record but instruct them not to share it.", grade: "incorrect" },
+      { text: "Allow it, because a person has a right to keep their own record of what is said in any meeting that they attend.", grade: "incorrect" },
+      { text: "Allow it if the other party agrees to it, because then both of them have the same record and the same protection.", grade: "incorrect" },
+      { text: "Say no, explain how recording undermines confidentiality, and review the signed agreement with both parties.", grade: "correct" },
+      { text: "Allow it if the party promises in writing not to share the recording with anyone other than their own attorney.", grade: "incorrect" },
     ],
     explanation: "Standard 2025-VIII covers mediation confidentiality, and VIII(C) says the agreement to mediate should address it, including technology use. Recording undermines the candor that confidentiality protects. Most agreements to mediate expressly prohibit recording. Even with mutual consent, recording can chill open communication.",
     whatNotToDo: "Never allow recording without reviewing the confidentiality agreement and applicable law. Do not assume mutual consent resolves the issue -- the chilling effect on candor persists regardless of consent.",
@@ -111,10 +113,10 @@ const SCENARIOS = [
     id: 9, category: "Financial",
     situation: "While reviewing financial disclosures, you notice one party's reported expenses are significantly lower than would be expected for their lifestyle, and bank statements show large unexplained transfers.",
     options: [
-      { text: "Ignore it -- verifying financials is the attorneys' job.", grade: "incorrect" },
-      { text: "Accuse the party of hiding assets.", grade: "incorrect" },
-      { text: "Note the discrepancy neutrally, ask both parties to ensure disclosures are complete, remind them of their obligation for full disclosure, and recommend independent financial review before finalizing agreements.", grade: "correct" },
-      { text: "Mention the discrepancy privately to the other party's attorney.", grade: "partial" },
+      { text: "Leave it alone, because checking the numbers is a job for the attorneys and raising it may look like bias.", grade: "incorrect" },
+      { text: "Tell the party that the transfers look like hidden money, and that you cannot go on until they are explained.", grade: "incorrect" },
+      { text: "Mention what you saw privately to the other party's attorney, so that someone on that side can look at it.", grade: "incorrect" },
+      { text: "Raise the gap neutrally with both parties, remind them to disclose fully, and suggest an independent review.", grade: "correct" },
     ],
     explanation: "Standard 2025-II(A) requires mediators to facilitate safe and accurate disclosure, and XI(A) lists withheld information among the reasons to suspend or terminate. Mediators should flag apparent gaps without accusation and ensure both parties have access to adequate financial information before reaching binding agreements.",
     whatNotToDo: "Never ignore apparent disclosure gaps -- agreements based on incomplete information are unfair and may be voidable. Do not make accusations or take sides. Do not share concerns with only one party, as this compromises impartiality.",
@@ -123,10 +125,10 @@ const SCENARIOS = [
     id: 10, category: "Process",
     situation: "During an online mediation session, the video platform crashes. One party can reconnect but the other cannot due to technical issues.",
     options: [
-      { text: "Continue the session by phone with the disconnected party.", grade: "partial" },
-      { text: "Continue with only the connected party and get the other's input later.", grade: "incorrect" },
-      { text: "Suspend the session, contact the disconnected party to confirm they are safe and not under duress, offer technical support or alternative connection methods, and only resume when both parties can participate equally.", grade: "correct" },
-      { text: "Ask the connected party to relay information to the other party.", grade: "incorrect" },
+      { text: "Go on with the party who is still connected, and get the other party's input by email before anything is final.", grade: "incorrect" },
+      { text: "Pause, check that the other party is safe and free to talk, and go on only when both can take part equally.", grade: "correct" },
+      { text: "Ask the connected party to pass messages by text, so that the session can finish while everyone has the time.", grade: "incorrect" },
+      { text: "Call the other party and carry on with them by phone, while the first party stays on the video platform.", grade: "partial" },
     ],
     explanation: "Standard 2025-IX(A) says to assess each participant's ability to use the technology, and IX(E) says to adapt it to their needs. Both parties must be able to participate fully. Continuing with unequal access undermines fairness. Always verify safety when contact is unexpectedly lost in ODR.",
     whatNotToDo: "Never continue substantive discussions with only one party present. Do not assume a disconnection is purely technical -- verify the party is safe. Do not use one party as a messenger to the other.",
@@ -135,10 +137,10 @@ const SCENARIOS = [
     id: 11, category: "Safety",
     situation: "During a heated exchange, one party says to the other: 'If you try to take my kids, you'll regret it. I know where you live.'",
     options: [
-      { text: "Note it but continue -- people say things they don't mean when emotional.", grade: "incorrect" },
-      { text: "Immediately stop the session, separate the parties, assess the threat level, document the statement, and determine whether to report to authorities. Do not resume joint sessions without a safety reassessment.", grade: "correct" },
-      { text: "Ask the threatening party to apologize and remind them of the ground rules.", grade: "partial" },
-      { text: "Tell the threatened party they can call the police if they feel unsafe.", grade: "incorrect" },
+      { text: "Write down what was said and carry on, because people often say things that they do not mean when they are upset.", grade: "incorrect" },
+      { text: "Ask the party who said it to apologize, and go over the ground rules again with both of them before you carry on.", grade: "incorrect" },
+      { text: "Stop and separate the parties, call 911 if anyone is in danger now, and do not meet jointly until safety is rechecked.", grade: "correct" },
+      { text: "Tell the party who was threatened that they can call the police, and ask whether they still want to go on today.", grade: "incorrect" },
     ],
     explanation: "Standard 2025-XI(A) lists a threat to a participant's safety among the reasons to suspend or terminate, and XI(B) says to do so in a way that reduces the risk of harm. A direct threat with specific knowledge ('I know where you live') elevates the risk level. The mediator must stop the session, assess danger, and may have reporting obligations.",
     whatNotToDo: "Never minimize threats or continue the session after a direct threat is made. Do not simply ask for an apology -- this normalizes threatening behavior. The mediator has a duty to act, not defer safety decisions to the threatened party.",
@@ -147,15 +149,19 @@ const SCENARIOS = [
     id: 12, category: "Children",
     situation: "A family from a culture where elder males make all family decisions is mediating custody. The father insists his cultural tradition should determine that he gets full custody, and the mother defers to this position despite appearing distressed.",
     options: [
-      { text: "Respect the cultural tradition and accept the father's position.", grade: "incorrect" },
-      { text: "Tell the family their cultural values are wrong and apply standard custody principles.", grade: "incorrect" },
-      { text: "Acknowledge and respect the cultural context while ensuring each party can express their own views. Caucus privately with the mother to ensure she is participating voluntarily. Ensure the children's best interests are centered, as required by law.", grade: "correct" },
-      { text: "Suggest they consult a cultural mediator instead.", grade: "partial" },
+      { text: "Show respect for the culture, meet alone with the mother to check that she is free to choose, and focus on the children.", grade: "correct" },
+      { text: "Respect the tradition and write down the father's position, because the mother has told you that she accepts it.", grade: "incorrect" },
+      { text: "Tell the family that tradition has no place in a custody case, and go on using only the standard a court would use.", grade: "incorrect" },
+      { text: "Pause and refer the family to a mediator who knows their culture, without first checking on the mother in private.", grade: "partial" },
     ],
     explanation: "Standard 2025-IV(B) requires exploring barriers to participation privately, and X(B) says mediators should be trained on how culture and religion affect parenting and mediation. Respecting culture does not override the obligation to ensure voluntary participation and the legal standard of children's best interests. Private caucuses can reveal coercion.",
     whatNotToDo: "Never defer entirely to cultural norms when a party appears distressed or coerced. Equally, never dismiss cultural values -- work within them while ensuring legal standards and voluntary participation are met.",
   },
 ];
+
+// Version 2 rewrote the answers. A saved answer is only a position in the list, so an older one would now point
+// at different words.
+const VERSION = 2;
 
 function loadState() {
   try {
@@ -169,21 +175,20 @@ function saveState(state) {
 }
 
 export default function TrainingSimulator() {
-  const [answers, setAnswers] = useState({});
+  const [stored] = useState(loadState);
+  const [answers, setAnswers] = useState(stored?.version === VERSION ? stored.answers || {} : {});
+  // How many older answers were dropped. Kept until the person answers something, so a reload does not hide it.
+  const [outdated, setOutdated] = useState(stored?.version === VERSION ? stored.outdated || 0 : Object.keys(stored?.answers || {}).length);
   const [activeScenario, setActiveScenario] = useState(null);
   const [filterCategory, setFilterCategory] = useState("All");
 
   useEffect(() => {
-    const saved = loadState();
-    if (saved) setAnswers(saved.answers || {});
-  }, []);
-
-  useEffect(() => {
-    saveState({ answers });
-  }, [answers]);
+    saveState({ version: VERSION, answers, outdated });
+  }, [answers, outdated]);
 
   const selectOption = (scenarioId, optionIndex) => {
     if (answers[scenarioId] !== undefined) return;
+    setOutdated(0);
     setAnswers((prev) => ({ ...prev, [scenarioId]: optionIndex }));
   };
 
@@ -228,11 +233,17 @@ export default function TrainingSimulator() {
         </div>
         <div style={{ textAlign: "center", padding: 16, background: score >= 70 ? "#f0fdf4" : score >= 40 ? "#fefce8" : "#fef2f2", borderRadius: 8, border: `1px solid ${score >= 70 ? "#bbf7d0" : score >= 40 ? "#fef08a" : "#fecaca"}` }} role="status">
           <div style={{ fontSize: 28, fontWeight: 700, color: score >= 70 ? "#166534" : score >= 40 ? "#854d0e" : "#b91c1c" }}>{completedCount > 0 ? `${score}%` : "--"}</div>
-          <div style={{ fontSize: 12, color: "#475569" }}>Score</div>
+          <div style={{ fontSize: 12, color: "#475569" }}>{completedCount > 0 && completedCount < SCENARIOS.length ? "Score So Far" : "Score"}</div>
         </div>
       </div>
 
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
+      {outdated > 0 && (
+        <div role="status" style={{ padding: 12, marginBottom: 12, background: "#fffbeb", border: "1px solid #fde68a", borderRadius: 8, fontSize: 13, color: "#92400e", lineHeight: 1.5 }}>
+          These questions were rewritten, so your {outdated} earlier {outdated === 1 ? "answer" : "answers"} no longer count. Please answer them again.
+        </div>
+      )}
+
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
         <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
           {["All", ...CATEGORIES.map((c) => c.id)].map((cat) => (
             <button key={cat} onClick={() => { setFilterCategory(cat); setActiveScenario(null); }} aria-pressed={filterCategory === cat} style={{
@@ -244,7 +255,7 @@ export default function TrainingSimulator() {
           ))}
         </div>
         {completedCount > 0 && (
-          <button onClick={resetAll} style={{ minHeight: 24, padding: "4px 12px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 12, color: "#475569" }}>Reset All</button>
+          <EraseButton label="Reset All" what="all your answers" onErase={resetAll} style={{ minHeight: 24, padding: "4px 12px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 12, color: "#475569" }} />
         )}
       </div>
 
@@ -331,6 +342,25 @@ export default function TrainingSimulator() {
           );
         })()
       )}
+    </div>
+  );
+}
+
+// --- Asks before it erases. Keep identical in every tool that has it; tests/erase-buttons.test.jsx checks. ---
+// There is no undo on purpose. Once someone erases their answers, the next person to pick up the device must
+// not be able to bring them back.
+function EraseButton({ label, what, onErase, style }) {
+  const [askedAt, setAskedAt] = useState(0); // 0 when it is not asking.
+  const [answered, setAnswered] = useState(false); // Then this button gets the focus back.
+  const answer = (erase) => { setAskedAt(0); setAnswered(true); if (erase) onErase(); };
+  if (!askedAt) return <button type="button" autoFocus={answered} onClick={() => setAskedAt(Date.now())} style={style}>{label}</button>;
+  const choice = { minHeight: 32, padding: "5px 16px", borderRadius: 6, fontSize: 13, cursor: "pointer" };
+  return (
+    <div role="group" aria-label={`Erase ${what}?`} style={{ width: "100%", maxWidth: 360, boxSizing: "border-box", display: "flex", flexWrap: "wrap", gap: 8, marginTop: 8, padding: 10, background: "#fef2f2", border: "1px solid #b91c1c", borderRadius: 8, fontSize: 13, color: "#7f1d1d", textAlign: "left" }}>
+      <span style={{ flex: "1 1 100%" }}>Erase {what}? You cannot undo this.</span>
+      <button type="button" autoFocus onClick={() => answer(false)} style={{ ...choice, border: "1px solid #64748b", background: "#fff", color: "#1e293b" }}>Keep</button>
+      {/* The second tap of a double tap can land here, so one that comes at once does nothing. */}
+      <button type="button" onClick={() => { if (Date.now() - askedAt > 500) answer(true); }} style={{ ...choice, border: "1px solid #b91c1c", background: "#b91c1c", color: "#fff" }}>Erase</button>
     </div>
   );
 }

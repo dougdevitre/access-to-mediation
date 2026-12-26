@@ -88,13 +88,15 @@ Who to call: **911** in an emergency, the National Domestic Violence Hotline at 
 6. Write your questions for the mediator.
 7. Press **Download** on the **Summary** page to save a copy.
 
-This summary is for you. It lists what you marked **Flexible**, so think before you show it to the other person.
+This summary is for you. It lists what you marked **Flexible** and your notes about your children, so think before you show it to the other person. Tell the mediator about any safety concern in private.
 
 ### 2. List your money: [Financial Disclosure](https://mediation.dougdevitre.org/#financial-disclosure)
 
 Fill in **Monthly Income**, **Monthly Expenses**, **Assets** and **Debts**. Then open **Summary** and press **Download**.
 
 - Use real numbers from pay stubs, bills and statements.
+- Enter income for one month, **before taxes**. Then enter your taxes at the top of **Monthly Expenses**, or 0 if you pay none. It does not show what you have left each month until you do.
+- Type one number in each box, like 1200. A box marked **Not counted** is left out of every total until you fix it.
 - Leave out account numbers and Social Security numbers.
 - This is a worksheet. It does not replace a financial form your court requires.
 
@@ -105,6 +107,8 @@ Pick a start date and a schedule type, such as **Alternating Weeks** or **2-2-3 
 ### 4. Estimate the cost: [Cost Estimator](https://mediation.dougdevitre.org/#cost-estimator)
 
 Ask the mediator for the hourly rate and session length, then type them in. Check your issues to see a range. It is a rough guess, not a quote.
+
+If you say there has been abuse, it shows you where to get help. That answer does not change the price. It is not saved, and it is not in the download.
 
 ### 5. Look at child support: [Child Support Calc](https://mediation.dougdevitre.org/#child-support-calc)
 

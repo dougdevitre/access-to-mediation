@@ -61,6 +61,12 @@ export const CLAUSES = [
 
 const CATEGORIES = [...new Set(CLAUSES.map((c) => c.cat))];
 
+/** Today on this device's own clock. toISOString() uses UTC, where a US evening is already tomorrow. */
+function localDay() {
+  const d = new Date();
+  return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+}
+
 function loadFromStorage() {
   try { const d = localStorage.getItem(STORAGE_KEY); return d ? JSON.parse(d) : null; } catch { return null; }
 }
@@ -80,18 +86,22 @@ export default function ClauseLibrary() {
   const [filterCat, setFilterCat] = useState("all");
   const [expanded, setExpanded] = useState(null);
   const [saved, setSaved] = useState(new Set(stored?.saved || []));
-  const [copied, setCopied] = useState(null);
+  const [copyNote, setCopyNote] = useState("");
   const [showSaved, setShowSaved] = useState(false);
 
   useEffect(() => { saveToStorage({ saved: [...saved] }); }, [saved]);
 
   const toggleSaved = (id) => { const n = new Set(saved); n.has(id) ? n.delete(id) : n.add(id); setSaved(n); };
-  const toggleExpand = (id) => setExpanded(expanded === id ? null : id);
+  const toggleExpand = (id) => { setExpanded(expanded === id ? null : id); setCopyNote(""); };
 
-  const copyClause = (id, text) => {
-    navigator.clipboard.writeText(text);
-    setCopied(id);
-    setTimeout(() => setCopied(null), 2000);
+  // A browser can refuse to copy, or have no clipboard at all, as inside some apps.
+  const copyClause = async (text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopyNote("Copied.");
+    } catch {
+      setCopyNote("The copy did not work. Select the text above and copy it yourself.");
+    }
   };
 
   const filtered = CLAUSES.filter((c) => {
@@ -114,7 +124,7 @@ export default function ClauseLibrary() {
       lines.push("", "### " + c.title, c.desc, "", c.text);
     });
     lines.push("", "", "NOTE: These clauses are templates with [BLANKS] for customization.", "Have all agreement language reviewed by independent legal counsel.");
-    downloadFile(lines.join("\n"), "clause-collection-" + new Date().toISOString().slice(0, 10) + ".txt");
+    downloadFile(lines.join("\n"), "clause-collection-" + localDay() + ".txt");
   };
 
   return (
@@ -176,8 +186,8 @@ export default function ClauseLibrary() {
             <div style={{ padding: "0 14px 12px" }}>
               <div style={{ padding: 12, background: "#f8fafc", borderRadius: 6, fontSize: 13, color: "#334155", lineHeight: 1.6, marginBottom: 8, border: "1px solid #e2e8f0", whiteSpace: "pre-wrap" }}>{c.text}</div>
               <div style={{ display: "flex", gap: 6 }}>
-                <button onClick={() => copyClause(c.id, c.text)} style={{ minHeight: 24, padding: "4px 12px", borderRadius: 4, border: "none", background: "#2563eb", color: "#fff", cursor: "pointer", fontSize: 12 }}>
-                  {copied === c.id ? "Copied" : "Copy"}
+                <button onClick={() => copyClause(c.text)} style={{ minHeight: 24, padding: "4px 12px", borderRadius: 4, border: "none", background: "#2563eb", color: "#fff", cursor: "pointer", fontSize: 12 }}>
+                  Copy
                 </button>
                 <button onClick={() => toggleSaved(c.id)} style={{
                   minHeight: 24, padding: "4px 12px", borderRadius: 4, fontSize: 12, cursor: "pointer",
@@ -186,6 +196,7 @@ export default function ClauseLibrary() {
                   color: saved.has(c.id) ? "#92400e" : "#475569",
                 }}>{saved.has(c.id) ? "Remove from My Clauses" : "Save to My Clauses"}</button>
               </div>
+              <div role="status" style={{ marginTop: 6, fontSize: 13, color: "#334155" }}>{copyNote}</div>
             </div>
           )}
         </div>
