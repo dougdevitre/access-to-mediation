@@ -14,9 +14,10 @@ const SECTIONS = [
   { id: "general", label: "General Provisions", required: true },
 ];
 
-const PARENTING_OPTIONS = [
+export const PARENTING_OPTIONS = [
   { id: "schedule_alt", label: "Alternating Weeks", text: "The children shall reside with {parentA} during odd-numbered weeks and with {parentB} during even-numbered weeks, with transitions on {transitionDay} at {transitionTime}." },
-  { id: "schedule_223", label: "2-2-3 Rotation", text: "The children shall reside with {parentA} on Monday and Tuesday, with {parentB} on Wednesday and Thursday, and alternate weekends (Friday through Sunday) between parents." },
+  { id: "schedule_223", label: "2-2-3 Rotation", text: "Beginning Monday, {rotationStart}, the children shall follow a two-week rotation. In the first week, the children shall reside with {parentA} on Monday and Tuesday, with {parentB} on Wednesday and Thursday, and with {parentA} from Friday through Sunday. In the second week, the parents shall switch: the children shall reside with {parentB} on Monday and Tuesday, with {parentA} on Wednesday and Thursday, and with {parentB} from Friday through Sunday. The rotation shall then repeat." },
+  { id: "schedule_2255", label: "2-2-5-5 Rotation", text: "The children shall reside with {parentA} on Monday and Tuesday, with {parentB} on Wednesday and Thursday, and shall alternate weekends (Friday through Sunday) between parents, beginning with {firstWeekendParent} on {firstWeekendDate}." },
   { id: "schedule_primary", label: "Primary Residence with Visitation", text: "The children shall primarily reside with {parentA}. {parentB} shall have parenting time every other weekend from Friday at {transitionTime} to Sunday at {transitionTime}, and one midweek overnight on {midweekDay}." },
   { id: "holiday_alternate", label: "Alternating Holidays", text: "In even-numbered years, {parentA} shall have the children for Thanksgiving, Christmas Eve, and Spring Break. {parentB} shall have them for Christmas Day, New Year's, and Winter Break. In odd-numbered years, the assignments shall reverse." },
   { id: "decision_joint", label: "Joint Decision-Making", text: "The parties shall share joint legal custody and make major decisions together regarding the children's education, non-emergency healthcare, mental health treatment, religious upbringing, and extracurricular activities." },
