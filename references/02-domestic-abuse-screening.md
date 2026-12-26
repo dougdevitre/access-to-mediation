@@ -119,6 +119,21 @@ When mediation proceeds with identified domestic abuse concerns, consider:
 
 ---
 
+## When the Facts Are Disputed
+
+One person may say an accusation is false, or that a protection order is being misused. The mediator does not decide who is telling the truth.
+
+- **Screen both people separately, in the same way.** A denial does not lower the risk.
+- **Read any protection order first.** If it does not clearly allow mediation, stop until a lawyer or the court says how.
+- **Never mediate whether abuse happened,** or whether an order, charge or report will be dropped.
+- **Treat an offer to drop a case, or a threat to file one, as pressure.** Stop, and meet with each person alone.
+- **Write down what each person said.** Do not use labels such as liar, abuser, victim or alienator.
+- **Do not assume either way.** A denied or dropped request is not proof of a lie, and false reports do happen.
+
+→ See decision guide H in `docs/guides/risks-and-decisions.md` for the questions to ask in order, words to use and sources.
+
+---
+
 ## Ongoing Monitoring
 
 Screening does not end at intake. Monitor for new indicators throughout mediation:

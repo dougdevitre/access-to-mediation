@@ -129,6 +129,7 @@ Based on the mediator's current task, read the relevant reference file(s):
 | Task | Reference File |
 |---|---|
 | "What do I do when..." scenarios | `scenarios/scenario-library.md` |
+| One person says an accusation is false, or a protection order is being misused | `docs/guides/risks-and-decisions.md` (decision guide H) for mediators, `docs/guides/for-parties.md` for parties |
 
 ### Templates (ready-to-use documents)
 | Template | Markdown | Word |

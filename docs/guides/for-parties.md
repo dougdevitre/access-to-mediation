@@ -13,6 +13,8 @@ Read this part before you type anything.
 
 **Tell the mediator in private.** You do not have to say it in front of the other person. Ask to talk alone before any joint session. You can ask about separate rooms, separate arrival times, a support person, or whether mediation is right for you at all. If a court ordered mediation, ask a lawyer or a domestic violence advocate about your choices.
 
+**Is there a protection order, or an accusation?** Read [Protection orders and accusations](#protection-orders-and-accusations) before you go on.
+
 **Could the other person see this phone or computer?** Use a different device if you can. What you type is saved in the browser, and anyone who uses that browser can see it.
 
 **Need to leave the page fast?** Press **Quick exit** at the top of the page, or press the **Shift** key 3 times. It opens a weather website and deletes what you typed. It does not erase your browser history. The page's **Safety help** link explains how to do that.
@@ -74,11 +76,11 @@ Who to call: **911** in an emergency, the National Domestic Violence Hotline at 
 | [5. Before you sign](https://mediation.dougdevitre.org/#step-5) | Nine questions for any offer, and what your answers mean |
 | [6. After mediation](https://mediation.dougdevitre.org/#step-6) | How to keep track, and what to do if you did not agree |
 
-**To go back to a step,** press **Menu** at the top. It lists the six steps, **Words to know** and the tools, and it shows where you are. On a wide screen, the menu stays open on the left.
+**To go back to a step,** press **Menu** at the top. It lists the six steps, **Protection orders and accusations**, **Words to know** and the tools. It shows where you are. On a wide screen, the menu stays open on the left.
 
 **To go back from a tool,** press the **Back to** link above it. Your browser's own Back button leaves the site.
 
-**To keep a page on paper,** press **Print this page** at the end of steps 2 to 6. Step 1 has no print button, because it may not be safe to have that page on paper.
+**To keep a page on paper,** press **Print this page** at the end of steps 2 to 6. Step 1 and the page about protection orders have no print button, because it may not be safe to have them on paper.
 
 **You do not have to finish in one sitting.** What you type in the tools stays in the same browser on the same device. It does not move to another phone or computer. The step pages save nothing.
 
@@ -192,6 +194,40 @@ Use this page for each big offer. Mark **Yes**, **Not sure** or **No**.
 - "I would like to talk with you alone."
 - "Please write that down so my lawyer can read it."
 - "I could agree to that if we also change this part."
+
+## Protection orders and accusations
+
+This part is for both people: the one who needs protection, and the one who is accused. The site has [a longer page](https://mediation.dougdevitre.org/#court-help).
+
+A protection order is a court order to keep someone safe. Your state may call it a restraining order, an order of protection or an injunction. **A judge decides if an accusation is true.** A mediator does not, and cannot change an order.
+
+| If this is you | Do this | Do not |
+|:---------------|:--------|:-------|
+| **There is an order** | Read every line and follow it, even if you think it is wrong. Ask a lawyer or the court if you may mediate. Tell the mediator before you meet. | Do not contact the other person, even through your children, unless the order allows it. This is true even if they contact you first. |
+| **You need protection** | Ask for help, even if you never called the police. What you tell the judge is evidence. Call **1-800-799-7233** for a free advocate. | Do not feel that you must prove it to the mediator. |
+| **You are accused of something you did not do** | Get legal help right away. Go to the hearing. Save messages, call records, photos and the names of people who saw what happened. | Do not delete anything, argue about it online or file a claim just to get even. |
+| **Someone uses the court to scare or control you** | Write down each case, date, cost and threat. Show a lawyer. Tell the mediator in private. | Do not sign because of a threat, or a promise to drop a case. |
+
+**It may be misuse** when someone:
+
+- asks for an order to gain the home, money or time with children, not to be safe
+- files against you because you asked for help first
+- files again and again, so you miss work or run out of money
+- says they will call the police or child services unless you agree
+
+These signs are not proof. A person in danger may need the home or the children with them to be safe.
+
+**What a judge's answer means:**
+
+- A first, temporary order is not the final word. A judge can make one before hearing from both people.
+- "Denied" or "dropped" does not mean someone lied. There may not be enough proof, or the person may be too afraid to go on.
+- Lying on purpose in court papers can be a crime. Only a court can decide that someone did.
+
+**Is there a criminal case too?** Talk to a lawyer before you write or say anything about it, even in mediation.
+
+**Two state examples.** In Missouri, the hearing is within 15 days after the request is filed, unless the judge allows more time ([RSMo 455.040](https://revisor.mo.gov/main/OneSection.aspx?section=455.040)). In California, a judge can make the person who asked pay the other side's legal fees ([Family Code 6344](https://california.public.law/codes/family_code_section_6344)). The other side must win, and show that the request was frivolous or meant only to abuse, intimidate or delay. Ask a lawyer about your state.
+
+**Keep your children out of it.** Do not ask them to pick a side, tell them what to say or send messages through them.
 
 ## After you agree
 
