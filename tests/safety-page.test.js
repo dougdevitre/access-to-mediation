@@ -1,9 +1,10 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { EXIT_URL, SHIFT_WINDOW_MS, init } from "../safety/safety.js";
+import { insertPages } from "../scripts/pages.mjs";
 
 /*
- * These tests load the real index.html into jsdom, a browser-like page, and
+ * These tests load the real index.html, with its pages, into jsdom, a browser-like page, and
  * run the safety script on it: the danger-first question, the safety help and
  * Quick exit.
  *
@@ -22,7 +23,7 @@ try {
   if (listed) throw error;
 }
 
-const HTML = read("index.html");
+const HTML = insertPages(read("index.html"));
 
 /** Open the page and start the safety script on it. Nothing here can reach a real website. */
 function open({ html = HTML, saved = {} } = {}) {
@@ -69,7 +70,7 @@ function open({ html = HTML, saved = {} } = {}) {
     key,
     pressShift,
     savedKeys,
-    root: one("#root"),
+    app: one("#app"),
     panel: one("[data-safety-panel]"),
     help: one("[data-help-now]"),
     history: one("[data-clear-history]"),
@@ -88,9 +89,12 @@ describe.skipIf(!JSDOM)("the tools page, with JavaScript on", () => {
       const page = open();
       expect(page.panel.hidden).toBe(false);
       expect(page.one("#at-gate-title").textContent).toContain("Is anyone in danger right now?");
-      expect(page.root.hidden).toBe(true);
+      expect(page.app.hidden).toBe(true);
       // A class backs up the attribute, in case the app's own styles set "display" on its root.
-      expect(page.root.classList.contains("at-hidden")).toBe(true);
+      expect(page.app.classList.contains("at-hidden")).toBe(true);
+      // The pages and the tools are both inside it, so neither shows before the answer.
+      expect(page.app.querySelector("#root")).not.toBeNull();
+      expect(page.app.querySelectorAll("[data-page]").length).toBe(8);
       // Help and the history steps are folded away, one tap from the question.
       expect(page.help.hidden).toBe(true);
       expect(page.history.hidden).toBe(true);
@@ -107,7 +111,7 @@ describe.skipIf(!JSDOM)("the tools page, with JavaScript on", () => {
       expect(page.help.textContent).toContain("1-800-799-7233");
       expect(page.document.activeElement).toBe(page.help.querySelector("h2"));
       // The tools stay hidden until the person chooses to go on.
-      expect(page.root.hidden).toBe(true);
+      expect(page.app.hidden).toBe(true);
       // No "#help-now" is added to the address, so the Back button has nothing extra to return to.
       expect(page.dom.window.location.hash).toBe("");
     });
@@ -118,9 +122,9 @@ describe.skipIf(!JSDOM)("the tools page, with JavaScript on", () => {
       expect(event.defaultPrevented).toBe(true);
       expect(page.panel.hidden).toBe(true);
       expect(page.panel.classList.contains("at-hidden")).toBe(true);
-      expect(page.root.hidden).toBe(false);
-      expect(page.root.classList.contains("at-hidden")).toBe(false);
-      expect(page.document.activeElement).toBe(page.root);
+      expect(page.app.hidden).toBe(false);
+      expect(page.app.classList.contains("at-hidden")).toBe(false);
+      expect(page.document.activeElement).toBe(page.app);
       expect(page.win.scrollTo).toHaveBeenCalledWith(0, 0);
       // 911 and 988 stay at the top of every screen.
       expect(page.one(".at-crisis-line").hidden).toBe(false);
@@ -132,7 +136,7 @@ describe.skipIf(!JSDOM)("the tools page, with JavaScript on", () => {
       page.click("[data-gate-yes]");
       page.click(page.help.querySelector("[data-gate-no]"));
       expect(page.panel.hidden).toBe(true);
-      expect(page.root.hidden).toBe(false);
+      expect(page.app.hidden).toBe(false);
     });
 
     it("asks again every time the page is opened, and keeps no record of the answer", () => {
@@ -142,7 +146,7 @@ describe.skipIf(!JSDOM)("the tools page, with JavaScript on", () => {
       expect(first.dom.window.sessionStorage.length).toBe(0);
       expect(first.document.cookie).toBe("");
       const second = open();
-      expect(second.root.hidden).toBe(true);
+      expect(second.app.hidden).toBe(true);
     });
   });
 
@@ -160,7 +164,7 @@ describe.skipIf(!JSDOM)("the tools page, with JavaScript on", () => {
       const event = page.click("[data-skip-main]");
       expect(event.defaultPrevented).toBe(true);
       expect(page.document.activeElement).toBe(page.one("#at-gate-title"));
-      expect(page.root.hidden).toBe(true);
+      expect(page.app.hidden).toBe(true);
       expect(page.dom.window.location.hash).toBe("");
     });
 
@@ -169,7 +173,7 @@ describe.skipIf(!JSDOM)("the tools page, with JavaScript on", () => {
       page.click("[data-gate-no]");
       page.one(".at-exit-button").focus();
       page.click("[data-skip-main]");
-      expect(page.document.activeElement).toBe(page.root);
+      expect(page.document.activeElement).toBe(page.app);
       expect(page.replace).not.toHaveBeenCalled();
     });
 
@@ -200,11 +204,11 @@ describe.skipIf(!JSDOM)("the tools page, with JavaScript on", () => {
       expect(page.panel.hidden).toBe(false);
       expect(page.help.hidden).toBe(false);
       // The tools stay on the page underneath, with what the person typed.
-      expect(page.root.hidden).toBe(false);
+      expect(page.app.hidden).toBe(false);
 
       page.click("[data-open-safety]");
       expect(page.panel.hidden).toBe(true);
-      expect(page.root.hidden).toBe(false);
+      expect(page.app.hidden).toBe(false);
     });
 
     it("puts the person back where they were when it closes", () => {
@@ -227,7 +231,7 @@ describe.skipIf(!JSDOM)("the tools page, with JavaScript on", () => {
       page.click("[data-open-safety]");
       page.click(page.help.querySelector("[data-gate-no]"));
       expect(page.win.scrollTo).toHaveBeenLastCalledWith(0, 300);
-      expect(page.root.contains(page.document.activeElement)).toBe(true);
+      expect(page.app.contains(page.document.activeElement)).toBe(true);
     });
 
     it("starts from the top again the next time the help is opened at the top", () => {
@@ -247,7 +251,7 @@ describe.skipIf(!JSDOM)("the tools page, with JavaScript on", () => {
       page.click("[data-open-safety]");
       page.click("[data-open-safety]");
       expect(page.help.hidden).toBe(false);
-      expect(page.root.hidden).toBe(true);
+      expect(page.app.hidden).toBe(true);
     });
   });
 
@@ -272,7 +276,7 @@ describe.skipIf(!JSDOM)("the tools page, with JavaScript on", () => {
 
     it("works before the question is answered", () => {
       const page = open({ saved });
-      expect(page.root.hidden).toBe(true);
+      expect(page.app.hidden).toBe(true);
       page.click(".at-exit-button");
       expect(page.replace).toHaveBeenCalledWith(EXIT_URL);
     });
@@ -362,7 +366,7 @@ describe.skipIf(!JSDOM)("the tools page, with JavaScript on", () => {
       expect(page.panel.hidden).toBe(false);
       expect(page.help.hidden).toBe(false);
       expect(page.history.hidden).toBe(false);
-      expect(page.root.hidden).toBe(false);
+      expect(page.app.hidden).toBe(false);
       expect(page.document.documentElement.classList.contains("at-js")).toBe(false);
       expect(page.document.querySelectorAll(".at-hidden")).toHaveLength(0);
 
@@ -376,8 +380,8 @@ describe.skipIf(!JSDOM)("the tools page, with JavaScript on", () => {
     });
 
     it("does nothing on a page that has no safety bar", () => {
-      const page = open({ html: "<!doctype html><html lang=\"en\"><body><div id=\"root\"></div></body></html>" });
-      expect(page.root.hidden).toBe(false);
+      const page = open({ html: "<!doctype html><html lang=\"en\"><body><div id=\"app\"></div></body></html>" });
+      expect(page.app.hidden).toBe(false);
       page.pressShift();
       page.pressShift();
       page.pressShift();

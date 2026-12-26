@@ -1,0 +1,724 @@
+/*
+ * Access to Mediation: the bar at the top, the menu and the pages in pages/.
+ * The safety parts are in safety/safety.css. Each tool carries its own styles.
+ * Every class starts with "am-".
+ */
+
+:root {
+  --am-ink: #1a1a1a;
+  --am-soft: #475569;
+  --am-line: #cbd5e1;
+  --am-link: #1d4ed8;
+  /* A place that is not one of the six steps. */
+  --am-step: #1a1a1a;
+  --am-tint: #f1f5f9;
+  --am-shade: #cbd5e1;
+  /* src/menu.jsx keeps these right as the window and the text size change. */
+  --am-exit-height: 61px;
+  --am-bar-height: 62px;
+  --am-menu-top: 123px;
+}
+
+/* The six colors of the Access To bar, one for each step. White words on each are 4.5 to 1 or better. */
+.am-s1 { --am-step: #2d5a7b; --am-tint: #e6ebef; --am-shade: #c4d1da; }
+.am-s2 { --am-step: #5b7a3a; --am-tint: #ebefe7; --am-shade: #d1dac8; }
+.am-s3 { --am-step: #8b5e3c; --am-tint: #f1ece8; --am-shade: #dfd2c8; }
+.am-s4 { --am-step: #6b4c8a; --am-tint: #edeaf1; --am-shade: #d6cdde; }
+.am-s5 { --am-step: #3a7a7a; --am-tint: #e7efef; --am-shade: #c8dada; }
+.am-s6 { --am-step: #b85c38; --am-tint: #f6ebe7; --am-shade: #ebd1c7; }
+
+body {
+  margin: 0;
+}
+
+/* React's own box takes no room, so the bar can stick to the top of the whole site and not only of the tools. */
+#root {
+  display: contents;
+}
+
+/* Two bars stay at the top. Keep what the browser scrolls to from landing underneath them. */
+#app :is(a, button, input, select, textarea, summary, [tabindex], :target) {
+  scroll-margin-top: calc(var(--am-exit-height) + var(--am-bar-height) + 12px);
+}
+
+.am-top :is(a, button),
+.am-menu :is(a, button) {
+  scroll-margin-top: 0;
+}
+
+.am-icon {
+  flex: none;
+  width: 1.5em;
+  height: 1.5em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.am-top a:focus-visible,
+.am-top button:focus-visible,
+.am-menu a:focus-visible,
+.am-menu button:focus-visible,
+.am-back button:focus-visible,
+.am-page :is(a, button):focus-visible {
+  outline: 3px solid var(--am-link);
+  outline-offset: 2px;
+}
+
+/* --- The bar at the top --- */
+
+.am-top {
+  position: sticky;
+  top: var(--am-exit-height);
+  z-index: 800;
+  background: #ffffff;
+  color: var(--am-ink);
+  font: 1rem/1.4 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.am-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 12px;
+}
+
+.am-menu-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 4px 14px 4px 10px;
+  border: 2px solid var(--am-ink);
+  border-radius: 6px;
+  background: #ffffff;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.am-menu-button[aria-expanded="true"] {
+  background: var(--am-ink);
+  color: #ffffff;
+}
+
+.am-icon-menu {
+  stroke-width: 2.2;
+}
+
+.am-icon-menu path {
+  transform-origin: 12px 12px;
+}
+
+[aria-expanded="true"] > .am-icon-menu path:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
+[aria-expanded="true"] > .am-icon-menu path:nth-child(2) { opacity: 0; }
+[aria-expanded="true"] > .am-icon-menu path:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
+
+.am-brand {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.am-brand a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.am-where {
+  margin: 0;
+  color: var(--am-soft);
+  font-size: 0.875rem;
+  text-align: right;
+}
+
+/* The Access To bar. On a step, it fills up to that step. */
+.am-track {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2px;
+  height: 6px;
+}
+
+.am-track > i {
+  background: #dbe1e8;
+}
+
+.am-track > .is-on {
+  background: var(--am-step);
+}
+
+/* --- The menu --- */
+
+.am-menu {
+  display: none;
+  box-sizing: border-box;
+  padding: 4px 8px 32px;
+  background: #ffffff;
+  color: var(--am-ink);
+  font: 1rem/1.35 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.am-menu.is-open {
+  display: block;
+  position: fixed;
+  top: var(--am-menu-top);
+  bottom: 0;
+  left: 0;
+  z-index: 790;
+  width: min(100%, 28rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* It starts below the bars, so 911, 988 and Quick exit are never dimmed. */
+.am-shade {
+  position: fixed;
+  inset: var(--am-menu-top) 0 0;
+  z-index: 780;
+  background: rgb(15 23 42 / 0.55);
+}
+
+.am-menu h2 {
+  margin: 20px 8px 4px;
+  color: var(--am-soft);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.am-menu :is(ul, ol) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.am-menu li {
+  position: relative;
+}
+
+.am-menu li > a {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.am-menu li > a:hover {
+  background: #f1f5f9;
+}
+
+.am-menu [aria-current] {
+  background: var(--am-tint);
+}
+
+.am-menu strong {
+  display: block;
+  font-weight: 600;
+}
+
+.am-menu .am-stop {
+  width: 40px;
+  height: 40px;
+  background: none;
+  color: var(--am-ink);
+}
+
+.am-here {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.am-about {
+  display: block;
+  color: var(--am-soft);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.am-fold {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  padding: 4px 8px;
+  border: 2px solid var(--am-line);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--am-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.am-fold[aria-expanded="true"] .am-icon {
+  transform: rotate(180deg);
+}
+
+/* --- The path: the six steps as stops on one line, in the menu and on the start page --- */
+
+.am-stop {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  box-sizing: border-box;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: var(--am-step);
+  color: #ffffff;
+}
+
+/* The drawing keeps the size of its circle when the text is made larger, so the words get the room. */
+.am-stop .am-icon {
+  width: 28px;
+  height: 28px;
+}
+
+.am-menu .am-stop .am-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.am-menu .am-steps .am-stop {
+  background: var(--am-step);
+  color: #ffffff;
+}
+
+.am-menu .am-steps li + li::before,
+.am-path li + li::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 26px;
+  width: 4px;
+  height: 20px;
+  background: var(--am-line);
+}
+
+.am-menu .am-steps .am-stop,
+.am-path .am-stop {
+  position: relative;
+}
+
+/* --- Back to where you were --- */
+
+.am-back {
+  /* As wide as the tool below it. */
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 12px 16px 0;
+  font: 1rem/1.4 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.am-back.is-page {
+  max-width: calc(42rem - 32px);
+}
+
+.am-back button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 14px 4px 10px;
+  border: 1px solid #64748b;
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--am-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* --- The pages --- */
+
+.am-page {
+  box-sizing: border-box;
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 16px 16px 48px;
+  color: var(--am-ink);
+  font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.am-page h2 {
+  margin: 0 0 12px;
+  font-size: 1.875rem;
+  line-height: 1.2;
+}
+
+.am-page h3 {
+  margin: 36px 0 8px;
+  font-size: 1.3125rem;
+  line-height: 1.3;
+}
+
+.am-page :is(p, ul, ol, dl) {
+  margin: 0 0 12px;
+}
+
+.am-page :is(ul, ol) {
+  padding-left: 1.4em;
+}
+
+.am-page li {
+  margin-bottom: 8px;
+}
+
+.am-page a {
+  color: var(--am-link);
+  text-underline-offset: 3px;
+}
+
+.am-page .am-lead {
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
+
+.am-page .am-count {
+  margin: 20px 0 2px;
+  color: var(--am-step);
+  font-weight: 700;
+}
+
+.am-page .am-note {
+  margin-top: 28px;
+  color: var(--am-soft);
+  font-size: 0.9375rem;
+}
+
+.am-picture {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 28rem;
+  height: auto;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--am-tint);
+  stroke: var(--am-ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.am-picture .p-step { fill: var(--am-step); }
+.am-picture .p-tint { fill: var(--am-shade); }
+.am-picture .p-paper { fill: #ffffff; }
+.am-picture .p-ink { fill: var(--am-ink); }
+.am-picture .p-line { fill: none; }
+.am-picture .p-dash { stroke-dasharray: 1 7; }
+.am-picture .p-thick { stroke-width: 7; }
+
+.am-page :is(.am-path, .am-quick, .am-calls, .am-tools) {
+  padding: 0;
+  list-style: none;
+}
+
+.am-path li {
+  position: relative;
+  margin: 0;
+}
+
+.am-path a {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 9px 0;
+  color: inherit;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.am-path a:hover strong {
+  text-decoration: underline;
+}
+
+.am-quick a {
+  display: block;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--am-line);
+}
+
+.am-quick li {
+  margin: 0;
+}
+
+/* Something a person can say out loud. */
+.am-page .am-say {
+  position: relative;
+  width: fit-content;
+  margin: 0 0 18px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: var(--am-tint);
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+
+.am-say::after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  left: 22px;
+  border: 10px solid transparent;
+  border-top-color: var(--am-tint);
+  border-bottom-width: 0;
+  border-left-width: 0;
+}
+
+.am-calls li {
+  margin: 0 0 18px;
+}
+
+.am-calls strong {
+  display: block;
+}
+
+.am-page .am-calls a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  margin: 4px 0;
+  padding: 4px 18px 4px 14px;
+  border-radius: 6px;
+  background: var(--am-ink);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.am-page .am-calls li:first-child a {
+  background: #b91c1c;
+}
+
+.am-tools a {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 2px solid var(--am-step);
+  border-radius: 8px;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.am-tools .am-icon {
+  width: 32px;
+  height: 32px;
+  color: var(--am-step);
+}
+
+.am-tools strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.am-answers > div,
+.am-words > div {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--am-line);
+}
+
+.am-page dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+
+.am-page dd {
+  margin: 2px 0 0;
+}
+
+.am-answers .am-icon {
+  color: var(--am-step);
+}
+
+.am-answers dd {
+  margin-left: calc(1.5em + 10px);
+}
+
+/* --- Where to go next --- */
+
+.am-next {
+  margin-top: 40px;
+}
+
+.am-page .am-go {
+  display: block;
+  padding: 14px 18px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: var(--am-step);
+  color: #ffffff;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.am-go strong {
+  display: block;
+  font-size: 1.25rem;
+}
+
+.am-next p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+  margin-top: 8px;
+}
+
+.am-next p a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.am-print {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 4px 14px 4px 10px;
+  border: 1px solid #64748b;
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--am-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* It needs JavaScript. */
+.at-js .am-print {
+  display: inline-flex;
+}
+
+/* --- On a wide screen the menu stays open beside the page. The same width is in src/menu.jsx. --- */
+
+@media (min-width: 64rem) {
+  .at-js #app {
+    display: grid;
+    grid-template-columns: 20rem minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .am-top {
+    grid-column: 1 / -1;
+  }
+
+  .am-menu-button,
+  .am-shade {
+    display: none;
+  }
+
+  .am-menu {
+    display: block;
+    position: sticky;
+    top: calc(var(--am-exit-height) + var(--am-bar-height));
+    grid-column: 1;
+    grid-row: 2 / span 3;
+    height: calc(100vh - var(--am-exit-height) - var(--am-bar-height));
+    overflow-y: auto;
+    border-right: 1px solid var(--am-line);
+  }
+
+  .am-back,
+  .am-tool,
+  .at-js #pages {
+    grid-column: 2;
+  }
+
+  .am-back {
+    box-sizing: content-box;
+    width: calc(100% - 32px);
+  }
+}
+
+/* A phone on its side has little height. Let the bar scroll away there. */
+@media (max-height: 28rem) and (max-width: 63.99rem) {
+  .am-top {
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .am-icon-menu path,
+  .am-fold .am-icon {
+    transition: transform 0.18s ease, opacity 0.18s ease;
+  }
+
+  .am-menu.is-open {
+    animation: am-open 0.18s ease-out;
+  }
+
+  @keyframes am-open {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .am-track > .is-on {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .am-say {
+    border: 1px solid CanvasText;
+  }
+}
+
+@media print {
+  .am-top,
+  .am-menu,
+  .am-shade,
+  .am-back,
+  .am-next {
+    display: none !important;
+  }
+
+  .am-page {
+    max-width: none;
+    padding: 0;
+  }
+
+  .am-picture {
+    width: 3.5in;
+  }
+
+  .am-page .am-calls a,
+  .am-page .am-say {
+    padding: 0;
+    background: none;
+    color: #000000;
+  }
+
+  /* app/print-styles.css prints a link's address after it. "(#words)" would mean nothing on paper. */
+  .am-page a[href^="#"]::after,
+  .am-page a[href^="tel:"]::after,
+  .am-say::after {
+    display: none;
+  }
+}

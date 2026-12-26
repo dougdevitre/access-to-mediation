@@ -287,8 +287,9 @@ describe("names and labels", () => {
   });
 
   it("the page has one top-level heading, and each tool's title is the level below it", () => {
-    const gallery = readFileSync(new URL("../src/main.jsx", import.meta.url), "utf8");
-    expect(gallery.match(/<h1[\s>]/g) ?? []).toHaveLength(1);
+    // The heading is the site's name in the bar at the top. The pages in pages/ start at the level below it too.
+    const site = ["main.jsx", "menu.jsx"].map((f) => readFileSync(new URL(`../src/${f}`, import.meta.url), "utf8")).join("\n");
+    expect(site.match(/<h1[\s>]/g) ?? []).toHaveLength(1);
     for (const { file, src } of tools) {
       expect(src, `${file} has its own <h1>`).not.toMatch(/<h1[\s>]/);
       expect(src, `${file} has no <h2> title`).toMatch(/<h2[\s>]/);
