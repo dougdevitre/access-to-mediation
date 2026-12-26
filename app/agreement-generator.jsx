@@ -34,8 +34,8 @@ const FINANCIAL_OPTIONS = {
     { id: "cs_expenses", label: "Shared Expenses", text: "In addition to base child support, the parties shall share: (a) unreimbursed medical expenses — {parentA} {medSplitA}% / {parentB} {medSplitB}%; (b) childcare costs — {parentA} {careSplitA}% / {parentB} {careSplitB}%; (c) extracurricular activities mutually agreed upon — {parentA} {actSplitA}% / {parentB} {actSplitB}%." },
   ],
   spousal_support: [
-    { id: "ss_rehab", label: "Rehabilitative", text: "{payor} shall pay {payee} rehabilitative spousal support of ${ssAmount} per month for {ssDuration}, beginning {ssStart}. This support shall terminate on {ssEnd} and shall not be extended." },
-    { id: "ss_indef", label: "Indefinite", text: "{payor} shall pay {payee} spousal support of ${ssAmount} per month, continuing until the earliest of: (a) death of either party; (b) remarriage of {payee}; (c) cohabitation of {payee} with an unrelated adult for 6+ months; or (d) further court order." },
+    { id: "ss_rehab", label: "Rehabilitative", text: "{ssPayor} shall pay {ssPayee} rehabilitative spousal support of ${ssAmount} per month for {ssDuration}, beginning {ssStart}. This support shall terminate on {ssEnd} and shall not be extended." },
+    { id: "ss_indef", label: "Indefinite", text: "{ssPayor} shall pay {ssPayee} spousal support of ${ssAmount} per month, continuing until the earliest of: (a) death of either party; (b) remarriage of {ssPayee}; (c) cohabitation of {ssPayee} with an unrelated adult for 6+ months; or (d) further court order." },
   ],
   property: [
     { id: "prop_home_sale", label: "Home — Sale & Split", text: "The marital residence at {homeAddress} shall be listed for sale within {listDays} days. Net proceeds shall be divided {parentA} {homeSplitA}% / {parentB} {homeSplitB}%." },
@@ -52,8 +52,24 @@ const FINANCIAL_OPTIONS = {
   ],
 };
 
+// The groups of clauses on the second screen. A group's id is also where its extra terms are kept, so the
+// screen and the draft cannot look in different places. They did once: the extra terms for parenting,
+// property and debt were kept under the group's title, and the draft never showed them.
+const CLAUSE_GROUPS = SECTIONS.filter((s) => !s.required).map(({ id, label }) => ({ id, label, options: id === "parenting" ? PARENTING_OPTIONS : FINANCIAL_OPTIONS[id] }));
+const VERSION = 2;
+const OLD_EXTRA_TERMS = { parenting_plan: "parenting", property_division: "property", debt_allocation: "debt" };
+
 function loadFromStorage() {
-  try { const d = localStorage.getItem(STORAGE_KEY); return d ? JSON.parse(d) : null; } catch { return null; }
+  try {
+    const d = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    // Drafts saved before version 2 kept extra terms under other names, and shared one payer and payee
+    // between child support and spousal support. Only those are changed: filling in a blank that a person
+    // left empty in a newer draft could name the wrong payer.
+    if (!d || d.version >= VERSION) return d;
+    const customClauses = Object.fromEntries(Object.entries(d.customClauses || {}).map(([key, text]) => [OLD_EXTRA_TERMS[key] ?? key, text]));
+    const { payor, payee } = d.vars || {};
+    return { ...d, customClauses, vars: { ...(payor && { ssPayor: payor }), ...(payee && { ssPayee: payee }), ...d.vars } };
+  } catch { return null; }
 }
 function saveToStorage(s) {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch {}
@@ -65,8 +81,19 @@ function downloadFile(content, filename) {
   URL.revokeObjectURL(url);
 }
 
+const PLAIN_WORDS = {
+  payor: "who pays child support", payee: "who receives child support", csAmount: "child support amount", csDay: "child support due day",
+  ssPayor: "who pays spousal support", ssPayee: "who receives spousal support", ssAmount: "spousal support amount",
+  ssDuration: "how long spousal support lasts", ssStart: "spousal support start date", ssEnd: "spousal support end date",
+};
 /** "transitionDay" -> "transition day" */
-const words = (key) => key.replace(/([A-Z])/g, " $1").toLowerCase();
+const words = (key) => PLAIN_WORDS[key] ?? key.replace(/([A-Z])/g, " $1").toLowerCase();
+
+/** Today on this device's own clock. toISOString() uses UTC, where a US evening is already tomorrow. */
+function localDay() {
+  const d = new Date();
+  return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+}
 
 function fillTemplate(text, vars) {
   return text.replace(/\{(\w+)\}/g, (match, key) => vars[key] || `[${words(key).toUpperCase()}]`);
@@ -92,7 +119,7 @@ export default function AgreementGenerator() {
   const [customClauses, setCustomClauses] = useState(stored?.customClauses || {});
 
   useEffect(() => {
-    saveToStorage({ activeSections: [...activeSections], vars, selectedClauses: [...selectedClauses], customClauses });
+    saveToStorage({ version: VERSION, activeSections: [...activeSections], vars, selectedClauses: [...selectedClauses], customClauses });
   }, [activeSections, vars, selectedClauses, customClauses]);
 
   const setVar = (key, val) => setVars({ ...vars, [key]: val });
@@ -114,54 +141,14 @@ export default function AgreementGenerator() {
     lines.push("The parties participated in voluntary mediation and reached the following agreements. Each party confirms they entered into this agreement voluntarily, without coercion, and with full knowledge of the relevant facts.");
     lines.push("");
 
-    if (activeSections.has("parenting")) {
-      lines.push("", "PARENTING PLAN", "-".repeat(40));
-      if (vars.childrenNames) lines.push(`Children: ${vars.childrenNames}`);
-      PARENTING_OPTIONS.filter((c) => selectedClauses.has(c.id)).forEach((c) => {
+    CLAUSE_GROUPS.filter((group) => activeSections.has(group.id)).forEach((group) => {
+      lines.push("", group.label.toUpperCase(), "-".repeat(40));
+      if (group.id === "parenting" && vars.childrenNames) lines.push(`Children: ${vars.childrenNames}`);
+      group.options.filter((c) => selectedClauses.has(c.id)).forEach((c) => {
         lines.push("", fillTemplate(c.text, vars));
       });
-      if (customClauses.parenting) lines.push("", customClauses.parenting);
-    }
-
-    if (activeSections.has("child_support")) {
-      lines.push("", "CHILD SUPPORT", "-".repeat(40));
-      FINANCIAL_OPTIONS.child_support.filter((c) => selectedClauses.has(c.id)).forEach((c) => {
-        lines.push("", fillTemplate(c.text, vars));
-      });
-      if (customClauses.child_support) lines.push("", customClauses.child_support);
-    }
-
-    if (activeSections.has("spousal_support")) {
-      lines.push("", "SPOUSAL SUPPORT", "-".repeat(40));
-      FINANCIAL_OPTIONS.spousal_support.filter((c) => selectedClauses.has(c.id)).forEach((c) => {
-        lines.push("", fillTemplate(c.text, vars));
-      });
-      if (customClauses.spousal_support) lines.push("", customClauses.spousal_support);
-    }
-
-    if (activeSections.has("property")) {
-      lines.push("", "PROPERTY DIVISION", "-".repeat(40));
-      FINANCIAL_OPTIONS.property.filter((c) => selectedClauses.has(c.id)).forEach((c) => {
-        lines.push("", fillTemplate(c.text, vars));
-      });
-      if (customClauses.property) lines.push("", customClauses.property);
-    }
-
-    if (activeSections.has("debt")) {
-      lines.push("", "DEBT ALLOCATION", "-".repeat(40));
-      FINANCIAL_OPTIONS.debt.filter((c) => selectedClauses.has(c.id)).forEach((c) => {
-        lines.push("", fillTemplate(c.text, vars));
-      });
-      if (customClauses.debt) lines.push("", customClauses.debt);
-    }
-
-    if (activeSections.has("insurance")) {
-      lines.push("", "INSURANCE", "-".repeat(40));
-      FINANCIAL_OPTIONS.insurance.filter((c) => selectedClauses.has(c.id)).forEach((c) => {
-        lines.push("", fillTemplate(c.text, vars));
-      });
-      if (customClauses.insurance) lines.push("", customClauses.insurance);
-    }
+      if (customClauses[group.id]?.trim()) lines.push("", customClauses[group.id].trim());
+    });
 
     lines.push("", "DISPUTE RESOLUTION", "-".repeat(40));
     lines.push("If a dispute arises regarding this agreement, the parties shall: (1) attempt direct communication; (2) return to mediation; (3) if mediation is unsuccessful, either party may seek court resolution.");
@@ -185,8 +172,7 @@ export default function AgreementGenerator() {
   };
 
   const handleDownload = () => {
-    const date = new Date().toISOString().slice(0, 10);
-    downloadFile(generateAgreement(), `draft-agreement-${date}.txt`);
+    downloadFile(generateAgreement(), `draft-agreement-${localDay()}.txt`);
   };
 
   const cardStyle = { padding: 16, marginBottom: 12, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0" };
@@ -232,14 +218,6 @@ export default function AgreementGenerator() {
 
   // Step 1: Select clauses and fill variables
   if (step === 1) {
-    const allOptions = [];
-    if (activeSections.has("parenting")) allOptions.push({ section: "Parenting Plan", options: PARENTING_OPTIONS });
-    if (activeSections.has("child_support")) allOptions.push({ section: "Child Support", options: FINANCIAL_OPTIONS.child_support });
-    if (activeSections.has("spousal_support")) allOptions.push({ section: "Spousal Support", options: FINANCIAL_OPTIONS.spousal_support });
-    if (activeSections.has("property")) allOptions.push({ section: "Property Division", options: FINANCIAL_OPTIONS.property });
-    if (activeSections.has("debt")) allOptions.push({ section: "Debt Allocation", options: FINANCIAL_OPTIONS.debt });
-    if (activeSections.has("insurance")) allOptions.push({ section: "Insurance", options: FINANCIAL_OPTIONS.insurance });
-
     return (
       <div style={{ fontFamily: "system-ui, sans-serif", maxWidth: 700, margin: "0 auto", padding: 16 }}>
         <h2 style={{ margin: "0 0 4px", fontSize: 20, color: "#1e293b" }}>Select Clauses & Fill Details</h2>
@@ -249,9 +227,9 @@ export default function AgreementGenerator() {
           <p style={{ margin: "0 0 16px", fontSize: 13, color: "#854d0e" }}>A parent's name is blank. Press Back to add it.</p>
         )}
 
-        {allOptions.map((group) => (
-          <div key={group.section} style={{ marginBottom: 16 }}>
-            <h3 style={{ fontSize: 15, color: "#0f172a", marginBottom: 8 }}>{group.section}</h3>
+        {CLAUSE_GROUPS.filter((group) => activeSections.has(group.id)).map((group) => (
+          <div key={group.id} style={{ marginBottom: 16 }}>
+            <h3 style={{ fontSize: 15, color: "#0f172a", marginBottom: 8 }}>{group.label}</h3>
             {group.options.map((opt) => {
               const selected = selectedClauses.has(opt.id);
               const preview = fillTemplate(opt.text, vars);
@@ -266,7 +244,7 @@ export default function AgreementGenerator() {
                     </div>
                   </label>
                   {selected && blanks.length > 0 && (
-                    <div style={{ marginTop: 8, paddingTop: 8, borderTop: "1px solid #e2e8f0", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
+                    <div style={{ marginTop: 8, paddingTop: 8, borderTop: "1px solid #e2e8f0", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6, alignItems: "end" }}>
                       {blanks.map((key) => (
                         <div key={key}>
                           <label htmlFor={`var-${opt.id}-${key}`} style={{ display: "block", fontSize: 11, fontWeight: 600, color: "#475569", marginBottom: 1 }}>{words(key)}</label>
@@ -279,8 +257,8 @@ export default function AgreementGenerator() {
               );
             })}
             <div style={{ marginBottom: 8 }}>
-              <label htmlFor={`custom-${group.section}`} style={{ display: "block", fontSize: 12, fontWeight: 600, color: "#475569", marginBottom: 2 }}>Additional {group.section} provisions (optional)</label>
-              <textarea id={`custom-${group.section}`} value={customClauses[group.section.toLowerCase().replace(/ /g, "_")] || ""} onChange={(e) => setCustomClauses({ ...customClauses, [group.section.toLowerCase().replace(/ /g, "_")]: e.target.value })} placeholder="Add custom language..." style={{ ...inputStyle, minHeight: 50, resize: "vertical", fontFamily: "inherit" }} />
+              <label htmlFor={`custom-${group.id}`} style={{ display: "block", fontSize: 12, fontWeight: 600, color: "#475569", marginBottom: 2 }}>Additional {group.label} provisions (optional)</label>
+              <textarea id={`custom-${group.id}`} value={customClauses[group.id] || ""} onChange={(e) => setCustomClauses({ ...customClauses, [group.id]: e.target.value })} placeholder="Add custom language..." style={{ ...inputStyle, minHeight: 50, resize: "vertical", fontFamily: "inherit" }} />
             </div>
           </div>
         ))}
