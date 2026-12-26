@@ -45,7 +45,10 @@ A family mediator **shall** be qualified by education and training to undertake 
 - [ ] Power dynamics and balancing
 - [ ] Self-determination and informed decision-making
 
-### Specialized Training (Required by 2025 Standards)
+### Specialized Training (Tied to Duties in the 2025 Standards)
+
+The 2025 Standards require specific domestic abuse training (V(C)) and, for cases with child maltreatment allegations, relevant training and expertise (VI(A)). They set no number of hours. Your state, court or program may.
+
 - [ ] Domestic abuse: nature, context, dynamics, including coercive control
 - [ ] Impact of domestic abuse on parenting, co-parenting, and children
 - [ ] Impact of domestic abuse on the mediation process

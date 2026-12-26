@@ -235,7 +235,7 @@ Abuse disclosed in joint session, financial disclosure refusal, child refusing a
 |---|---|---|
 | Parenting Plan Builder | `app/parenting-plan-builder.jsx` | 50+ provisions across 8 categories with notes and export |
 | Compliance Dashboard | `app/compliance-dashboard.jsx` | Self-audit with scoring, gap analysis, and corrective actions |
-| CE Training Tracker | `app/ce-tracker.jsx` | Track hours against 2025 required topics with gap alerts |
+| CE Training Tracker | `app/ce-tracker.jsx` | Log hours and see time spent on core topics from the 2025 standards, with gap alerts |
 | Agreement Clause Library | `app/clause-library.jsx` | 40+ searchable, copyable clause templates for agreement drafting |
 | Intake Workflow | `app/intake-workflow.jsx` | Step-by-step intake process with compliance tracking and template links |
 | Session Timer & Billing | `app/session-timer.jsx` | Time tracking, per-case billing, and invoice export |
