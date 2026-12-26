@@ -43,8 +43,6 @@ Tool: [Intake Workflow](https://mediation.dougdevitre.org/#intake-workflow)
 
 Open the 8 steps in order. Check each substep, add notes, then press **Mark Step Complete**. If a substep does not apply, such as a waiver when there is no conflict, check **Not needed** under it. For in-person cases, use **Skip (In-Person)** on step 6. Press **Export Checklist** when you finish.
 
-Step 7 stays locked until steps 2 to 4 are done, because screening comes before consent to mediate. Step 8 stays locked until every other step is done.
-
 | Step | Template |
 |:-----|:---------|
 | 1. Conflict check | [Conflict disclosure](../../templates/conflict-of-interest-disclosure.md) |
@@ -54,6 +52,8 @@ Step 7 stays locked until steps 2 to 4 are done, because screening comes before 
 | 6. Technology consent, if online | [Technology consent](../../templates/technology-consent.md) |
 | 7. Agreement to mediate | [Agreement to mediate](../../templates/agreement-to-mediate.md) |
 | 8. Case ready | None |
+
+Step 7 stays locked until steps 2 to 4 are done, because screening comes before consent to mediate. Step 8 stays locked until every other step is done.
 
 ## 3. Screen for safety
 
