@@ -108,7 +108,13 @@ Ask the mediator for the hourly rate and session length, then type them in. Chec
 
 ### 5. Look at child support: [Child Support Calc](https://mediation.dougdevitre.org/#child-support-calc)
 
-Use this only to start a conversation. For Missouri, California, New York, Florida and "General," it uses one simple table, **not your state's official worksheet**. Use your state's official calculator or ask a lawyer before you rely on a number.
+Use this only to start a conversation. It is **not your state's official worksheet**.
+
+1. Pick your state. Missouri, California, New York, Florida and Texas follow that state's published rule. Any other state gets a rough range.
+2. Enter income the way it asks: before taxes or after.
+3. If you enter health insurance or childcare, choose who pays it now.
+
+It leaves out other children and low-income rules. Check the number with your state's official calculator, or ask a lawyer, before you rely on it.
 
 ## The day of mediation
 

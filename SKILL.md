@@ -254,7 +254,7 @@ Abuse disclosed in joint session, financial disclosure refusal, child refusing a
 | Schedule Visualizer | `app/schedule-visualizer.jsx` | See custody schedules on a real calendar with time-split percentages |
 | Cost Estimator | `app/cost-estimator.jsx` | Estimate total mediation cost based on issues and complexity |
 | Compliance Tracker | `app/compliance-tracker.jsx` | Track whether agreement terms are being followed post-mediation |
-| Child Support Estimator | `app/child-support-calc.jsx` | State-specific guideline calculations with income shares and percentage models |
+| Child Support Estimator | `app/child-support-calc.jsx` | Rough estimate that follows the published rules of five states, with a range for any other |
 
 ---
 

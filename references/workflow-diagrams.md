@@ -421,31 +421,29 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    A[Select State Model] --> B{Model Type}
-    B -->|Income Shares| C[Enter Both Parents' Income]
-    B -->|Percentage| D[Enter Obligor Income]
+    A[Choose State] --> B[Enter Income, Before or After Taxes as Asked]
+    B --> C[Enter Children and Nights]
+    C --> D[Enter Shared Costs and Who Pays Them]
+    D --> E{Which State?}
 
-    C --> E[Enter Number of Children]
-    D --> E
-    E --> F[Enter Parenting Time Split]
-    F --> G[Enter Healthcare/Childcare Costs]
+    E -->|Missouri| F[Share of Both Incomes, Less a Credit for Nights]
+    E -->|Florida or California| G[Weigh Income Share Against Time]
+    E -->|New York| H[Full Share, No Credit for Nights]
+    E -->|Texas| I[Percentage of the Paying Parent's Own Income]
+    E -->|Another State| J[Compare Three Ways of Counting Nights]
 
-    G --> H{Income Shares Model}
-    G --> I{Percentage Model}
+    F --> K[Add Shared Costs and Settle Who Pays]
+    G --> K
+    H --> K
+    K --> Q[Estimate, With the Reason]
+    I --> Q
+    J --> L{Do They Agree on Who Pays?}
+    L -->|Yes| M[Show a Range]
+    L -->|No| N[Name No One and Give No Number]
 
-    H --> J[Calculate Combined Income]
-    J --> K[Apply Base Percentage by Children]
-    K --> L[Add Healthcare + Childcare]
-    L --> M[Allocate by Income Share]
-    M --> N[Adjust for Parenting Time]
-
-    I --> O[Apply State Percentage]
-    O --> P[1 child: 20% / 2: 25% / 3: 30%]
-
-    N --> Q[Monthly Support Amount]
-    P --> Q
-    Q --> R[Identify Obligor/Obligee]
-    R --> S[Display Estimate + Disclaimers]
+    Q --> S[Show What Is Left Out and the Official Source]
+    M --> S
+    N --> S
     S --> T[Download Report]
 
     style A fill:#1E3A5F,stroke:#1E3A5F,color:#fff
