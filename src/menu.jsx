@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { COURT_HELP, MEDIATOR_TOOLS, PARTY_TOOLS, START, STEPS, WORDS, isForMediators, stepOf } from "./places.js";
+import { COURT_HELP, MEDIATOR_TOOLS, PARTY_TOOLS, START, STEPS, WORDS, counterpart, inLanguage, isForMediators, isPage, shownIn, stepOf } from "./places.js";
+import { OTHER, TEXT } from "./text.js";
 
 /** A drawing from pages/icons.html, in the color of the words next to it. */
 export function Icon({ name }) {
@@ -24,7 +25,7 @@ const WIDE = "(min-width: 64rem)";
  *
  * Its links are plain links, such as <a href="#step-3">. src/main.jsx follows them.
  */
-export default function Menu({ place }) {
+export default function Menu({ place, lang }) {
   const [open, setOpen] = useState(false);
   // null: "For mediators" opens by itself while one of those tools is on screen.
   const [fold, setFold] = useState(null);
@@ -32,6 +33,8 @@ export default function Menu({ place }) {
   const button = useRef(null);
   const step = stepOf(place);
   const foldOpen = fold ?? isForMediators(place);
+  const text = TEXT[lang];
+  const other = OTHER[lang];
 
   const close = () => {
     setOpen(false);
@@ -79,17 +82,18 @@ export default function Menu({ place }) {
     };
   }, [open]);
 
-  const item = ({ id, name, about, icon, number }) => {
+  const item = (listed) => {
+    const { id, name, about, icon, number } = shownIn(listed, lang);
     const here = id === place;
     return (
       <li key={id} className={number ? `am-s${number}` : undefined}>
         <a href={`#${id}`} aria-current={here ? "page" : undefined}>
           <span className="am-stop"><Icon name={icon} /></span>
           <span>
-            <strong>{number ? `${number}. ${name}` : name}</strong>
+            <strong lang={isPage(id) ? undefined : "en"}>{number ? `${number}. ${name}` : name}</strong>
             {about && <span className="am-about">{about}</span>}
-            {here && <span className="am-here">You are here</span>}
-            {!here && number && step?.id === id && <span className="am-here">You are in this step</span>}
+            {here && <span className="am-here">{text.youAreHere}</span>}
+            {!here && number && step === listed && <span className="am-here">{text.inThisStep}</span>}
           </span>
         </a>
       </li>
@@ -101,10 +105,10 @@ export default function Menu({ place }) {
       <header className="am-top" ref={top}>
         <div className="am-bar">
           <button type="button" ref={button} className="am-menu-button" aria-expanded={open} aria-controls="am-menu" onClick={() => setOpen(!open)}>
-            <MenuIcon />Menu
+            <MenuIcon />{text.menu}
           </button>
-          <h1 className="am-brand"><a href="#start">Access to Mediation</a></h1>
-          {step && <p className="am-where">Step {step.number} of {STEPS.length}</p>}
+          <h1 className="am-brand"><a href={`#${inLanguage(START.id, lang)}`} lang="en">Access to Mediation</a></h1>
+          {step && <p className="am-where">{text.stepCount(step.number, STEPS.length)}</p>}
         </div>
         <div className="am-track" aria-hidden="true">
           {STEPS.map((s) => <i key={s.id} className={`am-s${s.number}${!step || s.number <= step.number ? " is-on" : ""}`} />)}
@@ -113,16 +117,17 @@ export default function Menu({ place }) {
 
       {open && <div className="am-shade" onClick={close} />}
       {/* Pressing a link closes the menu, and src/main.jsx puts focus on the new page. */}
-      <nav id="am-menu" className={open ? "am-menu is-open" : "am-menu"} aria-label="Menu" onClick={(event) => { if (event.target.closest("a")) setOpen(false); }}>
-        <h2>Your steps</h2>
+      <nav id="am-menu" className={open ? "am-menu is-open" : "am-menu"} aria-label={text.menu} onClick={(event) => { if (event.target.closest("a")) setOpen(false); }}>
+        <p className="am-lang"><a href={`#${counterpart(place, other.lang)}`} lang={other.lang} hrefLang={other.lang}><Icon name="globe" />{other.name}</a></p>
+        <h2>{text.steps}</h2>
         <ul>{item(START)}</ul>
         <ol className="am-steps">{STEPS.map(item)}</ol>
         <ul>{[COURT_HELP, WORDS].map(item)}</ul>
-        <h2>Tools to help you</h2>
+        <h2>{text.tools}</h2>
         <ul>{PARTY_TOOLS.map(item)}</ul>
         <h2>
           <button type="button" className="am-fold" aria-expanded={foldOpen} aria-controls="am-mediators" onClick={() => setFold(!foldOpen)}>
-            For mediators <Icon name="down" />
+            {text.forMediators} <Icon name="down" />
           </button>
         </h2>
         <ul id="am-mediators" hidden={!foldOpen}>{MEDIATOR_TOOLS.map(item)}</ul>

@@ -1,22 +1,27 @@
-// The pages in pages/: plain HTML for a person getting ready for mediation.
+// The pages in pages/ and pages/es/: plain HTML for a person getting ready for mediation, in English and in Spanish.
+// tests/spanish-pages.test.js checks that the Spanish pages say what the English ones do.
 import { readFileSync, readdirSync } from "node:fs";
 import { JSDOM } from "jsdom";
 import { describe, expect, it } from "vitest";
-import { PAGE_IDS, insertPages, pageHtml } from "../scripts/pages.mjs";
-import { PAGES, STEPS } from "../src/places.js";
+import { PAGE_IDS, SPANISH_PAGE_IDS, insertPages, pageHtml } from "../scripts/pages.mjs";
+import { PAGES, STEPS, inLanguage, languageOf, shownIn } from "../src/places.js";
+import { TEXT } from "../src/text.js";
 
 const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
 const site = new JSDOM(insertPages(read("index.html"))).window.document;
-const pages = PAGE_IDS.map((id) => site.getElementById(id));
+const ALL_IDS = [...PAGE_IDS, ...SPANISH_PAGE_IDS];
+const pages = ALL_IDS.map((id) => site.getElementById(id));
 const tools = readdirSync(new URL("../app/", import.meta.url)).filter((f) => f.endsWith(".jsx")).map((f) => f.replace(".jsx", ""));
 const words = (el) => el.textContent.replace(/\s+/g, " ").trim();
 
 describe("the pages", () => {
-  it("are the files in pages/, and the places in the menu", () => {
-    const files = readdirSync(new URL("../pages/", import.meta.url)).filter((f) => f.endsWith(".html") && f !== "icons.html").map((f) => f.replace(".html", ""));
-    expect([...PAGE_IDS].sort()).toEqual(files.sort());
+  it("are the files in pages/, each one also in Spanish, and the places in the menu", () => {
+    for (const folder of ["../pages/", "../pages/es/"]) {
+      const files = readdirSync(new URL(folder, import.meta.url)).filter((f) => f.endsWith(".html") && f !== "icons.html").map((f) => f.replace(".html", ""));
+      expect(files.sort(), folder).toEqual([...PAGE_IDS].sort());
+    }
     expect(PAGES.map((p) => p.id)).toEqual(PAGE_IDS);
-    expect([...site.querySelectorAll("#pages [data-page]")].map((p) => p.id)).toEqual(PAGE_IDS);
+    expect([...site.querySelectorAll("#pages [data-page]")].map((p) => p.id)).toEqual(ALL_IDS);
   });
 
   it("have one title each, and smaller headings under it", () => {
@@ -27,18 +32,20 @@ describe("the pages", () => {
     }
   });
 
-  it("use the same names and numbers for the steps everywhere", () => {
-    const path = [...site.querySelectorAll("#start .am-path a")];
-    STEPS.forEach((step, i) => {
+  it.each(["en", "es"])("use the same names and numbers for the steps everywhere (%s)", (lang) => {
+    const steps = STEPS.map((step) => shownIn(step, lang));
+    const start = inLanguage("start", lang);
+    const path = [...site.querySelectorAll(`#${start} .am-path a`)];
+    steps.forEach((step, i) => {
       const page = site.getElementById(step.id);
       expect(words(page.querySelector("h2"))).toBe(step.name);
-      expect(words(page.querySelector(".am-count"))).toBe(`Step ${step.number} of 6`);
+      expect(words(page.querySelector(".am-count"))).toBe(TEXT[lang].stepCount(step.number, 6));
       expect(page.classList.contains(`am-s${step.number}`)).toBe(true);
       expect(path[i].getAttribute("href")).toBe(`#${step.id}`);
       expect(words(path[i])).toContain(`${step.number}. ${step.name}`);
-      const next = STEPS[i + 1];
+      const next = steps[i + 1];
       const go = page.querySelector(".am-go");
-      expect(go.getAttribute("href")).toBe(next ? `#${next.id}` : "#start");
+      expect(go.getAttribute("href")).toBe(next ? `#${next.id}` : `#${start}`);
       if (next) expect(words(go)).toContain(`${next.number}. ${next.name}`);
     });
   });
@@ -53,7 +60,7 @@ describe("the pages", () => {
         // A link that leaves says so, and does not tell the other site where the person came from.
         expect(href).toMatch(/^https:\/\//);
         expect(a.rel).toContain("noreferrer");
-        expect(words(a.parentElement)).toContain("leaves this site");
+        expect(words(a.parentElement)).toContain({ en: "leaves this site", es: "sale de este sitio" }[languageOf(a.closest("[data-page]").id)]);
       }
     }
   });
@@ -65,10 +72,11 @@ describe("the pages", () => {
       const dialed = a.getAttribute("href").replace(/^tel:(\+1)?/, "");
       expect(words(a).replace(/\D/g, "").replace(/^1(?=\d{10}$)/, ""), words(a)).toBe(dialed);
     }
-    const help = site.getElementById("help-now");
-    for (const number of ["911", "988", "1-800-799-7233", "88788"]) {
-      expect(words(help)).toContain(number);
-      expect(words(site.getElementById("step-1"))).toContain(number);
+    for (const lang of ["en", "es"]) {
+      for (const number of ["911", "988", "1-800-799-7233", "88788"]) {
+        expect(words(site.querySelector(`#help-now [lang="${lang}"]`)), lang).toContain(number);
+        expect(words(site.getElementById(inLanguage("step-1", lang))), lang).toContain(number);
+      }
     }
   });
 
@@ -78,11 +86,11 @@ describe("the pages", () => {
       if (svg.getAttribute("role") === "img") expect(svg.getAttribute("aria-label").length).toBeGreaterThan(20);
       else expect(svg.getAttribute("aria-hidden")).toBe("true");
     }
-    for (const step of STEPS) expect(site.querySelectorAll(`#${step.id} svg[role="img"]`), step.id).toHaveLength(1);
+    for (const { id } of STEPS) for (const page of [id, `es-${id}`]) expect(site.querySelectorAll(`#${page} svg[role="img"]`), page).toHaveLength(1);
   });
 
   it("are plain HTML: no script, no styles of their own, and no id used twice", () => {
-    for (const id of PAGE_IDS) expect(pageHtml(id), id).not.toMatch(/<script|<style|\son\w+=|style=|<!-- picture/);
+    for (const id of ALL_IDS) expect(pageHtml(id), id).not.toMatch(/<script|<style|\son\w+=|style=|<!-- picture/);
     const ids = [...site.querySelectorAll("[id]")].map((el) => el.id);
     expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
   });
@@ -101,7 +109,7 @@ describe("the pages", () => {
   });
 
   it("have addresses that do not say what a page is about, because a browser's history can show them", () => {
-    for (const el of site.querySelectorAll("#pages [id]")) expect(el.id).not.toMatch(/abus|accus|alleg|fals|protect|victim|violen|danger|afraid|safe/i);
+    for (const el of site.querySelectorAll("#pages [id]")) expect(el.id).not.toMatch(/abus|accus|alleg|fals|protect|victim|violen|danger|afraid|safe|acusa|proteg|protec|peligr|miedo|segur/i);
   });
 
   it("speak to both people about a protection order, and tell them to follow it", () => {
@@ -116,8 +124,10 @@ describe("the pages", () => {
   });
 
   it("offer no Print button on the pages about safety, where a paper copy could be found", () => {
-    expect(site.querySelector("#step-1 [data-print], #court-help [data-print]")).toBeNull();
-    expect(site.querySelectorAll("#pages [data-print]").length).toBe(6);
+    for (const page of pages) {
+      const aboutSafety = ["start", "step-1", "court-help"].includes(inLanguage(page.id, "en"));
+      expect(page.querySelectorAll("[data-print]").length, page.id).toBe(aboutSafety ? 0 : 1);
+    }
   });
 });
 

@@ -5,7 +5,7 @@ import { readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { build } from "vite";
 import { expect, it } from "vitest";
-import { PAGE_IDS } from "../scripts/pages.mjs";
+import { PAGE_IDS, SPANISH_PAGE_IDS } from "../scripts/pages.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 
@@ -28,6 +28,7 @@ it("builds every tool and page into one page and one script, so opening one asks
   const html = output.filter((f) => f.fileName.endsWith(".html"));
   expect(html.map((f) => f.fileName)).toEqual(["index.html"]);
   for (const id of PAGE_IDS) expect(html[0].source, id).toContain(`id="${id}" data-page`);
+  for (const id of SPANISH_PAGE_IDS) expect(html[0].source, id).toContain(`id="${id}" lang="es" data-page`);
   // index.html, the script and the styles. Nothing else is asked for, whatever a person opens.
   expect(output.map((f) => f.fileName.replace(/^assets\/index-[\w-]+/, "index")).sort()).toEqual(["index.css", "index.html", "index.js"]);
 }, 60000);

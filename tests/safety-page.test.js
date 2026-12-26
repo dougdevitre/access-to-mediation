@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { EXIT_URL, SHIFT_WINDOW_MS, init } from "../safety/safety.js";
-import { PAGE_IDS, insertPages } from "../scripts/pages.mjs";
+import { PAGE_IDS, SPANISH_PAGE_IDS, insertPages } from "../scripts/pages.mjs";
 
 /*
  * These tests load the real index.html, with its pages, into jsdom, a browser-like page, and
@@ -94,7 +94,7 @@ describe.skipIf(!JSDOM)("the tools page, with JavaScript on", () => {
       expect(page.app.classList.contains("at-hidden")).toBe(true);
       // The pages and the tools are both inside it, so neither shows before the answer.
       expect(page.app.querySelector("#root")).not.toBeNull();
-      expect(page.app.querySelectorAll("[data-page]").length).toBe(PAGE_IDS.length);
+      expect(page.app.querySelectorAll("[data-page]").length).toBe(PAGE_IDS.length + SPANISH_PAGE_IDS.length);
       // Help and the history steps are folded away, one tap from the question.
       expect(page.help.hidden).toBe(true);
       expect(page.history.hidden).toBe(true);

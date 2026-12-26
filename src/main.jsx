@@ -1,7 +1,8 @@
 import { StrictMode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import Menu, { Icon } from "./menu.jsx";
-import { backName, isPage, stepOf } from "./places.js";
+import { counterpart, inLanguage, isPage, languageOf, placeById, stepOf } from "./places.js";
+import { TEXT } from "./text.js";
 import "../app/print-styles.css";
 
 // Every app/*.jsx default export is a standalone tool. They are all loaded with the page, in one
@@ -26,20 +27,33 @@ function placeAt(hash) {
 
 const linksIn = (box) => [...box.querySelectorAll('a[href^="#"]')];
 
+/** What the Back button says. */
+const backWords = (id, lang) => {
+  const { name, number } = placeById(id);
+  return number ? TEXT[lang].backToStep(number, name) : TEXT[lang].backTo(name);
+};
+
 function Site() {
-  // id: the place on screen. from: the link that was followed to get here, for the Back button.
+  // id: the place on screen. lang: the language of the page and of the menu, "en" or "es".
+  // from: the link that was followed to get here, for the Back button.
   // focus: what takes focus next, or null to leave focus alone. A link by its number, a part of the page, or its title.
-  const [visit, setVisit] = useState(() => ({ id: placeAt(window.location.hash)?.id ?? "start", from: null, focus: null }));
+  const [visit, setVisit] = useState(() => {
+    const id = placeAt(window.location.hash)?.id ?? "start";
+    return { id, lang: languageOf(id), from: null, focus: null };
+  });
   const toolBox = useRef(null);
   const now = useRef(visit);
   now.current = visit;
-  const { id, from } = visit;
+  const { id, lang, from } = visit;
   const Tool = TOOLS[id];
 
   const boxOf = (place) => (isPage(place) ? document.getElementById(place) : toolBox.current);
 
+  // A page brings its own language. The tools are in English only, so a tool leaves the menu in the language it was in.
+  const show = (next) => setVisit((last) => ({ ...next, lang: isPage(next.id) ? languageOf(next.id) : last.lang }));
+
   const go = (next) => {
-    setVisit(next);
+    show(next);
     // Only the tool's name or the step's number goes in the address; never anything a person types.
     // Replace, never push. Quick exit replaces only the current entry in the browser's history,
     // so one more entry would let the Back button return to this site after a person has left.
@@ -52,20 +66,49 @@ function Site() {
     const app = document.getElementById("app");
     const followLink = (event) => {
       const link = event.target.closest('a[href^="#"]');
-      const next = link && placeAt(link.hash);
+      const here = now.current;
+      const box = boxOf(here.id);
+      // A tool links to the English pages. Take a person who reads in Spanish to the Spanish ones.
+      const next = link && placeAt(box.contains(link) && !isPage(here.id) ? `#${inLanguage(link.hash.slice(1), here.lang)}` : link.hash);
       if (!next || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      const here = now.current.id;
-      const box = boxOf(here);
-      // Offer a way back from a side trip. "Next", "All steps" and the menu are not side trips.
-      const sideTrip = box.contains(link) && !link.closest(".am-next") && here !== "start" && next.id !== here;
-      // A link to another part of the same page keeps the way back that is already there.
-      const stay = box.contains(link) && next.id === here ? now.current.from : null;
-      go({ id: next.id, from: sideTrip ? { id: here, link: linksIn(box).indexOf(link) } : stay, focus: { part: next.part } });
+      let back = null;
+      if (link.hreflang) {
+        // "Español" or "English": the same page in the other language. Keep the way back, in that language.
+        if (isPage(here.id) && here.from) back = { ...here.from, id: inLanguage(here.from.id, link.hreflang) };
+      } else if (box.contains(link)) {
+        // A link to another part of the same page keeps the way back that is already there.
+        if (next.id === here.id) back = here.from;
+        // Offer a way back from a side trip. "Next", "All steps" and the start page's links are not side trips.
+        else if (!link.closest(".am-next") && inLanguage(here.id, "en") !== "start") back = { id: here.id, link: linksIn(box).indexOf(link) };
+      }
+      go({ id: next.id, from: back, focus: { part: next.part } });
     };
     app.addEventListener("click", followLink);
     return () => app.removeEventListener("click", followLink);
   }, []);
+
+  // The safety question is asked in both languages. The answer a person presses says which one they read.
+  // This runs before safety/safety.js acts on the same press, so the help it opens is in that language.
+  useEffect(() => {
+    const panel = document.querySelector("[data-safety-panel]");
+    const chooseLanguage = (event) => {
+      const answer = event.target.closest("[data-gate-yes], [data-gate-no]");
+      if (!answer) return;
+      const chosen = answer.closest("[lang]").lang;
+      document.documentElement.classList.add("am-chosen");
+      document.documentElement.lang = chosen;
+      const here = now.current;
+      if (chosen !== here.lang) go({ id: counterpart(here.id, chosen), from: null, focus: null });
+    };
+    panel?.addEventListener("click", chooseLanguage, true);
+    return () => panel?.removeEventListener("click", chooseLanguage, true);
+  }, []);
+
+  // Screen readers go by the language of the page, and so does the safety bar.
+  useLayoutEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   // "Print this page" on the pages. Only the page on screen is printed.
   useEffect(() => {
@@ -78,7 +121,7 @@ function Site() {
   useEffect(() => {
     const onHashChange = () => {
       const next = placeAt(window.location.hash);
-      if (next) setVisit({ id: next.id, from: null, focus: null });
+      if (next) show({ id: next.id, from: null, focus: null });
     };
     window.addEventListener("hashchange", onHashChange);
     return () => window.removeEventListener("hashchange", onHashChange);
@@ -110,20 +153,21 @@ function Site() {
   }, [visit]);
 
   // From a tool that was opened from the menu, "Back" goes to the step where that tool helps.
-  const step = stepOf(id);
-  const back = from ?? (step && step.id !== id ? { id: step.id } : null);
+  const back = from ?? (Tool && stepOf(id) ? { id: counterpart(id, lang) } : null);
+  const { toolNote } = TEXT[lang];
 
   return (
     <>
-      <Menu place={id} />
+      <Menu place={id} lang={lang} />
       {back && (
         <p className={Tool ? "am-back" : "am-back is-page"}>
           <button type="button" onClick={() => go({ id: back.id, from: null, focus: { link: back.link } })}>
-            <Icon name="back" />Back to {backName(back.id)}
+            <Icon name="back" />{backWords(back.id, lang)}
           </button>
         </p>
       )}
-      <main ref={toolBox} className="am-tool" hidden={!Tool}>
+      {Tool && toolNote && <p className="am-tool-note">{toolNote}</p>}
+      <main ref={toolBox} className="am-tool" lang="en" hidden={!Tool}>
         {Tool && <Tool key={id} />}
       </main>
     </>
