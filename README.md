@@ -89,9 +89,9 @@ All tools feature **file download/export**, **form validation**, and **ARIA acce
 
 | Tool | File | Key Features |
 |------|------|-------------|
-| **Parenting Plan Builder** | `app/parenting-plan-builder.jsx` | 50+ provisions across 8 categories, per-provision notes, copy-to-clipboard and file download, completeness hints for recommended categories |
+| **Parenting Plan Builder** | `app/parenting-plan-builder.jsx` | 50+ provisions across 8 categories, per-provision notes, copy-to-clipboard and file download, completeness hints for recommended categories, and a warning when choices contradict each other |
 | **Ethics & Compliance Dashboard** | `app/compliance-dashboard.jsx` | 59 audit items across 12 standards areas (incl. ODR Standards & AI Use), progress bar, overall and per-section ratings set by the lowest answer (a blank is never a pass), separate non-compliant vs. partial gap analysis, downloadable audit report |
-| **CE Training Tracker** | `app/ce-tracker.jsx` | Log and edit training entries, 18 topics mapped to 2025 standards, required vs. optional distinction, gap alerts, downloadable training log |
+| **CE Training Tracker** | `app/ce-tracker.jsx` | Log and edit training entries, 18 topics, with the core ones tied to duties in the 2025 standards, time logged on each core topic, gap alerts, downloadable training log. The standards set no hours, so it never says "complete" |
 | **Agreement Clause Library** | `app/clause-library.jsx` | 39 searchable pre-written clause templates across 8 categories, copy-to-clipboard, "My Clauses" collection, downloadable clause set for agreement drafting |
 | **Intake Workflow** | `app/intake-workflow.jsx` | 8-step guided intake process (conflict check through case-ready), "Case Ready" locked until screening and every other step is done, "Not needed" answers where a substep does not apply, template links, progress bar, notes per step, exportable checklist |
 | **Session Timer & Billing** | `app/session-timer.jsx` | Start/stop/pause timer that keeps a running session when you switch tools or reload, running cost display, session log with case labels, per-case billing summaries, downloadable invoice |
