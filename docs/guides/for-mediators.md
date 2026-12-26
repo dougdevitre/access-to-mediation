@@ -85,7 +85,7 @@ Send each party the [guide for parties](for-parties.md). It starts with safety a
 |:-----------|:----|
 | Track time | [Session Timer](https://mediation.dougdevitre.org/#session-timer). Set your rate and case label in **Settings**, press **Start Session**, then **Stop & Save**. After 4 hours, it asks you to check the minutes. |
 | Send a bill | Session Timer: **Billing > Export Invoice** |
-| Build a parenting plan | [Parenting Plan Builder](https://mediation.dougdevitre.org/#parenting-plan-builder). Check provisions, add notes, then press **View Summary** to see recommended categories you have not covered. |
+| Build a parenting plan | [Parenting Plan Builder](https://mediation.dougdevitre.org/#parenting-plan-builder). Check provisions, add notes, then press **View Summary** to see recommended categories you have not covered, and choices that contradict each other. |
 | Show a schedule on a calendar | [Schedule Visualizer](https://mediation.dougdevitre.org/#schedule-visualizer) |
 | Think through an ethics question | [Decision Engine](https://mediation.dougdevitre.org/#decision-engine). Press **Start a new case** for each family. |
 | Handle a hard moment | [Scenario library](../../scenarios/scenario-library.md) |
