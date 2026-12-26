@@ -49,6 +49,7 @@ The site is online at **[mediation.dougdevitre.org](https://mediation.dougdevitr
 - **People getting ready for mediation** start with six short steps in plain words, from checking that it is safe to what comes after.
 - **Mediators** press **Menu**, then **For mediators**, or open the [Mediator Dashboard](https://mediation.dougdevitre.org/#mediator-dashboard).
 - **The menu** lists every step and all 20 tools, and shows where you are.
+- **En español:** choose **No. Continuar en español.** on the first screen, or **Español** on any page. The pages and the menu are in Spanish. The tools are in English.
 
 To run it on your own computer instead:
 
@@ -68,7 +69,7 @@ Everything runs in your browser, and nothing you type is sent anywhere. See [PRI
 | **Reference Guides** | 21 | Standards-based guides for every phase of mediation practice |
 | **Practice Templates** | 15 | Customizable Markdown templates (+ 2 Word .docx versions) |
 | **Practice Scenarios** | 25 | "What do I do when..." real-world situation guidance |
-| **Step Pages** | 9 | A start page, six plain-language steps for parties, a page on protection orders and accusations, and words to know |
+| **Step Pages** | 9 | A start page, six plain-language steps for parties, a page on protection orders and accusations, and words to know. Each one is also in Spanish |
 | **Interactive Tools** | 20 | 2 dashboards + 12 mediator tools + 6 party tools |
 | **Workflow Diagrams** | 17 | Mermaid decision-flow diagrams for every major feature |
 | **Jurisdiction Modules** | 5 | State-specific statutes, reporting, and qualifications |
@@ -276,6 +277,8 @@ Each tool in `app/` stays a single self-contained file (React only, no local imp
 
 The step pages are plain HTML files in `pages/`. To change the words on one, edit its file. The build puts all of them into `index.html` (see `scripts/pages.mjs`), so they show even when JavaScript is off, and the hosting company cannot see which one was opened. The order, names and icons in the menu come from `src/places.js`. All icons and pictures are drawn for this project as SVG. The tests check every link, icon, phone number and sentence length.
 
+Each page is also in Spanish, in `pages/es/`. When you change a page, change it in both languages. The tests fail if one has a heading, line, link or number that the other does not. A page in Spanish can say more, such as how to ask for an interpreter. Mark that part with `data-es-only`. Ask a fluent Spanish speaker to read a change before you merge it.
+
 Every tool must show the standard educational notice; `npm run check:notice` fails otherwise. See [PRIVACY.md](PRIVACY.md) for what the tools store.
 
 `vercel.json` holds the hosting settings for the site: build with Vite, serve `dist/`, and send security headers that keep the tools from loading or sending anything to another site. The live site, [mediation.dougdevitre.org](https://mediation.dougdevitre.org), is hosted on Vercel, which publishes every merge to `main`.
@@ -314,6 +317,7 @@ access-to-mediation/
 │   ├── step-1.html … step-6.html     # Safety, how it works, get ready, the day, signing, after
 │   ├── court-help.html               # Protection orders and accusations, for both people
 │   ├── words.html                    # Words to know
+│   ├── es/                           # The same pages in Spanish
 │   ├── icons.html                    # SVG icons for the menu and pages
 │   └── pictures/                     # SVG pictures for the steps and court help
 │
@@ -321,6 +325,7 @@ access-to-mediation/
 │   ├── main.jsx                      # Opens pages and tools, without adding to browser history
 │   ├── menu.jsx                      # The menu, with "You are here"
 │   ├── places.js                     # Every page and tool: name, order, icon, step
+│   ├── text.js                       # The words in the menu and buttons, in English and Spanish
 │   └── site.css                      # Styles for the menu and pages, including print
 │
 ├── app/                              # 20 interactive React components + utils + print CSS
@@ -396,7 +401,7 @@ Maintainers and forks: `scripts/build-skill-zip.sh` builds the same file into `d
 We're building toward comprehensive national coverage and deeper tool integration:
 
 - [ ] **Additional jurisdictions** — All 50 states (contributors welcome!)
-- [ ] **Spanish language translation** — Templates and reference guides
+- [ ] **Spanish language translation** — Tools, templates and reference guides (the step pages are in Spanish)
 - [ ] **PDF export** — Generate formatted documents from the interactive tools
 - [ ] **Court-connected program module** — Administrative tools for court ADR offices
 - [ ] **Research citations** — Link guidance to peer-reviewed mediation research

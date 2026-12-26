@@ -67,6 +67,49 @@ body {
   outline-offset: 2px;
 }
 
+/*
+ * The safety parts are in English and Spanish until a person answers the first question. src/main.jsx then
+ * marks the page, and they stay in the language that was chosen. safety/safety.css has their looks.
+ */
+html.am-chosen[lang="en"] :is(.at-skip, .at-crisis-line, .at-exit-row, .at-panel) [lang="es"],
+html.am-chosen[lang="es"] :is(.at-skip, .at-crisis-line, .at-exit-row, .at-panel) [lang="en"] {
+  display: none;
+}
+
+html.am-chosen .at-also {
+  margin-top: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/* The link to the other language, at the top of the menu and of each page. */
+.am-lang a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--am-link);
+  text-underline-offset: 3px;
+}
+
+.am-page .am-lang {
+  margin: 0;
+  text-align: right;
+}
+
+.am-menu .am-lang {
+  margin: 0;
+  padding: 0 8px;
+}
+
+/* The English words under a phrase in Spanish. */
+.am-en {
+  display: block;
+  color: var(--am-soft);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
 /* --- The bar at the top --- */
 
 .am-top {
@@ -330,6 +373,14 @@ body {
   max-width: calc(42rem - 32px);
 }
 
+.am-tool-note {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 12px 16px 0;
+  color: var(--am-ink);
+  font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
 .am-back button {
   display: inline-flex;
   align-items: center;
@@ -351,7 +402,7 @@ body {
   box-sizing: border-box;
   max-width: 42rem;
   margin: 0 auto;
-  padding: 16px 16px 48px;
+  padding: 4px 16px 48px;
   color: var(--am-ink);
   font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
@@ -508,6 +559,8 @@ body {
   color: #ffffff;
   font-weight: 700;
   text-decoration: none;
+  /* With large text, or more words in Spanish, a button can be wider than a phone. */
+  white-space: normal;
 }
 
 .am-page .am-calls li:first-child a {
@@ -561,6 +614,11 @@ body {
 
 .am-answers dd {
   margin-left: calc(1.5em + 10px);
+}
+
+/* A word in Spanish, with the English one below it. */
+.am-words dt {
+  display: block;
 }
 
 /* --- Where to go next --- */
@@ -631,8 +689,10 @@ body {
     grid-column: 1 / -1;
   }
 
+  /* The menu has the link to the other language, and here it is always open. */
   .am-menu-button,
-  .am-shade {
+  .am-shade,
+  .at-js .am-page .am-lang {
     display: none;
   }
 
@@ -648,12 +708,14 @@ body {
   }
 
   .am-back,
+  .am-tool-note,
   .am-tool,
   .at-js #pages {
     grid-column: 2;
   }
 
-  .am-back {
+  .am-back,
+  .am-tool-note {
     box-sizing: content-box;
     width: calc(100% - 32px);
   }
@@ -700,6 +762,8 @@ body {
   .am-menu,
   .am-shade,
   .am-back,
+  .am-tool-note,
+  .am-lang,
   .am-next {
     display: none !important;
   }

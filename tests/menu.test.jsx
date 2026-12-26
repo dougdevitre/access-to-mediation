@@ -42,9 +42,10 @@ describe("the first screen", () => {
 describe("what is in the menu", () => {
   it("has every tool in app/ once, and every page", () => {
     const tools = readdirSync("app").filter((f) => f.endsWith(".jsx")).map((f) => f.replace(".jsx", ""));
-    const listed = [...nav().querySelectorAll("a")].map((a) => a.getAttribute("href").slice(1));
+    // All but the link to the other language, which tests/spanish.test.jsx checks.
+    const listed = [...nav().querySelectorAll("a:not([hreflang])")].map((a) => a.getAttribute("href").slice(1));
     expect(new Set(listed).size).toBe(listed.length);
-    expect([...listed].sort()).toEqual([...tools, ...[...document.querySelectorAll("[data-page]")].map((p) => p.id)].sort());
+    expect([...listed].sort()).toEqual([...tools, ...[...document.querySelectorAll("[data-page]:not([lang])")].map((p) => p.id)].sort());
   });
 
   it("puts a drawing next to every name, and says what every tool is for", () => {
