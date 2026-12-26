@@ -19,11 +19,25 @@ const CASE_TYPES = ["Divorce", "Custody/Parenting", "Modification", "Paternity",
 const OUTCOMES = ["Full Agreement", "Partial Agreement", "No Agreement", "Terminated by Mediator", "Terminated by Party", "Suspended"];
 const REFERRAL_SOURCES = ["Court-ordered", "Attorney referral", "Self-referred", "Agency", "Other"];
 
+// Every choice starts blank. The form once started on "Full Agreement" and "DV screening completed", so
+// typing only a name logged a success and a screening that nobody had recorded.
+const EMPTY_FORM = { label: "", type: "", referral: "", sessions: "", hours: "", outcome: "", dvScreened: "", children: "", dateOpened: "", dateClosed: "", fees: "", notes: "" };
+
+// That older form saved screening as true or false. This one saves "yes", "no" or "".
+const fromOldForm = (c) => typeof c.dvScreened === "boolean";
+const screening = (c) => (fromOldForm(c) ? (c.dvScreened ? "yes" : "no") : c.dvScreened || "");
+
+/** Today on this device's own clock. toISOString() uses UTC, where a US evening is already tomorrow. */
+function localDay() {
+  const d = new Date();
+  return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+}
+
 export default function CaseAnalytics() {
   const stored = loadFromStorage();
   const [cases, setCases] = useState(stored?.cases || []);
   const [showForm, setShowForm] = useState(false);
-  const [form, setForm] = useState({ label: "", type: "Divorce", referral: "Self-referred", sessions: "", hours: "", outcome: "Full Agreement", dvScreened: true, children: "", dateOpened: "", dateClosed: "", fees: "", notes: "" });
+  const [form, setForm] = useState(EMPTY_FORM);
   const [editId, setEditId] = useState(null);
   const [dateFilter, setDateFilter] = useState("all");
 
@@ -38,13 +52,16 @@ export default function CaseAnalytics() {
     } else {
       setCases([entry, ...cases]);
     }
-    setForm({ label: "", type: "Divorce", referral: "Self-referred", sessions: "", hours: "", outcome: "Full Agreement", dvScreened: true, children: "", dateOpened: "", dateClosed: "", fees: "", notes: "" });
+    setForm(EMPTY_FORM);
     setShowForm(false);
   };
 
-  const editCase = (c) => { setForm({ ...c, sessions: String(c.sessions), hours: String(c.hours), children: String(c.children), fees: String(c.fees) }); setEditId(c.id); setShowForm(true); };
+  const editCase = (c) => { setForm({ ...c, dvScreened: screening(c), sessions: String(c.sessions), hours: String(c.hours), children: String(c.children), fees: String(c.fees) }); setEditId(c.id); setShowForm(true); };
   const removeCase = (id) => setCases(cases.filter((c) => c.id !== id));
   const clearAll = () => { setCases([]); setShowForm(false); };
+  const confirmOld = () => setCases(cases.map((c) => ({ ...c, dvScreened: screening(c) })));
+  const old = cases.filter(fromOldForm).length;
+  const oldNote = old > 0 ? `${old} ${old === 1 ? "case" : "cases"} may be wrong. An older form started every case as "Full Agreement" and "DV screening completed." Check the outcome and screening on ${old === 1 ? "it" : "each one"}.` : "";
 
   // Filtering
   const filtered = useMemo(() => {
@@ -52,7 +69,7 @@ export default function CaseAnalytics() {
     return cases.filter((c) => {
       if (dateFilter === "all") return true;
       if (!c.dateClosed) return dateFilter === "active";
-      const closed = new Date(c.dateClosed);
+      const closed = new Date(`${c.dateClosed}T00:00`); // Midnight here. A date on its own is read as UTC.
       if (dateFilter === "ytd") return closed.getFullYear() === now.getFullYear();
       if (dateFilter === "12m") return (now - closed) < 365 * 24 * 60 * 60 * 1000;
       if (dateFilter === "active") return !c.dateClosed;
@@ -61,25 +78,31 @@ export default function CaseAnalytics() {
   }, [cases, dateFilter]);
 
   // Analytics
-  const { totalCases, totalSessions, totalHours, totalFees, avgSessions, avgHours, dvScreenedPct, outcomeBreakdown, typeBreakdown, referralBreakdown, agreementRate, fullAgreementRate, childrenServed } = useMemo(() => {
+  const { totalCases, totalSessions, totalHours, totalFees, avgSessions, avgHours, screened, screeningBlank, outcomeBreakdown, typeBreakdown, referralBreakdown, withOutcome, agreed, agreementRate, fullAgreementRate, childrenServed } = useMemo(() => {
     const totalCases = filtered.length;
     const totalSessions = filtered.reduce((s, c) => s + c.sessions, 0);
     const totalHours = filtered.reduce((s, c) => s + c.hours, 0);
     const totalFees = filtered.reduce((s, c) => s + c.fees, 0);
     const avgSessions = totalCases > 0 ? (totalSessions / totalCases).toFixed(1) : "0";
     const avgHours = totalCases > 0 ? (totalHours / totalCases).toFixed(1) : "0";
-    const dvScreenedPct = totalCases > 0 ? Math.round((filtered.filter((c) => c.dvScreened).length / totalCases) * 100) : 0;
+    const screened = filtered.filter((c) => screening(c) === "yes").length;
+    const screeningBlank = filtered.filter((c) => screening(c) === "").length;
 
-    const outcomeBreakdown = OUTCOMES.map((o) => ({ label: o, count: filtered.filter((c) => c.outcome === o).length })).filter((o) => o.count > 0);
-    const typeBreakdown = CASE_TYPES.map((t) => ({ label: t, count: filtered.filter((c) => c.type === t).length })).filter((t) => t.count > 0);
-    const referralBreakdown = REFERRAL_SOURCES.map((r) => ({ label: r, count: filtered.filter((c) => c.referral === r).length })).filter((r) => r.count > 0);
+    const breakdown = (field, options) => [...options, ""].map((o) => ({ label: o || "Not recorded", count: filtered.filter((c) => (c[field] || "") === o).length })).filter((o) => o.count > 0);
+    const outcomeBreakdown = breakdown("outcome", OUTCOMES);
+    const typeBreakdown = breakdown("type", CASE_TYPES);
+    const referralBreakdown = breakdown("referral", REFERRAL_SOURCES);
 
-    const agreementRate = totalCases > 0 ? Math.round((filtered.filter((c) => c.outcome === "Full Agreement" || c.outcome === "Partial Agreement").length / totalCases) * 100) : 0;
-    const fullAgreementRate = totalCases > 0 ? Math.round((filtered.filter((c) => c.outcome === "Full Agreement").length / totalCases) * 100) : 0;
+    // Rates are out of the cases that have an outcome. With none, there is no rate.
+    const full = filtered.filter((c) => c.outcome === "Full Agreement").length;
+    const agreed = full + filtered.filter((c) => c.outcome === "Partial Agreement").length;
+    const withOutcome = filtered.filter((c) => c.outcome).length;
+    const agreementRate = withOutcome > 0 ? Math.round((agreed / withOutcome) * 100) : null;
+    const fullAgreementRate = withOutcome > 0 ? Math.round((full / withOutcome) * 100) : null;
 
     const childrenServed = filtered.reduce((s, c) => s + c.children, 0);
 
-    return { totalCases, totalSessions, totalHours, totalFees, avgSessions, avgHours, dvScreenedPct, outcomeBreakdown, typeBreakdown, referralBreakdown, agreementRate, fullAgreementRate, childrenServed };
+    return { totalCases, totalSessions, totalHours, totalFees, avgSessions, avgHours, screened, screeningBlank, outcomeBreakdown, typeBreakdown, referralBreakdown, withOutcome, agreed, agreementRate, fullAgreementRate, childrenServed };
   }, [filtered]);
 
   const fmt = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 });
@@ -88,10 +111,12 @@ export default function CaseAnalytics() {
     const lines = [
       "MEDIATION PRACTICE ANALYTICS", "=".repeat(50),
       `Generated: ${new Date().toLocaleDateString()}`, `Period: ${dateFilter === "all" ? "All time" : dateFilter}`, "",
+      ...(oldNote ? [`CHECK FIRST: ${oldNote}`, ""] : []),
       "OVERVIEW:", `  Total cases: ${totalCases}`, `  Total sessions: ${totalSessions}`, `  Total hours: ${totalHours.toFixed(1)}`,
       `  Total fees collected: ${fmt(totalFees)}`, `  Avg sessions/case: ${avgSessions}`, `  Avg hours/case: ${avgHours}`,
-      `  Children served: ${childrenServed}`, `  DV screening rate: ${dvScreenedPct}%`, "",
-      "OUTCOMES:", `  Agreement rate: ${agreementRate}% (full + partial)`, `  Full agreement rate: ${fullAgreementRate}%`,
+      `  Children served: ${childrenServed}`, `  Screened for abuse: ${screened} of ${totalCases} (${screeningBlank} not recorded)`, "",
+      "OUTCOMES:",
+      ...(agreementRate === null ? ["  Agreement rate: no outcomes recorded yet"] : [`  Agreement rate: ${agreementRate}% (${agreed} of ${withOutcome} cases with an outcome, full or partial)`, `  Full agreement rate: ${fullAgreementRate}%`]),
     ];
     outcomeBreakdown.forEach((o) => lines.push(`    ${o.label}: ${o.count} (${totalCases > 0 ? Math.round((o.count / totalCases) * 100) : 0}%)`));
     lines.push("", "CASE TYPES:");
@@ -99,8 +124,8 @@ export default function CaseAnalytics() {
     lines.push("", "REFERRAL SOURCES:");
     referralBreakdown.forEach((r) => lines.push(`    ${r.label}: ${r.count}`));
     lines.push("", "INDIVIDUAL CASES:");
-    filtered.forEach((c) => lines.push(`  ${c.label} | ${c.type} | ${c.sessions} sessions | ${c.outcome} | ${c.dateClosed || "Active"}`));
-    downloadFile(lines.join("\n"), `practice-analytics-${new Date().toISOString().slice(0, 10)}.txt`);
+    filtered.forEach((c) => lines.push(`  ${c.label} | ${c.type || "Type not recorded"} | ${c.sessions} sessions | ${c.outcome || "No outcome recorded"} | ${c.dateClosed || "Active"}`));
+    downloadFile(lines.join("\n"), `practice-analytics-${localDay()}.txt`);
   };
 
   const cardStyle = { padding: 16, marginBottom: 12, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0" };
@@ -127,11 +152,18 @@ export default function CaseAnalytics() {
         </div>
         <div style={{ display: "flex", gap: 6 }}>
           {cases.length > 0 && <button onClick={exportAnalytics} style={{ padding: "5px 12px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 12, color: "#475569" }}>Download Report</button>}
-          <button onClick={() => { setShowForm(!showForm); setEditId(null); }} style={{ padding: "5px 12px", borderRadius: 6, border: "none", background: "#2563eb", color: "#fff", cursor: "pointer", fontSize: 12 }}>
+          <button onClick={() => { setShowForm(!showForm); setEditId(null); setForm(EMPTY_FORM); }} style={{ padding: "5px 12px", borderRadius: 6, border: "none", background: "#2563eb", color: "#fff", cursor: "pointer", fontSize: 12 }}>
             {showForm ? "Cancel" : "+ Log Case"}
           </button>
         </div>
       </div>
+
+      {oldNote && (
+        <div style={{ padding: 12, marginBottom: 12, background: "#fffbeb", border: "1px solid #fde68a", borderRadius: 8, fontSize: 13, color: "#92400e", lineHeight: 1.5 }}>
+          {oldNote}{" "}
+          <button onClick={confirmOld} style={{ minHeight: 24, padding: "3px 10px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 12, color: "#475569" }}>They are right</button>
+        </div>
+      )}
 
       {/* Add/Edit Form */}
       {showForm && (
@@ -143,15 +175,19 @@ export default function CaseAnalytics() {
             </div>
             <div>
               <label htmlFor="ca-type" style={{ display: "block", fontSize: 12, fontWeight: 600, color: "#475569", marginBottom: 2 }}>Case Type</label>
-              <select id="ca-type" value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })} style={inputStyle}>{CASE_TYPES.map((t) => <option key={t}>{t}</option>)}</select>
+              <select id="ca-type" value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })} style={inputStyle}><option value="">Not recorded</option>{CASE_TYPES.map((t) => <option key={t}>{t}</option>)}</select>
             </div>
             <div>
               <label htmlFor="ca-referral" style={{ display: "block", fontSize: 12, fontWeight: 600, color: "#475569", marginBottom: 2 }}>Referral Source</label>
-              <select id="ca-referral" value={form.referral} onChange={(e) => setForm({ ...form, referral: e.target.value })} style={inputStyle}>{REFERRAL_SOURCES.map((r) => <option key={r}>{r}</option>)}</select>
+              <select id="ca-referral" value={form.referral} onChange={(e) => setForm({ ...form, referral: e.target.value })} style={inputStyle}><option value="">Not recorded</option>{REFERRAL_SOURCES.map((r) => <option key={r}>{r}</option>)}</select>
             </div>
             <div>
               <label htmlFor="ca-outcome" style={{ display: "block", fontSize: 12, fontWeight: 600, color: "#475569", marginBottom: 2 }}>Outcome</label>
-              <select id="ca-outcome" value={form.outcome} onChange={(e) => setForm({ ...form, outcome: e.target.value })} style={inputStyle}>{OUTCOMES.map((o) => <option key={o}>{o}</option>)}</select>
+              <select id="ca-outcome" value={form.outcome} onChange={(e) => setForm({ ...form, outcome: e.target.value })} style={inputStyle}><option value="">Not recorded</option>{OUTCOMES.map((o) => <option key={o}>{o}</option>)}</select>
+            </div>
+            <div>
+              <label htmlFor="ca-screened" style={{ display: "block", fontSize: 12, fontWeight: 600, color: "#475569", marginBottom: 2 }}>Screened for Abuse</label>
+              <select id="ca-screened" value={form.dvScreened} onChange={(e) => setForm({ ...form, dvScreened: e.target.value })} style={inputStyle}><option value="">Not recorded</option><option value="yes">Yes, each person separately</option><option value="no">No</option></select>
             </div>
             <div>
               <label htmlFor="ca-sessions" style={{ display: "block", fontSize: 12, fontWeight: 600, color: "#475569", marginBottom: 2 }}>Sessions</label>
@@ -178,10 +214,6 @@ export default function CaseAnalytics() {
               <input id="ca-closed" type="date" value={form.dateClosed} onChange={(e) => setForm({ ...form, dateClosed: e.target.value })} style={inputStyle} />
             </div>
           </div>
-          <label style={{ display: "flex", alignItems: "center", gap: 8, padding: "4px 0", cursor: "pointer", fontSize: 13 }}>
-            <input type="checkbox" checked={form.dvScreened} onChange={(e) => setForm({ ...form, dvScreened: e.target.checked })} style={{ accentColor: "#2563eb" }} />
-            DV screening completed
-          </label>
           <button onClick={addCase} disabled={!form.label.trim()} style={{ marginTop: 8, padding: "8px 20px", borderRadius: 6, border: "none", background: form.label.trim() ? "#15803d" : "#94a3b8", color: "#fff", cursor: form.label.trim() ? "pointer" : "default", fontSize: 13 }}>
             {editId ? "Update Case" : "Log Case"}
           </button>
@@ -193,8 +225,9 @@ export default function CaseAnalytics() {
         <>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(max(110px, 22%), 1fr))", gap: 8, marginBottom: 16 }}>
             <div style={{ textAlign: "center", padding: 12, background: "#f0fdf4", borderRadius: 8, border: "1px solid #bbf7d0" }}>
-              <div style={{ fontSize: 22, fontWeight: 700, color: "#166534", overflowWrap: "break-word" }}>{agreementRate}%</div>
+              <div style={{ fontSize: 22, fontWeight: 700, color: "#166534", overflowWrap: "break-word" }}>{agreementRate === null ? "None yet" : `${agreementRate}%`}</div>
               <div style={{ fontSize: 11, color: "#166534" }}>Agreement Rate</div>
+              <div style={{ fontSize: 11, color: "#166534" }}>{agreementRate === null ? "No outcome recorded" : `(${agreed} of ${withOutcome} with an outcome)`}</div>
             </div>
             <div style={{ textAlign: "center", padding: 12, background: "#eff6ff", borderRadius: 8, border: "1px solid #bfdbfe" }}>
               <div style={{ fontSize: 22, fontWeight: 700, color: "#1d4ed8", overflowWrap: "break-word" }}>{totalCases}</div>
@@ -241,9 +274,10 @@ export default function CaseAnalytics() {
           </div>
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(max(130px, 30%), 1fr))", gap: 8, marginBottom: 16 }}>
-            <div style={{ padding: 10, background: dvScreenedPct === 100 ? "#f0fdf4" : "#fef2f2", borderRadius: 8, border: "1px solid " + (dvScreenedPct === 100 ? "#bbf7d0" : "#fecaca"), textAlign: "center" }}>
-              <div style={{ fontSize: 18, fontWeight: 700, color: dvScreenedPct === 100 ? "#166534" : "#b91c1c" }}>{dvScreenedPct}%</div>
-              <div style={{ fontSize: 11 }}>DV Screening Rate</div>
+            <div style={{ padding: 10, background: screened === totalCases ? "#f0fdf4" : "#fef2f2", borderRadius: 8, border: "1px solid " + (screened === totalCases ? "#bbf7d0" : "#fecaca"), textAlign: "center" }}>
+              <div style={{ fontSize: 18, fontWeight: 700, color: screened === totalCases ? "#166534" : "#b91c1c" }}>{screened} of {totalCases}</div>
+              <div style={{ fontSize: 11 }}>Screened for Abuse</div>
+              {screeningBlank > 0 && <div style={{ fontSize: 11 }}>({screeningBlank} not recorded)</div>}
             </div>
             <div style={{ padding: 10, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0", textAlign: "center" }}>
               <div style={{ fontSize: 18, fontWeight: 700, color: "#0f172a" }}>{childrenServed}</div>
@@ -260,13 +294,13 @@ export default function CaseAnalytics() {
       {/* Case List */}
       <h3 style={{ fontSize: 15, color: "#0f172a", marginBottom: 8 }}>Case Log ({filtered.length})</h3>
       {filtered.length === 0 && !showForm && (
-        <div style={{ padding: 20, textAlign: "center", color: "#475569", fontSize: 14 }}>No cases logged yet. Click "+ Log Case" to start tracking your practice metrics.</div>
+        <div style={{ padding: 20, textAlign: "center", color: "#475569", fontSize: 14 }}>{cases.length > 0 ? "No cases in this period." : 'No cases logged yet. Click "+ Log Case" to start tracking your practice metrics.'}</div>
       )}
       {filtered.map((c) => (
         <div key={c.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "8px 12px", marginBottom: 4, background: "#fff", borderRadius: 6, border: "1px solid #e2e8f0" }}>
           <div>
             <div style={{ fontSize: 14, fontWeight: 500, color: "#1e293b" }}>{c.label}</div>
-            <div style={{ fontSize: 11, color: "#475569" }}>{c.type} · {c.sessions} sessions · {c.outcome} · {c.dateClosed || "Active"}</div>
+            <div style={{ fontSize: 11, color: "#475569" }}>{c.type || "Type not recorded"} · {c.sessions} sessions · {c.outcome || "No outcome recorded"} · {c.dateClosed || "Active"}</div>
           </div>
           <div style={{ display: "flex", gap: 4 }}>
             <button onClick={() => editCase(c)} style={{ minHeight: 24, padding: "3px 8px", borderRadius: 4, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 11, color: "#475569" }}>Edit</button>
