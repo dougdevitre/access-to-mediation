@@ -22,7 +22,9 @@ These are working aids, not a case management system. Know these limits first.
 
 Try the whole path once with made-up names.
 
-**Getting around:** on **Mediator Dashboard**, choose a phase, then press a tool's name. To return, press **Back to Mediator Dashboard** at the top. Your browser's own Back button leaves the site. The files it lists are in the [templates](../../templates) and [references](../../references) folders.
+**Getting around:** the site opens on a start page for people getting ready for mediation. To reach your tools, press **Menu**, then **For mediators**, or bookmark [Mediator Dashboard](https://mediation.dougdevitre.org/#mediator-dashboard). On the dashboard, choose a phase, then press a tool's name. To return, press **Back to Mediator Dashboard** at the top. Your browser's own Back button leaves the site. The files it lists are in the [templates](../../templates) and [references](../../references) folders.
+
+**For the people you serve:** six short pages walk them through safety, how mediation works, getting ready, the day itself, offers and what comes after. You can send a link, such as [mediation.dougdevitre.org/#step-2](https://mediation.dougdevitre.org/#step-2), or print steps 2 to 6. First, ask each person in private for a safe way to share it. Step 1 is about safety, so it has no print button.
 
 ## 1. Check for conflicts
 

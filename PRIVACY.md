@@ -1,15 +1,16 @@
-# Privacy — Access to Mediation interactive tools
+# Privacy — Access to Mediation pages and tools
 
-This page describes what the tools in `app/` do with what you type. It is educational information, not legal advice.
+This page describes what the pages in `pages/` and the tools in `app/` do with what you type. It is educational information, not legal advice.
 
 ## Where your entries go
 
 - **Only to your own browser.** Each tool except the Domestic Abuse Risk Assessment saves its form state in the browser's `localStorage` on the device you are using, under a key that starts with `mediation-` (for example `mediation-parenting-plan`).
+- **The step pages save nothing.** The start page, steps 1 to 6 and Words to know have nothing to fill in, and they do not record which page you read.
 - **The Domestic Abuse Risk Assessment saves nothing.** Its answers and notes stay in the open page only. Opening another tool, or closing or reloading the page, clears them. If an earlier version of the tool saved answers in this browser, they are deleted, without being shown, the next time the tool opens. Use its export button when you need a record.
 - **Nothing is sent to a server.** The tools make no network requests, use no analytics and set no cookies.
-- **The hosting company keeps visit records.** Vercel hosts the public copy at [mediation.dougdevitre.org](https://mediation.dougdevitre.org). Its records can include your internet (IP) address and the time you opened the tools page. They do not include which tool you opened, because all the tools load together in one file, or what you type. Before late December 2026, each tool loaded its own file, so records from before then can show which tool was opened. See [Vercel's privacy notice](https://vercel.com/legal/privacy-notice).
-- **Nothing you type goes into the page address.** The tool gallery puts only the tool's name in the URL (for example `#child-support-calc`).
-- **Downloads are files you save yourself.** "Download" buttons create a text file on your device. Where it goes after that is up to you.
+- **The hosting company keeps visit records.** Vercel hosts the public copy at [mediation.dougdevitre.org](https://mediation.dougdevitre.org). Its records can include your internet (IP) address and the time you opened the site. They do not include which page or tool you opened, because all of them load together, or what you type. Before late December 2026, each tool loaded its own file, so records from before then can show which tool was opened. See [Vercel's privacy notice](https://vercel.com/legal/privacy-notice).
+- **Nothing you type goes into the page address.** The site puts only a step number or the name of a page or tool in the address (for example `#step-3` or `#child-support-calc`). Your browser may keep that address in its history.
+- **Downloads and printed pages are yours to keep safe.** "Download" buttons create a text file on your device. "Print this page" sends a step page to your printer. Step 1, about safety, has no print button. Where a file or a paper goes after that is up to you.
 
 ## Removing your data
 
@@ -20,7 +21,7 @@ This page describes what the tools in `app/` do with what you type. It is educat
 
 ## Quick exit
 
-- The **Quick exit** button is at the top of every screen on the tools page. It opens a weather website in place of the tools. Pressing the Shift key 3 times does the same.
+- The **Quick exit** button is at the top of every page and tool. It opens a weather website in place of the site. Pressing the Shift key 3 times does the same.
 - **It deletes what the tools saved, without asking.** It is for a person who needs to leave fast. If you keep practice records in these tools, download them first.
 - **It does not erase browser history**, and it cannot hide the page from software that watches the device. The page's Safety help explains how to remove the site from your history, and when to use a private window or another device.
 

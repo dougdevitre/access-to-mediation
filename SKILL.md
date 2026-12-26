@@ -122,6 +122,7 @@ Based on the mediator's current task, read the relevant reference file(s):
 ### For Parties
 | Task | Reference File |
 |---|---|
+| Getting ready, the day of mediation, judging an offer, and what comes after | `docs/guides/for-parties.md` |
 | Understanding agreement terms | `references/18-agreement-plain-language.md` |
 
 ### Challenging Situations

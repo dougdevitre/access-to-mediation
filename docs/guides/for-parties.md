@@ -1,6 +1,6 @@
 # Get ready for mediation: a guide for parents and spouses
 
-Use these free tools to get ready for family mediation. You do not need an account, and there is nothing to install. You can use a phone or a computer.
+Use this guide with the free pages and tools at [mediation.dougdevitre.org](https://mediation.dougdevitre.org). You do not need an account, and there is nothing to install. You can use a phone or a computer.
 
 > [!IMPORTANT]
 > **Educational information only.** Access to Mediation is not legal, medical, mental health, financial or safety advice, and using it creates no professional relationship. **In danger now? Call 911. For crisis support, call or text 988.** Confirm anything important with the official source or a licensed professional. Read the full [disclaimer](../../DISCLAIMER.md).
@@ -61,24 +61,43 @@ Who to call: **911** in an emergency, the National Domestic Violence Hotline at 
 
 ## Start here
 
-1. Open **[Party Welcome](https://mediation.dougdevitre.org/#party-welcome)**.
-2. The page asks, "Is anyone in danger right now?" Choose **Yes** to see help, or **No** to go on. It asks each time you open or reload the page.
-3. Choose what brings you here. You will get a checklist.
+1. Open **[mediation.dougdevitre.org](https://mediation.dougdevitre.org)**.
+2. The page asks, "Is anyone in danger right now?" Choose **Yes. Show me help now.** or **No. Continue.** It asks each time you open or reload the site.
+3. You will see six steps. Start with step 1.
 
-| If this is you | Choose | Steps |
+| Step | What you will find |
+|:-----|:-------------------|
+| [1. Check that it is safe](https://mediation.dougdevitre.org/#step-1) | When to get help first, who to call, and how to tell the mediator in private |
+| [2. Learn how it works](https://mediation.dougdevitre.org/#step-2) | Who is there, what happens, and what to know if a court ordered you to go |
+| [3. Get ready](https://mediation.dougdevitre.org/#step-3) | The free tools, papers to find, and questions about your children |
+| [4. The day of mediation](https://mediation.dougdevitre.org/#step-4) | What to bring, what to ask, and words you can use |
+| [5. Before you sign](https://mediation.dougdevitre.org/#step-5) | Nine questions for any offer, and what your answers mean |
+| [6. After mediation](https://mediation.dougdevitre.org/#step-6) | How to keep track, and what to do if you did not agree |
+
+**To go back to a step,** press **Menu** at the top. It lists the six steps, **Words to know** and the tools, and it shows where you are. On a wide screen, the menu stays open on the left.
+
+**To go back from a tool,** press the **Back to** link above it. Your browser's own Back button leaves the site.
+
+**To keep a page on paper,** press **Print this page** at the end of steps 2 to 6. Step 1 has no print button, because it may not be safe to have that page on paper.
+
+**You do not have to finish in one sitting.** What you type in the tools stays in the same browser on the same device. It does not move to another phone or computer. The step pages save nothing.
+
+### Want a checklist that fits you?
+
+Open **[Party Welcome](https://mediation.dougdevitre.org/#party-welcome)** and choose what brings you here.
+
+| If this is you | Choose | Things to do |
 |:---------------|:-------|:-----:|
 | This is my first mediation | **I'm new to mediation** | 8 |
 | We need a plan for the children | **We need a parenting plan** | 5 |
 | We need to divide money, property or debt | **We need to divide finances** | 4 |
 | We already signed an agreement | **We already have an agreement** | 3 |
 
-**To move between tools,** press the **Open** link under a step in your checklist. To return, press **Back to Party Welcome** at the top. You can also use the **Tool** menu, or the links in this guide. Your browser's own Back button leaves the site.
+Each item has an **Open** link to the tool or page you need. Check it off when it is done.
 
-**You do not have to finish in one sitting.** Your answers stay in the same browser on the same device. They do not move to another phone or computer.
+## Use the free tools
 
-## Get ready, step by step
-
-### 1. Make your plan: [Mediation Prep](https://mediation.dougdevitre.org/#mediation-prep)
+### Make your plan: [Mediation Prep](https://mediation.dougdevitre.org/#mediation-prep)
 
 1. Read **What to Expect**.
 2. Under **Your Issues**, check what you need to settle.
@@ -90,7 +109,7 @@ Who to call: **911** in an emergency, the National Domestic Violence Hotline at 
 
 This summary is for you. It lists what you marked **Flexible** and your notes about your children, so think before you show it to the other person. Tell the mediator about any safety concern in private.
 
-### 2. List your money: [Financial Disclosure](https://mediation.dougdevitre.org/#financial-disclosure)
+### List your money: [Financial Disclosure](https://mediation.dougdevitre.org/#financial-disclosure)
 
 Fill in **Monthly Income**, **Monthly Expenses**, **Assets** and **Debts**. Then open **Summary** and press **Download**.
 
@@ -100,17 +119,17 @@ Fill in **Monthly Income**, **Monthly Expenses**, **Assets** and **Debts**. Then
 - Leave out account numbers and Social Security numbers.
 - This is a worksheet. It does not replace a financial form your court requires.
 
-### 3. See schedules on a calendar: [Schedule Visualizer](https://mediation.dougdevitre.org/#schedule-visualizer)
+### See schedules on a calendar: [Schedule Visualizer](https://mediation.dougdevitre.org/#schedule-visualizer)
 
 Pick a start date and a schedule type, such as **Alternating Weeks** or **2-2-3 Rotation**. Check it against school, work and activities. Try more than one, so you have options to talk about.
 
-### 4. Estimate the cost: [Cost Estimator](https://mediation.dougdevitre.org/#cost-estimator)
+### Estimate the cost: [Cost Estimator](https://mediation.dougdevitre.org/#cost-estimator)
 
 Ask the mediator for the hourly rate and session length, then type them in. Check your issues to see a range. It is a rough guess, not a quote.
 
 If you say there has been abuse, it shows you where to get help. That answer does not change the price. It is not saved, and it is not in the download.
 
-### 5. Look at child support: [Child Support Calc](https://mediation.dougdevitre.org/#child-support-calc)
+### Look at child support: [Child Support Calc](https://mediation.dougdevitre.org/#child-support-calc)
 
 Use this only to start a conversation. It is **not your state's official worksheet**.
 
@@ -176,7 +195,7 @@ Use this page for each big offer. Mark **Yes**, **Not sure** or **No**.
 
 ## After you agree
 
-- **Learn the words.** The [plain-language agreement guide](../../references/18-agreement-plain-language.md) explains common terms.
+- **Learn the words.** [Words to know](https://mediation.dougdevitre.org/#words) gives short meanings. The [plain-language agreement guide](../../references/18-agreement-plain-language.md) explains more.
 - **Keep track.** In [Compliance Tracker](https://mediation.dougdevitre.org/#compliance-tracker), press **+ Add Item** for each promise, add a due date, and check it off when it is done. This is your own record. It does not enforce the agreement.
 - **Is something not happening?** Talk to your lawyer or ask about going back to mediation. If you feel unsafe, get safety help first.
 
@@ -192,7 +211,7 @@ Press **Clear saved data** in the grey box near the top of any tool. This clears
 You may be using a different device or browser, or a private window that was closed. **Quick exit** and **Clear saved data** also delete answers, and they cannot be brought back. Download a copy when it is safe to keep one.
 
 **Is there a tool I should skip?**
-The **Tool** menu also lists tools made for mediators, such as **Risk Assessment**. Do not use that one to decide whether you are safe. Call the hotline above and talk to a trained advocate.
+Yes. The menu has a part called **For mediators**. One of those tools, **Risk Assessment**, is made for a trained mediator. Do not use it to decide whether you are safe. Call the hotline above and talk to a trained advocate.
 
 **Can these tools tell me what to agree to?**
 No. They help you get organized. A lawyer can tell you about your rights. Your local court or legal aid office may have free help.
