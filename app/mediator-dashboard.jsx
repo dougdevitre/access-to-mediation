@@ -8,7 +8,9 @@ const CASE_PHASES = [
     label: "Intake & Screening",
     desc: "New case setup, conflict checks, DV screening, agreement to mediate",
     tools: [
+      { name: "Conflict Check", app: "conflict-check", desc: "Compare new parties with your saved clients" },
       { name: "Intake Workflow", app: "intake-workflow", desc: "Step-by-step intake with compliance tracking" },
+      { name: "Risk Assessment", app: "risk-assessment", desc: "Screen each party alone. It saves nothing, so download the result before you leave it" },
     ],
     templates: ["intake-questionnaire.md", "domestic-abuse-screening-checklist.md", "conflict-of-interest-disclosure.md", "agreement-to-mediate.md", "fee-disclosure.md", "technology-consent.md"],
     references: ["01-intake-screening.md", "02-domestic-abuse-screening.md", "03-child-maltreatment.md", "04-impartiality-conflicts.md", "05-agreement-to-mediate.md"],
@@ -25,12 +27,14 @@ const CASE_PHASES = [
       { name: "Session Timer & Billing", app: "session-timer", desc: "Track time and generate invoices" },
       { name: "Parenting Plan Builder", app: "parenting-plan-builder", desc: "Build plans with 50+ provisions" },
       { name: "Agreement Clause Library", app: "clause-library", desc: "Search and copy pre-written clauses" },
+      { name: "Ethical Decision Engine", app: "decision-engine", desc: "Work through an ethical question step by step" },
     ],
     templates: ["session-notes.md", "safety-plan.md", "parenting-plan-worksheet.md"],
     references: ["07-session-facilitation.md", "08-voice-of-child.md", "09-parenting-plans.md", "10-barriers-modifications.md", "11-confidentiality.md"],
     partyTools: [
       { name: "Schedule Visualizer", app: "schedule-visualizer", desc: "show parties what different custody patterns look like" },
       { name: "Cost Estimator", app: "cost-estimator", desc: "help parties understand remaining cost expectations" },
+      { name: "Child Support Estimator", app: "child-support-calc", desc: "share as a rough starting point, not the state's worksheet" },
     ],
   },
   {
@@ -38,6 +42,7 @@ const CASE_PHASES = [
     label: "Agreement & Closure",
     desc: "Drafting agreements, case closure, post-mediation steps",
     tools: [
+      { name: "Agreement Generator", app: "agreement-generator", desc: "Build a draft agreement from selected clauses" },
       { name: "Agreement Clause Library", app: "clause-library", desc: "Pre-written clause templates for drafting" },
     ],
     templates: ["mediation-settlement-agreement.md", "mediation-summary.md", "post-mediation-checklist.md", "termination-notice.md"],
@@ -54,6 +59,8 @@ const CASE_PHASES = [
     tools: [
       { name: "CE Training Tracker", app: "ce-tracker", desc: "Track CE hours against required topics" },
       { name: "Ethics & Compliance Dashboard", app: "compliance-dashboard", desc: "Quarterly self-audit" },
+      { name: "Training Simulator", app: "training-simulator", desc: "Practice 12 situations with feedback" },
+      { name: "Case Analytics", app: "case-analytics", desc: "Log closed cases and see trends" },
     ],
     templates: ["mediator-training-log.md"],
     references: ["14-fees.md", "15-qualifications-training.md", "16-advertising.md", "17-ethics-compliance.md"],

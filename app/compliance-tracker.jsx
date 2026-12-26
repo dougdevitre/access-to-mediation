@@ -15,10 +15,54 @@ function downloadFile(content, filename) {
   URL.revokeObjectURL(url);
 }
 
+/** Today on this device's own clock. toISOString() uses UTC, where a US evening is already tomorrow. */
+function localDay() {
+  const d = new Date();
+  return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+}
+
+/*
+ * One parent may show this to the other, or to a lawyer, so it must never say "overdue" too soon.
+ * Overdue starts the day after the due date. The two are compared as plain dates, because
+ * new Date("2026-12-28") is midnight in UTC, which is the evening of the 27th in the US.
+ */
+export function isOverdue(item, today = localDay()) {
+  return item.status === "pending" && Boolean(item.dueDate) && item.dueDate < today;
+}
+
+const REPEATS = { weekly: { days: 7 }, biweekly: { days: 14 }, monthly: { months: 1 }, quarterly: { months: 3 }, annual: { months: 12 } };
+
+/**
+ * The next due date of something that repeats. `day` is the day of the month it was set up with,
+ * so an item due on the 31st goes to February 28 and then to March 31, not March 28.
+ */
+export function nextDueDate(dueDate, recurring, day = Number(dueDate.slice(8))) {
+  const [y, m, d] = dueDate.split("-").map(Number);
+  const { days, months } = REPEATS[recurring];
+  if (days) return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
+  const lastDay = new Date(Date.UTC(y, m + months, 0)).getUTCDate();
+  return new Date(Date.UTC(y, m - 1 + months, Math.min(day, lastDay))).toISOString().slice(0, 10);
+}
+
+/**
+ * Reset Period. What repeats and is done becomes pending again, with its next due date.
+ * A one-time item stays done. A pending item is left alone, so a missed date is not wiped out.
+ */
+export function startNextPeriod(items) {
+  return items.map((item) => {
+    if (item.status !== "done" || !REPEATS[item.recurring]) return item;
+    if (!item.dueDate) return { ...item, status: "pending" };
+    const dueDay = item.dueDay ?? Number(item.dueDate.slice(8));
+    return { ...item, status: "pending", dueDay, dueDate: nextDueDate(item.dueDate, item.recurring, dueDay) };
+  });
+}
+
 export default function ComplianceTracker() {
   const stored = loadFromStorage();
   const [items, setItems] = useState(stored?.items || []);
   const [showForm, setShowForm] = useState(false);
+  // The last Reset Period, so it can be undone until something else changes.
+  const [lastReset, setLastReset] = useState(null);
   const [form, setForm] = useState({ title: "", category: "schedule", dueDate: "", recurring: "none", notes: "" });
 
   useEffect(() => { saveToStorage({ items }); }, [items]);
@@ -42,19 +86,23 @@ export default function ComplianceTracker() {
     setItems(items.map((item) => {
       if (item.id !== id) return item;
       const newStatus = item.status === "pending" ? "done" : "pending";
-      const completions = newStatus === "done" ? [...(item.completions || []), new Date().toISOString().slice(0, 10)] : item.completions;
+      const completions = newStatus === "done" ? [...(item.completions || []), localDay()] : item.completions;
       return { ...item, status: newStatus, completions };
     }));
   };
 
   const removeItem = (id) => setItems(items.filter((i) => i.id !== id));
 
-  const resetAll = () => setItems(items.map((i) => ({ ...i, status: "pending" })));
+  const resetPeriod = () => {
+    const after = startNextPeriod(items);
+    setItems(after);
+    setLastReset({ before: items, after, moved: after.filter((item, i) => item !== items[i]).length });
+  };
   const clearAll = () => { setItems([]); setShowForm(false); };
 
   const pending = items.filter((i) => i.status === "pending");
   const done = items.filter((i) => i.status === "done");
-  const overdue = pending.filter((i) => i.dueDate && new Date(i.dueDate) < new Date());
+  const overdue = items.filter((i) => isOverdue(i));
   const compliance = items.length > 0 ? Math.round((done.length / items.length) * 100) : 0;
 
   const getCat = (id) => CATEGORIES.find((c) => c.id === id) || CATEGORIES[4];
@@ -76,7 +124,7 @@ export default function ComplianceTracker() {
       const status = i.status === "done" ? "[x]" : "[ ]";
       lines.push(`  ${status} ${i.title} (${getCat(i.category).label})${i.dueDate ? ` — due: ${i.dueDate}` : ""}`);
     });
-    downloadFile(lines.join("\n"), `compliance-report-${new Date().toISOString().slice(0, 10)}.txt`);
+    downloadFile(lines.join("\n"), `compliance-report-${localDay()}.txt`);
   };
 
   const cardStyle = { padding: 16, marginBottom: 16, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0" };
@@ -114,7 +162,7 @@ export default function ComplianceTracker() {
           {items.length > 0 && (
             <>
               <button onClick={exportReport} style={{ padding: "5px 12px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 12, color: "#475569" }}>Download</button>
-              <button onClick={resetAll} style={{ padding: "5px 12px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 12, color: "#475569" }}>Reset Period</button>
+              <button onClick={resetPeriod} style={{ padding: "5px 12px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 12, color: "#475569" }}>Reset Period</button>
               <button onClick={clearAll} style={{ padding: "5px 12px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 12, color: "#475569" }}>Clear All</button>
             </>
           )}
@@ -123,6 +171,17 @@ export default function ComplianceTracker() {
           </button>
         </div>
       </div>
+
+      {lastReset?.after === items && (
+        <div role="status" style={{ padding: 10, marginBottom: 12, background: "#eff6ff", border: "1px solid #bfdbfe", borderRadius: 8, fontSize: 13, color: "#1e40af" }}>
+          {lastReset.moved > 0 ? (
+            <>
+              {lastReset.moved} repeating item{lastReset.moved > 1 ? "s are" : " is"} ready for the next period.{" "}
+              <button onClick={() => setItems(lastReset.before)} style={{ minHeight: 24, padding: "3px 10px", borderRadius: 4, border: "1px solid #1e40af", background: "#fff", color: "#1e40af", cursor: "pointer", fontSize: 12 }}>Undo</button>
+            </>
+          ) : "Nothing changed. Reset Period moves repeating items that are marked done to their next due date."}
+        </div>
+      )}
 
       {showForm && (
         <div style={cardStyle}>
@@ -169,16 +228,16 @@ export default function ComplianceTracker() {
 
       {items.map((item) => {
         const cat = getCat(item.category);
-        const isOverdue = item.status === "pending" && item.dueDate && new Date(item.dueDate) < new Date();
+        const late = isOverdue(item);
         return (
-          <div key={item.id} style={{ padding: 10, marginBottom: 6, background: item.status === "done" ? "#f0fdf4" : isOverdue ? "#fef2f2" : "#fff", borderRadius: 8, border: "1px solid " + (item.status === "done" ? "#bbf7d0" : isOverdue ? "#fecaca" : "#e2e8f0"), display: "flex", alignItems: "center", gap: 10 }}>
+          <div key={item.id} style={{ padding: 10, marginBottom: 6, background: item.status === "done" ? "#f0fdf4" : late ? "#fef2f2" : "#fff", borderRadius: 8, border: "1px solid " + (item.status === "done" ? "#bbf7d0" : late ? "#fecaca" : "#e2e8f0"), display: "flex", alignItems: "center", gap: 10 }}>
             <input type="checkbox" checked={item.status === "done"} onChange={() => toggleStatus(item.id)} style={{ accentColor: "#16a34a", width: 24, height: 24, cursor: "pointer", flexShrink: 0 }} aria-label={`Mark "${item.title}" as ${item.status === "done" ? "pending" : "done"}`} />
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontSize: 14, fontWeight: 500, color: item.status === "done" ? "#166534" : "#1e293b", textDecoration: item.status === "done" ? "line-through" : "none" }}>{item.title}</div>
               <div style={{ fontSize: 11, color: "#475569", display: "flex", gap: 8, flexWrap: "wrap" }}>
                 <span style={{ color: cat.color }}>{cat.label}</span>
-                {item.dueDate && <span>{isOverdue ? "Overdue: " : "Due: "}{item.dueDate}</span>}
-                {item.recurring !== "none" && <span>Recurring: {item.recurring}</span>}
+                {item.dueDate && <span>{late ? "Overdue: " : "Due: "}{item.dueDate}</span>}
+                {item.recurring !== "none" && <span>Recurring: {item.recurring}{item.status === "done" && ". Press Reset Period for the next due date."}</span>}
               </div>
             </div>
             <button onClick={() => removeItem(item.id)} style={{ background: "none", border: "none", color: "#475569", cursor: "pointer", fontSize: 16, minHeight: 24, minWidth: 24, padding: "2px 6px", flexShrink: 0 }} aria-label={`Remove ${item.title}`}>x</button>

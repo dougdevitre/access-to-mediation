@@ -199,7 +199,8 @@ export function scoreRisk(responses) {
 }
 
 // Answers to an abuse screening must not be left on a device the other party
-// may use. They live only in the open page: closing or reloading it clears them.
+// may use. They live only in the open page: closing or reloading it,
+// or opening another tool, clears them.
 // Export makes a file on purpose when a record is needed.
 function deleteAnswersSavedByEarlierVersion() {
   try { window.localStorage.removeItem(STORAGE_KEY); } catch { /* storage unavailable */ }
@@ -379,7 +380,7 @@ function EducationalNotice() {
   };
   return (
     <div role="note" data-educational-notice style={{ margin: "0 0 14px", padding: "8px 12px", background: "#f1f5f9", borderLeft: "4px solid #475569", borderRadius: 6, fontSize: 12, color: "#334155", lineHeight: 1.5 }}>
-      <strong>Educational information only.</strong> Not legal advice; using this tool creates no attorney-client or other professional relationship. This tool does not save your answers: closing or reloading the page clears them. In danger now? Call 911. Crisis support: call or text 988. National Domestic Violence Hotline: 1-800-799-7233.{" "}
+      <strong>Educational information only.</strong> Not legal advice; using this tool creates no attorney-client or other professional relationship. This tool does not save your answers: opening another tool, or closing or reloading the page, clears them. In danger now? Call 911. Crisis support: call or text 988. National Domestic Violence Hotline: 1-800-799-7233.{" "}
       <button type="button" onClick={clearSavedData} style={{ marginLeft: 4, padding: "1px 8px", fontSize: 12, border: "1px solid #94a3b8", borderRadius: 4, background: "#fff", color: "#334155", cursor: "pointer" }}>
         Clear saved data
       </button>
