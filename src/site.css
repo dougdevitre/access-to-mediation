@@ -385,6 +385,9 @@ body {
   text-underline-offset: 3px;
 }
 
+/* A phone number stays on one line. */
+.am-page a[href^="tel:"] { white-space: nowrap; }
+
 .am-page .am-lead {
   font-size: 1.1875rem;
   line-height: 1.5;
@@ -416,6 +419,8 @@ body {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+.am-picture + h2 { margin-top: 20px; }
 
 .am-picture .p-step { fill: var(--am-step); }
 .am-picture .p-tint { fill: var(--am-shade); }

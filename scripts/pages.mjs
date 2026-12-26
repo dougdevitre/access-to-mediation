@@ -9,7 +9,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 /** The pages, in reading order. */
-export const PAGE_IDS = ["start", "step-1", "step-2", "step-3", "step-4", "step-5", "step-6", "words"];
+export const PAGE_IDS = ["start", "step-1", "step-2", "step-3", "step-4", "step-5", "step-6", "court-help", "words"];
 
 const folder = join(dirname(fileURLToPath(import.meta.url)), "../pages");
 const read = (name) => readFileSync(join(folder, name), "utf8");

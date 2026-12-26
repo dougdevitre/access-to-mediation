@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { MEDIATOR_TOOLS, PARTY_TOOLS, START, STEPS, WORDS, isForMediators, stepOf } from "./places.js";
+import { COURT_HELP, MEDIATOR_TOOLS, PARTY_TOOLS, START, STEPS, WORDS, isForMediators, stepOf } from "./places.js";
 
 /** A drawing from pages/icons.html, in the color of the words next to it. */
 export function Icon({ name }) {
@@ -117,7 +117,7 @@ export default function Menu({ place }) {
         <h2>Your steps</h2>
         <ul>{item(START)}</ul>
         <ol className="am-steps">{STEPS.map(item)}</ol>
-        <ul>{item(WORDS)}</ul>
+        <ul>{[COURT_HELP, WORDS].map(item)}</ul>
         <h2>Tools to help you</h2>
         <ul>{PARTY_TOOLS.map(item)}</ul>
         <h2>

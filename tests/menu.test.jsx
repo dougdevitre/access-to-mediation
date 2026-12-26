@@ -205,6 +205,18 @@ describe("links on the pages", () => {
     expect(window.location.hash).toBe("#step-2");
   });
 
+  it("keep the way back when a link jumps to another part of the same page", () => {
+    choose("step-1");
+    fireEvent.click(link("Protection orders and accusations"));
+    fireEvent.click(link("I am accused of something I did not do"));
+    expect(document.activeElement.textContent).toBe("If you are accused of something you did not do");
+    expect(window.location.hash).toBe("#court-help");
+    expect(backButton().textContent).toBe("Back to step 1: Check that it is safe");
+    fireEvent.click(backButton());
+    expect(title().textContent).toBe("Check that it is safe");
+    expect(document.activeElement).toBe(link("Protection orders and accusations"));
+  });
+
   it("print the page once from its Print button", () => {
     window.print = vi.fn();
     choose("step-5");
