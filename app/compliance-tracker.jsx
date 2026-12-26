@@ -30,6 +30,16 @@ export function isOverdue(item, today = localDay()) {
   return item.status === "pending" && Boolean(item.dueDate) && item.dueDate < today;
 }
 
+/**
+ * The share of items done, out of those done or overdue, or null when there are none of either.
+ * An item that is not due yet is not a failure, so it does not count against anyone.
+ */
+export function complianceScore(items, today = localDay()) {
+  const done = items.filter((i) => i.status === "done").length;
+  const late = items.filter((i) => isOverdue(i, today)).length;
+  return done + late > 0 ? Math.round((done / (done + late)) * 100) : null;
+}
+
 const REPEATS = { weekly: { days: 7 }, biweekly: { days: 14 }, monthly: { months: 1 }, quarterly: { months: 3 }, annual: { months: 12 } };
 
 /**
@@ -103,7 +113,7 @@ export default function ComplianceTracker() {
   const pending = items.filter((i) => i.status === "pending");
   const done = items.filter((i) => i.status === "done");
   const overdue = items.filter((i) => isOverdue(i));
-  const compliance = items.length > 0 ? Math.round((done.length / items.length) * 100) : 0;
+  const compliance = complianceScore(items);
 
   const getCat = (id) => CATEGORIES.find((c) => c.id === id) || CATEGORIES[4];
 
@@ -112,7 +122,7 @@ export default function ComplianceTracker() {
       "POST-MEDIATION COMPLIANCE REPORT", "=".repeat(40),
       `Date: ${new Date().toLocaleDateString()}`,
       `Total items: ${items.length}`, `Completed: ${done.length}`, `Pending: ${pending.length}`, `Overdue: ${overdue.length}`,
-      `Compliance rate: ${compliance}%`, "",
+      compliance === null ? "Compliance rate: nothing due yet" : `Compliance rate: ${compliance}% (items done, out of items done or overdue)`, "",
     ];
     if (overdue.length > 0) {
       lines.push("OVERDUE:");
@@ -136,10 +146,10 @@ export default function ComplianceTracker() {
       <p style={{ margin: "0 0 16px", fontSize: 13, color: "#475569" }}>Track whether mediation agreement terms are being followed by both parties.</p>
 
       {items.length > 0 && (
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(max(110px, 22%), 1fr))", gap: 8, marginBottom: 16 }}>
-          <div style={{ textAlign: "center", padding: 10, background: compliance >= 80 ? "#f0fdf4" : compliance >= 50 ? "#fefce8" : "#fef2f2", borderRadius: 8, border: "1px solid " + (compliance >= 80 ? "#bbf7d0" : compliance >= 50 ? "#fde68a" : "#fecaca") }}>
-            <div style={{ fontSize: 22, fontWeight: 700, color: compliance >= 80 ? "#166534" : compliance >= 50 ? "#854d0e" : "#b91c1c" }}>{compliance}%</div>
-            <div style={{ fontSize: 11, color: "#475569" }}>Compliance</div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(max(110px, 22%), 1fr))", gap: 8, marginBottom: 8 }}>
+          <div style={{ textAlign: "center", padding: 10, background: compliance === null ? "#f8fafc" : compliance >= 80 ? "#f0fdf4" : compliance >= 50 ? "#fefce8" : "#fef2f2", borderRadius: 8, border: "1px solid " + (compliance === null ? "#e2e8f0" : compliance >= 80 ? "#bbf7d0" : compliance >= 50 ? "#fde68a" : "#fecaca") }}>
+            <div style={{ fontSize: 22, fontWeight: 700, color: compliance === null ? "#475569" : compliance >= 80 ? "#166534" : compliance >= 50 ? "#854d0e" : "#b91c1c" }}>{compliance === null ? "—" : `${compliance}%`}</div>
+            <div style={{ fontSize: 11, color: "#475569" }}>{compliance === null ? "Nothing due yet" : "Compliance"}</div>
           </div>
           <div style={{ textAlign: "center", padding: 10, background: "#f0fdf4", borderRadius: 8, border: "1px solid #bbf7d0" }}>
             <div style={{ fontSize: 22, fontWeight: 700, color: "#166534" }}>{done.length}</div>
@@ -154,6 +164,9 @@ export default function ComplianceTracker() {
             <div style={{ fontSize: 11, color: overdue.length > 0 ? "#991b1b" : "#475569" }}>Overdue</div>
           </div>
         </div>
+      )}
+      {items.length > 0 && (
+        <p style={{ margin: "0 0 16px", fontSize: 12, color: "#475569" }}>Compliance counts only items that are done or overdue. Items that are not due yet do not lower it.</p>
       )}
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
