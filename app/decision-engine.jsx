@@ -1,6 +1,22 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 const STORAGE_KEY = "mediation-decision-engine";
+
+const CALL_911 = { label: "Call 911", tel: "911" };
+const CHILD_HOTLINE = { label: "Childhelp hotline", number: "1-800-422-4453", tel: "18004224453" };
+const ABUSE_HOTLINE = { label: "Domestic violence hotline", number: "1-800-799-7233", tel: "18007997233" };
+
+// How to stop when a person may not be safe. The order matters: a disclosure must not reach the other
+// person, and the person at risk leaves first. From Section H of the Michigan courts' protocol, which
+// references/13-suspension-termination.md links to.
+const SAFE_ENDING = [
+  "If anyone is in immediate danger, call 911. If not, let the person at risk decide whether to involve the police.",
+  "Talk with each person alone. Start with the person at risk. Ask what they need to leave safely, such as a ride or a safe place to stay.",
+  "Do not tell the other person that abuse came up, or who raised it. Give a neutral reason, such as \"I have decided to end mediation in this case.\"",
+  "Let the person at risk leave first. Leave a gap before the other person goes.",
+  "Offer a private phone, and the National Domestic Violence Hotline: 1-800-799-7233.",
+  "Tell the court only that mediation ended, unless your court's rules ask for more.",
+];
 
 export const DILEMMAS = [
   {
@@ -16,7 +32,7 @@ export const DILEMMAS = [
     ],
     actions: {
       action_screen_first: { label: "Screen First", level: "required", text: "You must complete individual, confidential DV screening before proceeding. Use templates/domestic-abuse-screening-checklist.md. Do NOT proceed to joint sessions without screening.", standard: "2025-V(A): The mediator shall screen each party separately and confidentially before seeking informed consent to mediate.", refs: ["references/02-domestic-abuse-screening.md", "app/risk-assessment.jsx"] },
-      action_do_not_proceed: { label: "Do Not Proceed", level: "required", text: "Mediation is not appropriate at this time. The affected party cannot participate meaningfully and safely. Provide referrals to DV services, legal aid, and court resources. Document your decision.", standard: "2025-IV(D), XI(A): The mediator should not mediate if a party cannot meaningfully participate, and should suspend or terminate when safety is threatened. This tool treats that as required.", refs: ["references/13-suspension-termination.md", "templates/termination-notice.md"] },
+      action_do_not_proceed: { label: "Do Not Proceed", level: "required", text: "Mediation is not appropriate at this time. The affected party cannot participate meaningfully and safely. In private, offer referrals to DV services, legal aid, and court resources. Document your decision in your confidential notes. Keep the abuse out of anything the other party may see.", steps: SAFE_ENDING, calls: [CALL_911, ABUSE_HOTLINE], standard: "2025-IV(D), XI(A)-(B): The mediator should not mediate if a party cannot meaningfully participate, should suspend or terminate when safety is threatened, and should do so in a way that reduces the risk of harm. This tool treats that as required.", refs: ["references/13-suspension-termination.md", "templates/termination-notice.md"] },
       action_proceed_modified: { label: "Proceed with Modifications", level: "permitted", text: "You may proceed with appropriate safety modifications. Create a safety plan. Use shuttle or caucus format. Implement staggered arrival/departure. Monitor throughout. Reassess at every session.", standard: "2025-V(B): When abuse is identified, the mediator shall ask each party separately about safety and help identify safeguards.", refs: ["templates/safety-plan.md", "references/07-session-facilitation.md"] },
     },
   },
@@ -26,15 +42,16 @@ export const DILEMMAS = [
     category: "Child Safety",
     triggers: ["Child abuse allegation", "Child neglect concerns", "Child discloses harm", "Party describes child maltreatment"],
     decisionTree: [
-      { q: "Are you a mandatory reporter in your jurisdiction (check your state law and professional license)?", yes: 1, no: "action_check_status" },
-      { q: "Do you have reasonable cause to suspect child abuse or neglect based on what you've observed or been told?", yes: 2, no: "action_document_monitor" },
-      { q: "Is a child in immediate danger right now?", yes: "action_report_immediately", no: "action_report_required" },
+      // First, because the answer is the same for everyone: call 911.
+      { q: "Is a child in immediate danger right now?", yes: "action_report_immediately", no: 1 },
+      { q: "Do you have reasonable cause to suspect child abuse or neglect, based on what you've observed or been told?", yes: 2, no: "action_document_monitor" },
+      { q: "Are you a mandatory reporter in your jurisdiction (check your state law and professional license)?", yes: "action_report_required", no: "action_report_and_check" },
     ],
     actions: {
-      action_check_status: { label: "Verify Your Status", level: "required", text: "You must determine whether you are a mandatory reporter. Many mediators are — especially if also licensed as attorneys, therapists, or social workers. Check your state's mandatory reporting statute and your professional licensing obligations. When in doubt, report.", standard: "2025-VI(B): The mediator shall explain and comply with the limits of confidentiality, including mandatory reporting.", refs: ["references/03-child-maltreatment.md", "jurisdictions/"] },
-      action_document_monitor: { label: "Document and Monitor", level: "discretionary", text: "The information does not currently meet the threshold for a report, but document what you observed and continue to monitor. If additional indicators emerge, reassess. Consider whether the children's safety requires any process modifications.", standard: "2025-VI(D): The mediator should consider suspending or terminating when child maltreatment is alleged or concerns arise.", refs: ["references/03-child-maltreatment.md", "templates/session-notes.md"] },
-      action_report_immediately: { label: "Report Immediately", level: "required", text: "Call your jurisdiction's child abuse hotline NOW. A child in immediate danger takes priority over everything — the mediation session, confidentiality, and the parties' preferences. You may also need to call 911. Inform the parties of your reporting obligation. Suspend mediation.", standard: "2025-VI(B): The mediator shall explain and comply with the limits of confidentiality, including mandatory reporting.", refs: ["references/03-child-maltreatment.md", "references/13-suspension-termination.md"] },
-      action_report_required: { label: "File a Report", level: "required", text: "You are required to report. Contact your jurisdiction's child protective services or abuse hotline. You do not need to prove abuse — you need reasonable suspicion. Inform the parties that you have a legal reporting obligation. Consider suspending mediation pending investigation. Document the report in your confidential notes.", standard: "2025-VI(B): The mediator shall comply with mandatory reporting requirements.", refs: ["references/03-child-maltreatment.md", "templates/session-notes.md"] },
+      action_report_and_check: { label: "Report, Then Check Your Duty", level: "recommended", text: "Call your state's child abuse hotline. Anyone may report a child they have reason to believe is being harmed, and some states require every adult to. The Childhelp hotline can help you find it. Do not tell a parent first if that could put the child at more risk. Then check three things: your state's reporting law, your professional license, and how your state's mediation confidentiality rule treats these reports. Many mediators are mandatory reporters, especially if also licensed as attorneys, therapists, or social workers.", calls: [CHILD_HOTLINE], standard: "2025-VI(B): The mediator shall explain and comply with the limits of confidentiality, including mandatory reporting.", refs: ["references/03-child-maltreatment.md", "jurisdictions/"] },
+      action_document_monitor: { label: "Document and Monitor", level: "discretionary", text: "The information does not currently meet the threshold for a report, but document what you observed and continue to monitor. If additional indicators emerge, reassess. If you are not sure, call your state's child abuse hotline and ask. Consider whether the children's safety requires any process modifications.", calls: [CHILD_HOTLINE], standard: "2025-VI(D): The mediator should consider suspending or terminating when child maltreatment is alleged or concerns arise.", refs: ["references/03-child-maltreatment.md", "templates/session-notes.md"] },
+      action_report_immediately: { label: "Call 911, Then Report", level: "required", text: "Call 911 now. Then call your state's child abuse hotline. The Childhelp hotline can help you find it. Do this whether or not you are a mandatory reporter. A child in immediate danger comes before the mediation session, confidentiality, and the parties' preferences. Stop the mediation. Do not tell a parent you are reporting if that could put the child at more risk. Ask the hotline how to handle it.", calls: [CALL_911, CHILD_HOTLINE], standard: "2025-XI(A): The mediator should suspend or terminate when a child's wellbeing is threatened. This tool treats that, and calling for help, as required.", refs: ["references/03-child-maltreatment.md", "references/13-suspension-termination.md"] },
+      action_report_required: { label: "File a Report", level: "required", text: "You are required to report. Do it now: call your state's child abuse hotline. The Childhelp hotline can help you find it. You do not need to prove abuse — you need reasonable suspicion. Do not tell a parent first if that could put the child at more risk. Ask the hotline how to handle it. Consider suspending mediation pending investigation. Document the report in your confidential notes.", calls: [CHILD_HOTLINE], standard: "2025-VI(B): The mediator shall comply with mandatory reporting requirements.", refs: ["references/03-child-maltreatment.md", "templates/session-notes.md"] },
     },
   },
   {
@@ -95,7 +112,7 @@ export const DILEMMAS = [
       { q: "Have both parties expressed willingness to return after the obstacle is addressed?", yes: "action_suspend", no: "action_terminate" },
     ],
     actions: {
-      action_terminate_safety: { label: "Terminate — Safety", level: "required", text: "Terminate immediately. Safety concerns require ending the process. Provide safety resources and referrals. Do not frame termination as a failure — frame it as protecting the parties and children. Document the safety concern in your confidential notes.", standard: "2025-XI(A): The mediator should suspend or terminate when a participant's safety or a child's wellbeing is threatened. This tool treats that as required.", refs: ["templates/termination-notice.md", "references/13-suspension-termination.md"] },
+      action_terminate_safety: { label: "Terminate — Safety", level: "required", text: "End the mediation now, in the safest way you can. In private, offer safety resources and referrals. If a child is at risk, also open \"Am I required to make a mandatory report?\" Ending is not a failure. Document the safety concern in your confidential notes, not in the termination notice.", steps: SAFE_ENDING, calls: [CALL_911, ABUSE_HOTLINE], standard: "2025-XI(A)-(B): The mediator should suspend or terminate when a participant's safety or a child's wellbeing is threatened, in a way that reduces the risk of harm. This tool treats that as required.", refs: ["templates/termination-notice.md", "references/13-suspension-termination.md"] },
       action_suspend: { label: "Suspend", level: "discretionary", text: "Suspend with a clear plan: (1) Identify what needs to happen before resuming (e.g., complete financial disclosure, consult attorney, attend therapy, cool-off period); (2) Set a target date for reassessment; (3) Document any interim agreements; (4) Remind parties that mediation remains available when they're ready.", standard: "2025-XI(A): The mediator should suspend or terminate in the circumstances the standard lists.", refs: ["templates/session-notes.md", "references/13-suspension-termination.md"] },
       action_terminate: { label: "Terminate", level: "discretionary", text: "Terminate the mediation. Provide a termination notice. Offer referrals to other mediators, legal aid, court self-help, and counseling. Remind parties of their right to pursue other resolution processes. Document the reason for termination in your confidential notes. Complete the post-mediation checklist.", standard: "2025-XI(A)-(B): The mediator should end mediation in the circumstances listed, in a way that reduces the risk of harm.", refs: ["templates/termination-notice.md", "templates/post-mediation-checklist.md"] },
     },
@@ -115,8 +132,19 @@ function downloadFile(content, filename) {
   URL.revokeObjectURL(url);
 }
 
+/** Today on this device's own clock. toISOString() uses UTC, where a US evening is already tomorrow. */
+function localDay() {
+  const d = new Date();
+  return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+}
+/** "2026-12-28" as "December 28, 2026". */
+function longDate(day) {
+  const [y, m, d] = day.split("-").map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+}
+
 // Follows a dilemma's questions using the answers given so far. Returns the answered questions in
-// order (path), the index of the question to ask next (-1 once the walk has ended) and the
+// order (path, each with its index i), the index of the question to ask next (-1 once the walk has ended) and the
 // recommendation reached (null until there is one).
 // An answer must lead to a later question or to a recommendation. If the data ever points an answer
 // back to the same or an earlier question, the walk ends there with no recommendation; without that
@@ -128,7 +156,7 @@ export function walkDecision(dilemma, answerOf) {
     const step = dilemma.decisionTree[stepIdx];
     const ans = answerOf(stepIdx);
     if (!ans) return { path, next: stepIdx, result: null };
-    path.push({ q: step.q, ans });
+    path.push({ i: stepIdx, q: step.q, ans });
     const target = ans === "yes" ? step.yes : step.no;
     if (typeof target === "string") return { path, next: -1, result: dilemma.actions[target] || null };
     if (!(target > stepIdx)) break;
@@ -142,29 +170,54 @@ export default function DecisionEngine() {
   const [activeDilemma, setActiveDilemma] = useState(null);
   const [answers, setAnswers] = useState(stored?.answers || {});
   const [notes, setNotes] = useState(stored?.notes || {});
-  const [history, setHistory] = useState(stored?.history || []);
+  // Notes were once copied in here and never shown, so clearing a decision left them in the browser.
+  const [history, setHistory] = useState(() => (stored?.history || []).map(({ date, dilemma, result, level }) => ({ date, dilemma, result, level })));
+  // The day each decision was last worked on.
+  const [savedOn, setSavedOn] = useState(stored?.savedOn || {});
+  // Decisions that already had answers or notes when the tool opened, with their day ("" if it was not
+  // kept). They may belong to another family, so the tool says so until the mediator chooses.
+  const [earlier, setEarlier] = useState(() => Object.fromEntries(DILEMMAS
+    .filter((d) => stored?.notes?.[d.id]?.trim() || Object.keys(stored?.answers || {}).some((k) => k.startsWith(`${d.id}-`)))
+    .map((d) => [d.id, stored?.savedOn?.[d.id] || ""])));
+  // What the last clearing removed, so it can be undone until something else changes.
+  const [cleared, setCleared] = useState(null);
+  const title = useRef(null);
 
-  useEffect(() => { saveToStorage({ answers, notes, history }); }, [answers, notes, history]);
+  useEffect(() => { saveToStorage({ answers, notes, history, savedOn }); }, [answers, notes, history, savedOn]);
 
+  const workedOn = (id) => { setSavedOn({ ...savedOn, [id]: localDay() }); setCleared(null); };
   const setAnswer = (dilemmaId, stepIdx, val) => {
     const key = `${dilemmaId}-${stepIdx}`;
     setAnswers({ ...answers, [key]: val });
+    workedOn(dilemmaId);
   };
   const getAnswer = (dilemmaId, stepIdx) => answers[`${dilemmaId}-${stepIdx}`];
+  const setNote = (id, val) => { setNotes({ ...notes, [id]: val }); workedOn(id); };
+
+  /** Clears the answers and notes of these decisions, so nothing carries over to another family. */
+  const clear = (ids) => {
+    const without = (from, isTheirs) => Object.fromEntries(Object.entries(from).filter(([k]) => !ids.some((id) => isTheirs(k, id))));
+    setCleared({ answers, notes, savedOn, earlier });
+    setAnswers(without(answers, (k, id) => k.startsWith(`${id}-`)));
+    [[notes, setNotes], [savedOn, setSavedOn], [earlier, setEarlier]].forEach(([from, set]) => set(without(from, (k, id) => k === id)));
+    title.current?.focus();
+  };
+  const undoClear = () => {
+    setAnswers(cleared.answers);
+    setNotes(cleared.notes);
+    setSavedOn(cleared.savedOn);
+    setEarlier(cleared.earlier);
+    setCleared(null);
+    title.current?.focus();
+  };
+  const keep = (id) => { setEarlier(Object.fromEntries(Object.entries(earlier).filter(([k]) => k !== id))); title.current?.focus(); };
 
   const walk = (dilemma) => walkDecision(dilemma, (stepIdx) => getAnswer(dilemma.id, stepIdx));
   const getResult = (dilemma) => walk(dilemma).result;
-  const getCurrentStep = (dilemma) => walk(dilemma).next;
 
   const saveToHistory = (dilemma, result) => {
-    const entry = { date: new Date().toISOString().slice(0, 10), dilemma: dilemma.title, result: result.label, level: result.level, notes: notes[dilemma.id] || "" };
+    const entry = { date: localDay(), dilemma: dilemma.title, result: result.label, level: result.level };
     setHistory([entry, ...history.slice(0, 49)]);
-  };
-
-  const resetDilemma = (id) => {
-    const newAnswers = { ...answers };
-    Object.keys(newAnswers).filter((k) => k.startsWith(id)).forEach((k) => delete newAnswers[k]);
-    setAnswers(newAnswers);
   };
 
   const exportDecision = (dilemma, result) => {
@@ -178,91 +231,127 @@ export default function DecisionEngine() {
       lines.push(`  Q: ${q}`);
       lines.push(`  A: ${ans.toUpperCase()}`);
     });
-    lines.push("", "RECOMMENDATION:", `  ${result.label} (${result.level})`, `  ${result.text}`, "", `  Standard: ${result.standard}`);
+    lines.push("", "RECOMMENDATION:", `  ${result.label} (${result.level})`, `  ${result.text}`);
+    if (result.steps) lines.push("", "HOW TO END SAFELY:", ...result.steps.map((step, i) => `  ${i + 1}. ${step}`));
+    if (result.calls) lines.push("", "PHONE:", ...result.calls.map((c) => `  - ${c.label}${c.number ? `: ${c.number}` : ""}`));
+    lines.push("", `  Standard: ${result.standard}`);
     lines.push("", "REFERENCES:");
     result.refs.forEach((r) => lines.push(`  - ${r}`));
     if (notes[dilemma.id]) lines.push("", "MEDIATOR NOTES:", `  ${notes[dilemma.id]}`);
     lines.push("", "CONFIDENTIAL — Mediator decision-support documentation.");
-    downloadFile(lines.join("\n"), `decision-${dilemma.id}-${new Date().toISOString().slice(0, 10)}.txt`);
+    downloadFile(lines.join("\n"), `decision-${dilemma.id}-${localDay()}.txt`);
   };
 
   const cardStyle = { padding: 16, marginBottom: 12, background: "#f8fafc", borderRadius: 8, border: "1px solid #e2e8f0" };
+  const plainButton = { minHeight: 32, padding: "5px 14px", borderRadius: 6, border: "1px solid #1e40af", background: "#fff", color: "#1e40af", cursor: "pointer", fontSize: 13 };
+  const infoBox = { padding: 12, marginBottom: 12, background: "#eff6ff", border: "1px solid #bfdbfe", borderRadius: 8, fontSize: 13, color: "#1e3a8a", lineHeight: 1.5 };
+  const clearedNote = cleared && (
+    <div role="status" style={infoBox}>
+      Answers and notes cleared.{" "}
+      <button onClick={undoClear} style={plainButton}>Undo</button>
+    </div>
+  );
   const levelColor = { required: "#b91c1c", recommended: "#854d0e", permitted: "#166534", discretionary: "#1d4ed8" };
 
   // Dilemma detail view
   if (activeDilemma) {
     const dilemma = DILEMMAS.find((d) => d.id === activeDilemma);
-    const result = getResult(dilemma);
-    const currentStep = getCurrentStep(dilemma);
+    const { path, next, result } = walk(dilemma);
+    // Only the questions this answer depends on. Showing the rest let a mediator answer one that the
+    // tool then ignored, such as "Is a child in immediate danger right now?"
+    const shown = next === -1 ? path.map((p) => p.i) : [...path.map((p) => p.i), next];
+    const from = earlier[dilemma.id];
 
     return (
       <div style={{ fontFamily: "system-ui, sans-serif", maxWidth: 700, margin: "0 auto", padding: 16 }}>
         <button onClick={() => setActiveDilemma(null)} style={{ padding: "6px 14px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 13, marginBottom: 16 }}>Back</button>
-        <h2 style={{ margin: "0 0 4px", fontSize: 18, color: "#1e293b" }}>{dilemma.title}</h2>
+        <h2 ref={title} tabIndex={-1} style={{ margin: "0 0 4px", fontSize: 18, color: "#1e293b" }}>{dilemma.title}</h2>
         <EducationalNotice />
         <div style={{ fontSize: 12, color: "#475569", marginBottom: 16 }}>Category: {dilemma.category} | Triggers: {dilemma.triggers.join(", ")}</div>
 
+        {from !== undefined && (
+          <div role="status" style={infoBox}>
+            <strong>{from ? `These answers were saved on ${longDate(from)}.` : "These answers were saved earlier."}</strong> For a different family, start over, so that one family's answers and notes do not reach another's record.
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 8 }}>
+              <button onClick={() => clear([dilemma.id])} style={plainButton}>Different family, start over</button>
+              <button onClick={() => keep(dilemma.id)} style={plainButton}>Same family, keep them</button>
+            </div>
+          </div>
+        )}
+        {clearedNote}
+
         {/* Decision tree questions */}
-        {dilemma.decisionTree.map((step, idx) => {
+        {shown.map((idx) => {
+          const step = dilemma.decisionTree[idx];
           const ans = getAnswer(dilemma.id, idx);
-          const isActive = idx === currentStep;
-          const isPast = currentStep === -1 || idx < currentStep;
-          if (!isPast && !isActive) return null;
+          const isActive = idx === next;
           return (
-            <div key={idx} style={{ ...cardStyle, borderLeft: isActive ? "4px solid #2563eb" : ans === "yes" ? "4px solid #16a34a" : ans === "no" ? "4px solid #f59e0b" : "4px solid #e2e8f0", background: isActive ? "#fff" : "#f8fafc" }}>
+            <div key={idx} style={{ ...cardStyle, borderLeft: `4px solid ${isActive ? "#2563eb" : "#94a3b8"}`, background: isActive ? "#fff" : "#f8fafc" }}>
               <div style={{ fontSize: 14, fontWeight: 600, color: "#1e293b", marginBottom: 8 }}>{step.q}</div>
               <div style={{ display: "flex", gap: 8 }}>
-                <button onClick={() => setAnswer(dilemma.id, idx, "yes")} aria-pressed={ans === "yes"} style={{
-                  padding: "6px 20px", borderRadius: 6, fontSize: 13, cursor: "pointer",
-                  border: ans === "yes" ? "2px solid #16a34a" : "1px solid #cbd5e1",
-                  background: ans === "yes" ? "#f0fdf4" : "#fff",
-                  color: ans === "yes" ? "#166534" : "#475569", fontWeight: ans === "yes" ? 600 : 400,
-                }}>Yes</button>
-                <button onClick={() => setAnswer(dilemma.id, idx, "no")} aria-pressed={ans === "no"} style={{
-                  padding: "6px 20px", borderRadius: 6, fontSize: 13, cursor: "pointer",
-                  border: ans === "no" ? "2px solid #f59e0b" : "1px solid #cbd5e1",
-                  background: ans === "no" ? "#fefce8" : "#fff",
-                  color: ans === "no" ? "#854d0e" : "#475569", fontWeight: ans === "no" ? 600 : 400,
-                }}>No</button>
+                {/* One color for both answers. Yes is not good news to "Is a child in immediate danger?" */}
+                {["yes", "no"].map((choice) => (
+                  <button key={choice} onClick={() => setAnswer(dilemma.id, idx, choice)} aria-pressed={ans === choice} style={{
+                    padding: "6px 20px", borderRadius: 6, fontSize: 13, cursor: "pointer",
+                    border: ans === choice ? "2px solid #1d4ed8" : "1px solid #cbd5e1",
+                    background: ans === choice ? "#dbeafe" : "#fff",
+                    color: ans === choice ? "#1e40af" : "#475569", fontWeight: ans === choice ? 600 : 400,
+                  }}>{choice === "yes" ? "Yes" : "No"}</button>
+                ))}
               </div>
             </div>
           );
         })}
 
-        {/* Result */}
-        {result && (
-          <div style={{ padding: 20, background: "#fff", borderRadius: 8, border: `2px solid ${levelColor[result.level]}`, marginBottom: 16 }}>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
-              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "4px 8px" }}>
+        {/* Result. The wrapper is always here so that a screen reader reads out a new result. */}
+        <div aria-live="polite">
+          {result && (
+            <div style={{ padding: 20, background: "#fff", borderRadius: 8, border: `2px solid ${levelColor[result.level]}`, marginBottom: 16 }}>
+              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "4px 8px", marginBottom: 8 }}>
                 <span style={{ fontSize: 11, padding: "2px 8px", borderRadius: 4, background: `${levelColor[result.level]}15`, color: levelColor[result.level], fontWeight: 600, textTransform: "uppercase" }}>{result.level}</span>
                 <span style={{ fontSize: 18, fontWeight: 700, color: "#1e293b" }}>{result.label}</span>
               </div>
-              <button onClick={() => { exportDecision(dilemma, result); saveToHistory(dilemma, result); }} style={{ padding: "5px 12px", borderRadius: 6, border: "none", background: "#15803d", color: "#fff", cursor: "pointer", fontSize: 12 }}>Save & Download</button>
+              {result.calls && (
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 12 }}>
+                  {result.calls.map((c) => (
+                    <a key={c.tel} href={`tel:${c.tel}`} style={{ display: "inline-block", minHeight: 24, lineHeight: "24px", padding: "9px 14px", borderRadius: 6, background: c.tel === "911" ? "#b91c1c" : "#1e40af", color: "#fff", fontSize: 14, fontWeight: 600, textDecoration: "none" }}>{c.label}{c.number && <>: <span style={{ whiteSpace: "nowrap" }}>{c.number}</span></>}</a>
+                  ))}
+                </div>
+              )}
+              <div style={{ fontSize: 14, color: "#334155", lineHeight: 1.6, marginBottom: 12 }}>{result.text}</div>
+              {result.steps && (
+                <>
+                  <h3 id="safe-ending" style={{ margin: "0 0 4px", fontSize: 14, color: "#1e293b" }}>How to end safely</h3>
+                  <ol aria-labelledby="safe-ending" style={{ margin: "0 0 12px", paddingLeft: 20, fontSize: 14, color: "#334155", lineHeight: 1.6 }}>
+                    {result.steps.map((step) => <li key={step} style={{ marginBottom: 4 }}>{step}</li>)}
+                  </ol>
+                </>
+              )}
+              <div style={{ fontSize: 12, color: "#2563eb", fontStyle: "italic", marginBottom: 8 }}>{result.standard}</div>
+              <div style={{ fontSize: 12, color: "#475569" }}>
+                <strong>References:</strong>{" "}
+                {result.refs.map((r, i) => {
+                  const tool = /^app\/([\w-]+)\.jsx$/.exec(r)?.[1];
+                  return (
+                    <span key={r}>
+                      {i > 0 && ", "}
+                      {tool ? <a href={`#${tool}`} style={{ color: "#1d4ed8" }}>{tool.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())} tool</a> : r}
+                    </span>
+                  );
+                })}
+              </div>
+              <button onClick={() => { exportDecision(dilemma, result); saveToHistory(dilemma, result); }} style={{ marginTop: 14, padding: "8px 16px", borderRadius: 6, border: "none", background: "#15803d", color: "#fff", cursor: "pointer", fontSize: 13 }}>Save & Download</button>
             </div>
-            <div style={{ fontSize: 14, color: "#334155", lineHeight: 1.6, marginBottom: 12 }}>{result.text}</div>
-            <div style={{ fontSize: 12, color: "#2563eb", fontStyle: "italic", marginBottom: 8 }}>{result.standard}</div>
-            <div style={{ fontSize: 12, color: "#475569" }}>
-              <strong>References:</strong>{" "}
-              {result.refs.map((r, i) => {
-                const tool = /^app\/([\w-]+)\.jsx$/.exec(r)?.[1];
-                return (
-                  <span key={r}>
-                    {i > 0 && ", "}
-                    {tool ? <a href={`#${tool}`} style={{ color: "#1d4ed8" }}>{tool.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())} tool</a> : r}
-                  </span>
-                );
-              })}
-            </div>
-          </div>
-        )}
+          )}
+        </div>
 
         {/* Notes */}
         <div style={{ marginBottom: 12 }}>
           <label htmlFor={`note-${dilemma.id}`} style={{ display: "block", fontSize: 13, fontWeight: 600, color: "#475569", marginBottom: 4 }}>Your Notes (confidential)</label>
-          <textarea id={`note-${dilemma.id}`} value={notes[dilemma.id] || ""} onChange={(e) => setNotes({ ...notes, [dilemma.id]: e.target.value })} placeholder="Document your reasoning and case-specific considerations..." style={{ width: "100%", padding: 10, border: "1px solid #cbd5e1", borderRadius: 6, fontSize: 13, resize: "vertical", minHeight: 60, fontFamily: "inherit", boxSizing: "border-box" }} />
+          <textarea id={`note-${dilemma.id}`} value={notes[dilemma.id] || ""} onChange={(e) => setNote(dilemma.id, e.target.value)} placeholder="Document your reasoning and case-specific considerations..." style={{ width: "100%", padding: 10, border: "1px solid #cbd5e1", borderRadius: 6, fontSize: 13, resize: "vertical", minHeight: 60, fontFamily: "inherit", boxSizing: "border-box" }} />
         </div>
 
-        <button onClick={() => resetDilemma(dilemma.id)} style={{ padding: "6px 14px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 12, color: "#475569" }}>Reset This Decision</button>
+        <button onClick={() => clear([dilemma.id])} style={{ padding: "6px 14px", borderRadius: 6, border: "1px solid #cbd5e1", background: "#fff", cursor: "pointer", fontSize: 12, color: "#475569" }}>Clear answers and notes</button>
       </div>
     );
   }
@@ -271,23 +360,34 @@ export default function DecisionEngine() {
   const categories = [...new Set(DILEMMAS.map((d) => d.category))];
   return (
     <div style={{ fontFamily: "system-ui, sans-serif", maxWidth: 700, margin: "0 auto", padding: 16 }}>
-      <h2 style={{ margin: "0 0 4px", fontSize: 20, color: "#1e293b" }}>Ethical Decision Engine</h2>
+      <h2 ref={title} tabIndex={-1} style={{ margin: "0 0 4px", fontSize: 20, color: "#1e293b" }}>Ethical Decision Engine</h2>
       <EducationalNotice />
       <p style={{ margin: "0 0 16px", fontSize: 13, color: "#475569" }}>Standards-based decision trees for common ethical dilemmas. Answer questions, get a recommendation with citations.</p>
+
+      {(Object.keys(answers).length > 0 || Object.values(notes).some((n) => n.trim())) && (
+        <div role="status" style={infoBox}>
+          <strong>{Object.keys(earlier).length > 0 ? "Answers or notes from an earlier visit are saved here." : "This tool holds one case at a time."}</strong> For a different family, clear the answers and notes first.
+          <div style={{ marginTop: 8 }}>
+            <button onClick={() => clear(DILEMMAS.map((d) => d.id))} style={plainButton}>Start a new case</button>
+          </div>
+        </div>
+      )}
+      {clearedNote}
 
       {categories.map((cat) => (
         <div key={cat} style={{ marginBottom: 16 }}>
           <h3 style={{ fontSize: 14, color: "#475569", marginBottom: 8, textTransform: "uppercase", letterSpacing: 1 }}>{cat}</h3>
           {DILEMMAS.filter((d) => d.category === cat).map((d) => {
             const result = getResult(d);
+            const from = earlier[d.id];
             return (
               <button key={d.id} onClick={() => setActiveDilemma(d.id)} style={{
                 display: "block", width: "100%", textAlign: "left", padding: "12px 16px", marginBottom: 6,
-                background: result ? "#f0fdf4" : "#fff", borderRadius: 8, border: "1px solid #e2e8f0", cursor: "pointer",
+                background: result ? "#f8fafc" : "#fff", borderRadius: 8, border: "1px solid #e2e8f0", cursor: "pointer",
               }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                   <div style={{ fontSize: 14, fontWeight: 600, color: "#1e293b" }}>{d.title}</div>
-                  {result && <span style={{ fontSize: 11, padding: "2px 8px", borderRadius: 4, background: `${levelColor[result.level]}15`, color: levelColor[result.level], fontWeight: 600 }}>{result.label}</span>}
+                  {result && <span style={{ fontSize: 11, padding: "2px 8px", borderRadius: 4, background: `${levelColor[result.level]}15`, color: levelColor[result.level], fontWeight: 600 }}>{from === undefined ? "" : from ? `Saved ${longDate(from)}: ` : "Saved earlier: "}{result.label}</span>}
                 </div>
                 <div style={{ fontSize: 12, color: "#475569", marginTop: 2 }}>{d.triggers.join(" · ")}</div>
               </button>

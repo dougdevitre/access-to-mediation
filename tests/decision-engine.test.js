@@ -98,11 +98,39 @@ describe("a conflict of interest found mid-case", () => {
   });
 });
 
+describe("a concern about a child", () => {
+  const d = byId("mandatory-report");
+
+  it("asks about immediate danger first", () => {
+    expect(run(d, {}).next).toBe(0);
+    expect(d.decisionTree[0].q).toMatch(/immediate danger/i);
+  });
+
+  it("says to call 911 whenever a child is in danger, whatever else is answered", () => {
+    // Regression: "No, I am not a mandatory reporter" ended the questions at "Verify Your Status".
+    // The danger question was still on screen, and answering Yes to it changed nothing.
+    for (const answers of everyAnswerSet(d).filter((a) => a[0] === "yes")) {
+      const { result } = run(d, answers);
+      expect(result.label, JSON.stringify(answers)).toMatch(/Call 911/);
+      expect(result.calls.map((c) => c.tel), JSON.stringify(answers)).toContain("911");
+    }
+  });
+
+  it("gives a hotline number to anyone with reason to suspect harm, whether or not they must report", () => {
+    for (const mustReport of ["yes", "no"]) {
+      const { result } = run(d, { 0: "no", 1: "yes", 2: mustReport });
+      expect(result.text, mustReport).toMatch(/^(You are required to report\. Do it now: c|C)all your state's child abuse hotline\./);
+      expect(result.calls.map((c) => c.tel), mustReport).toContain("18004224453");
+      expect(result.level, mustReport).toBe(mustReport === "yes" ? "required" : "recommended");
+    }
+  });
+});
+
 describe("walkDecision", () => {
   it("stops at the first question with no answer", () => {
     const d = byId("dv-proceed");
     expect(run(d, {})).toEqual({ path: [], next: 0, result: null });
-    expect(run(d, { 0: "yes" })).toEqual({ path: [{ q: d.decisionTree[0].q, ans: "yes" }], next: 1, result: null });
+    expect(run(d, { 0: "yes" })).toEqual({ path: [{ i: 0, q: d.decisionTree[0].q, ans: "yes" }], next: 1, result: null });
     // An answer further down the tree does not count until the walk gets there.
     expect(run(d, { 2: "yes", 3: "yes" }).next).toBe(0);
   });
