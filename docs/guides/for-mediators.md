@@ -98,8 +98,8 @@ Child Support Calc is for discussion only. It follows the published rules for Mi
 Tool: [Agreement Generator](https://mediation.dougdevitre.org/#agreement-generator)
 
 1. Enter the case information and choose what the agreement covers. Press **Next: Select Clauses**.
-2. Check clauses and fill in the blanks. For more wording, search [Clause Library](https://mediation.dougdevitre.org/#clause-library).
-3. Press **Preview Agreement**. Search the draft for `[` to find blanks you missed.
+2. Check clauses and fill in the blanks. Type any extra terms in the box under each part. For more wording, search [Clause Library](https://mediation.dougdevitre.org/#clause-library).
+3. Press **Preview Agreement**. Search the draft for `[` to find blanks you missed, and check that your extra terms are there.
 4. Press **Copy** or **Download**.
 
 Treat it as a first draft. Check it against your state's rules and your own scope of practice. Give each party time for review by their own lawyer before anyone signs.

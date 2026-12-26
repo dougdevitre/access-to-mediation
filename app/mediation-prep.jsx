@@ -78,6 +78,12 @@ function downloadFile(content, filename) {
   URL.revokeObjectURL(url);
 }
 
+/** Today on this device's own clock. toISOString() uses UTC, where a US evening is already tomorrow. */
+function localDay() {
+  const d = new Date();
+  return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+}
+
 export default function MediationPrep() {
   const stored = loadFromStorage();
   const [step, setStep] = useState(0);
@@ -117,6 +123,11 @@ export default function MediationPrep() {
 
   const hasChildIssues = selectedIssues.has("parenting") || selectedIssues.has("child_support") || selectedIssues.has("communication");
 
+  // Used by both the summary screen and the file, so that one cannot show what the other leaves out. The
+  // file once needed a number of children too, and dropped a parent's safety concerns when it was still 0.
+  const childAnswers = hasChildIssues ? CHILDREN_QUESTIONS.filter((q) => childrenNotes[q.id]?.trim()) : [];
+  const childCount = hasChildIssues && numChildren > 0 ? `Number of children: ${numChildren}` : "";
+
   const relevantDocs = DOCUMENTS.filter(
     (d) => d.forIssues.length === 0 || d.forIssues.some((i) => selectedIssues.has(i))
   );
@@ -136,16 +147,15 @@ export default function MediationPrep() {
       lines.push("  [x] " + i.label + (p ? " — Priority: " + p : ""));
     });
 
-    if (hasChildIssues && numChildren > 0) {
+    if (childCount || childAnswers.length > 0) {
       lines.push("");
       lines.push("CHILDREN'S NEEDS NOTES:");
       lines.push("-".repeat(30));
-      CHILDREN_QUESTIONS.forEach((q) => {
-        if (childrenNotes[q.id]) {
-          lines.push("  Q: " + q.label);
-          lines.push("  A: " + childrenNotes[q.id]);
-          lines.push("");
-        }
+      if (childCount) lines.push("  " + childCount, "");
+      childAnswers.forEach((q) => {
+        lines.push("  Q: " + q.label);
+        lines.push("  A: " + childrenNotes[q.id].trim());
+        lines.push("");
       });
     }
 
@@ -166,8 +176,9 @@ export default function MediationPrep() {
     lines.push("");
     lines.push("NOTE: This is your personal preparation document.");
     lines.push("You do not need to share this with anyone — it's to help you arrive prepared.");
-    const date = new Date().toISOString().slice(0, 10);
-    downloadFile(lines.join("\n"), "mediation-preparation-" + date + ".txt");
+    lines.push("It has your private notes. Do not show it to the other person if that could put you");
+    lines.push("or your children at risk. Tell the mediator about any safety concern in private.");
+    downloadFile(lines.join("\n"), "mediation-preparation-" + localDay() + ".txt");
   };
 
   const clearAll = () => {
@@ -412,10 +423,11 @@ export default function MediationPrep() {
             {selectedIssues.size === 0 && <p style={{ color: "#475569", fontSize: 13 }}>No issues selected.</p>}
           </div>
 
-          {hasChildIssues && Object.values(childrenNotes).some((v) => v) && (
+          {(childCount || childAnswers.length > 0) && (
             <div style={cardStyle}>
               <h4 style={{ margin: "0 0 8px", fontSize: 15, color: "#0f172a" }}>Children's Needs Notes</h4>
-              {CHILDREN_QUESTIONS.filter((q) => childrenNotes[q.id]).map((q) => (
+              {childCount && <div style={{ marginBottom: 8, fontSize: 14, color: "#1e293b" }}>{childCount}</div>}
+              {childAnswers.map((q) => (
                 <div key={q.id} style={{ marginBottom: 8 }}>
                   <div style={{ fontSize: 12, color: "#475569" }}>{q.label}</div>
                   <div style={{ fontSize: 14, color: "#1e293b" }}>{childrenNotes[q.id]}</div>
@@ -441,7 +453,7 @@ export default function MediationPrep() {
           )}
 
           <div style={{ padding: 12, background: "#eff6ff", borderRadius: 8, fontSize: 13, color: "#1e40af" }}>
-            Download this summary and bring it to your first session. You do not need to share it with anyone — it's for your own preparation.
+            Download this summary and bring it to your first session. You do not need to share it with anyone — it's for your own preparation. It has your private notes. Do not show it to the other person if that could put you or your children at risk. Tell the mediator about any safety concern in private.
           </div>
           <div style={{ display: "flex", justifyContent: "flex-start", marginTop: 16 }}>
             <button onClick={() => setStep(5)} style={btnSecondary}>Back</button>
