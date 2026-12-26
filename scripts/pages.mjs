@@ -18,9 +18,9 @@ const read = (name) => readFileSync(join(folder, name), "utf8");
 export const pageHtml = (id) =>
   read(`${id}.html`).replace(/<!-- picture: ([\w-]+) -->/g, (_, name) => read(`pictures/${name}.svg`).trim());
 
-/** index.html, with the icons and every page in place. */
+/** index.html, with the icons, every page and the support links in place. */
 export function insertPages(html) {
-  const parts = { "<!-- icons -->": read("icons.html"), "<!-- pages -->": PAGE_IDS.map(pageHtml).join("\n") };
+  const parts = { "<!-- icons -->": read("icons.html"), "<!-- pages -->": PAGE_IDS.map(pageHtml).join("\n"), "<!-- support -->": read("support.html") };
   for (const [mark, text] of Object.entries(parts)) {
     if (!html.includes(mark)) throw new Error(`index.html is missing ${mark}`);
     html = html.replace(mark, () => text);

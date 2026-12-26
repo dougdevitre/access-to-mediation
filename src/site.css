@@ -345,6 +345,42 @@ body {
   cursor: pointer;
 }
 
+/* --- The support links at the foot --- */
+
+.am-support {
+  box-sizing: border-box;
+  padding: 8px 16px 24px;
+  border-top: 1px solid var(--am-line);
+  color: var(--am-soft);
+  font: 0.9375rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.am-support[hidden] {
+  display: none;
+}
+
+.am-support p {
+  max-width: calc(42rem - 32px);
+  margin: 0 auto;
+}
+
+.am-support span {
+  white-space: nowrap;
+}
+
+.am-support a {
+  display: inline-block;
+  padding: 10px 0;
+  color: var(--am-link);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.am-support a:focus-visible {
+  outline: 3px solid var(--am-link);
+  outline-offset: 2px;
+}
+
 /* --- The pages --- */
 
 .am-page {
@@ -649,6 +685,7 @@ body {
 
   .am-back,
   .am-tool,
+  .am-support,
   .at-js #pages {
     grid-column: 2;
   }
@@ -696,6 +733,7 @@ body {
 }
 
 @media print {
+  .am-support,
   .am-top,
   .am-menu,
   .am-shade,

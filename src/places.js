@@ -44,6 +44,9 @@ export const MEDIATOR_TOOLS = [
   { id: "case-analytics", name: "Case Analytics", about: "See trends in closed cases", icon: "chart" },
 ];
 
+/** The places about abuse, danger and protection orders. The support links at the foot of the site stay off them. */
+export const ABOUT_SAFETY = ["step-1", COURT_HELP.id, "risk-assessment"];
+
 export const PAGES = [START, ...STEPS, COURT_HELP, WORDS];
 export const PLACES = [...PAGES, ...PARTY_TOOLS, ...MEDIATOR_TOOLS];
 
