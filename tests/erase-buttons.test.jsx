@@ -3,7 +3,7 @@
 // asks first, and does nothing until the person says yes.
 import { readFileSync, readdirSync } from "node:fs";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import AgreementGenerator from "../app/agreement-generator.jsx";
 import CaseAnalytics from "../app/case-analytics.jsx";
 import CETracker from "../app/ce-tracker.jsx";
@@ -20,6 +20,8 @@ import TrainingSimulator from "../app/training-simulator.jsx";
 
 const press = (name) => fireEvent.click(screen.getAllByRole("button", { name })[0]);
 const page = () => document.body.textContent;
+/** Press Erase after reading the question, not in the same instant. */
+const pressErase = () => { vi.advanceTimersByTime(1000); press("Erase"); };
 const kept = () => JSON.stringify(Object.fromEntries(Object.entries(localStorage).sort()));
 const SESSION = { id: 1, caseLabel: "Case 7", type: "Joint Session", date: "2026-12-01", start: "09:00", duration: 60, notes: "MARK" };
 
@@ -39,8 +41,8 @@ const TOOLS = [
   ["Training Simulator", TrainingSimulator, () => { press(/Not attempted/); fireEvent.click(document.querySelectorAll("button[style*='text-align: left']")[0]); }, "Reset All"],
 ];
 
-beforeEach(() => { localStorage.clear(); });
-afterEach(cleanup);
+beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date(2026, 11, 28, 9, 0)); localStorage.clear(); });
+afterEach(() => { cleanup(); vi.useRealTimers(); });
 
 describe.each(TOOLS)("%s", (_name, Tool, fill, button) => {
   it("asks before it erases, and keeps everything until then", () => {
@@ -61,7 +63,9 @@ describe.each(TOOLS)("%s", (_name, Tool, fill, button) => {
     expect(document.activeElement.textContent).toBe(button); // Someone using a keyboard is not sent to the top.
 
     press(button);
-    press("Erase");
+    press("Erase"); // The second tap of a double tap.
+    expect(kept()).toBe(full);
+    pressErase();
     expect(kept()).not.toContain("MARK");
     expect(kept()).not.toBe(full);
     expect(page()).not.toContain("You cannot undo this.");
@@ -78,7 +82,7 @@ it("asks before it erases a screening, which is never saved", () => {
   press("Keep");
   expect(page()).toMatch(/\b1\/\d+ answered/);
   press("Clear All");
-  press("Erase");
+  pressErase();
   expect(page()).toMatch(/\b0\/\d+ answered/);
 });
 
@@ -88,7 +92,7 @@ it("erases only the case it names in Session Timer", () => {
   press(/History|Sessions|Log/);
   press('Clear "Case 7"');
   expect(page()).toContain('Erase every session for "Case 7"? You cannot undo this.');
-  press("Erase");
+  pressErase();
   expect(JSON.parse(localStorage.getItem("mediation-session-timer")).sessions.map((s) => s.caseLabel)).toEqual(["Case 8"]);
 });
 

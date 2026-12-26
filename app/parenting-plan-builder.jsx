@@ -366,16 +366,17 @@ export default function ParentingPlanBuilder() {
 // There is no undo on purpose. Once someone erases their answers, the next person to pick up the device must
 // not be able to bring them back.
 function EraseButton({ label, what, onErase, style }) {
-  const [asking, setAsking] = useState(false);
+  const [askedAt, setAskedAt] = useState(0); // 0 when it is not asking.
   const [answered, setAnswered] = useState(false); // Then this button gets the focus back.
-  const answer = (erase) => { setAsking(false); setAnswered(true); if (erase) onErase(); };
-  if (!asking) return <button type="button" autoFocus={answered} onClick={() => setAsking(true)} style={style}>{label}</button>;
+  const answer = (erase) => { setAskedAt(0); setAnswered(true); if (erase) onErase(); };
+  if (!askedAt) return <button type="button" autoFocus={answered} onClick={() => setAskedAt(Date.now())} style={style}>{label}</button>;
   const choice = { minHeight: 32, padding: "5px 16px", borderRadius: 6, fontSize: 13, cursor: "pointer" };
   return (
     <div role="group" aria-label={`Erase ${what}?`} style={{ width: "100%", maxWidth: 360, boxSizing: "border-box", display: "flex", flexWrap: "wrap", gap: 8, marginTop: 8, padding: 10, background: "#fef2f2", border: "1px solid #b91c1c", borderRadius: 8, fontSize: 13, color: "#7f1d1d", textAlign: "left" }}>
       <span style={{ flex: "1 1 100%" }}>Erase {what}? You cannot undo this.</span>
       <button type="button" autoFocus onClick={() => answer(false)} style={{ ...choice, border: "1px solid #64748b", background: "#fff", color: "#1e293b" }}>Keep</button>
-      <button type="button" onClick={() => answer(true)} style={{ ...choice, border: "1px solid #b91c1c", background: "#b91c1c", color: "#fff" }}>Erase</button>
+      {/* The second tap of a double tap can land here, so one that comes at once does nothing. */}
+      <button type="button" onClick={() => { if (Date.now() - askedAt > 500) answer(true); }} style={{ ...choice, border: "1px solid #b91c1c", background: "#b91c1c", color: "#fff" }}>Erase</button>
     </div>
   );
 }
