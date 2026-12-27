@@ -29,10 +29,10 @@ Every dollar funds new tools, state modules, translations, and maintenance — k
 | Silver Sponsor | [$2,500](https://buy.stripe.com/14AeVdfxF8zZfm03uj2cg09) | Cross-app auth and compliance upgrades |
 | Gold Sponsor | [$5,000](https://buy.stripe.com/fZu28radleYn3Difd12cg0a) | Full platform transformation |
 
-## ❤️ General Donation
+## ❤️ Support Development
 
-Support the mission at any amount.
-[→ Donate here](https://buy.stripe.com/14AcN5gBJ6rRfm07Kz2cg0c)
+Support development with any amount.
+[→ Support development](https://buy.stripe.com/14AcN5gBJ6rRfm07Kz2cg0c)
 
 ---
 
