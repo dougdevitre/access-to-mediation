@@ -28,7 +28,7 @@ describe("the support links", () => {
     const links = [...foot().querySelectorAll("a")];
     expect(links.map((a) => [a.textContent, a.getAttribute("href")])).toEqual([
       ["Venmo", "https://venmo.com/u/dougdevitre"],
-      ["Cash App", "https://cash.app/$DougDevitre"],
+      ["Cash App", "https://cash.app/$DouglasDevitre"],
     ]);
     for (const a of links) expect(a.getAttribute("rel")).toContain("noreferrer");
     expect(words()).toContain("These links leave this site.");
