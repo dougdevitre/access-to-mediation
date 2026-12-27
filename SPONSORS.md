@@ -1,7 +1,9 @@
 # Sponsor CoTrackPro & the Access To Initiative
 
 Free, open-source civic tech for families, justice professionals, and communities.
-Every dollar funds new tools, state modules, translations, and maintenance — kept free forever.
+Your support helps pay for new tools, state modules, translations, and maintenance, so the tools can stay free.
+
+This is support for building and running free tools. It is not an investment or a charitable donation, and it brings no ownership or financial return.
 
 ---
 
